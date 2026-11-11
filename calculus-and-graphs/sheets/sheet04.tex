@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{4}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#4}{Henry Koduthore}
+\SpeedMeta{Areas and integrals: undoing differentiation geometrically}{definite integrals, signed area, trapezium rule, differential equations}
+\noindent\textit{New toolkit today: Definite Integrals $\cdot$ Signed Area $\cdot$ Trapezium Rule $\cdot$ Differential Equations. Definite integrals of odd powers over symmetric ranges vanish; split the range at every root before integrating.}
+
+\vspace{2pt}
+\noindent\textit{Attempt each question before checking answers. Time yourself. No calculators.}
+
+\section*{Section A \quad Rapid Recognition \hfill{\normalfont\small($\leq$15 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Integrate, evaluate, move on. Brief working only.}
+
+\begin{enumerate}
+
+\item Evaluate $\displaystyle\int_0^1 x^2\,dx$.
+
+\item Evaluate $\displaystyle\int_0^1 x^3\,dx$.
+
+\item Evaluate $\displaystyle\int_1^2 x^2\,dx$.
+
+\item Evaluate $\displaystyle\int_0^2 (3x^2+1)\,dx$.
+
+\item Evaluate $\displaystyle\int_0^1 (x^3-x)\,dx$.
+
+\item Given $F(x)=\displaystyle\int_0^x t^2\,dt$, state $F'(x)$ and $F(1)$.
+
+\item Solve $\dfrac{dy}{dx}=6x^2$ with $y(1)=5$.
+
+\item Evaluate $\displaystyle\int_0^1 \sqrt{x}\,dx$.
+
+\item Evaluate $\displaystyle\int_{-1}^{1} x^3\,dx$.
+
+\item Find the total area between $y=x-1$ and the $x$-axis for $0\leq x\leq 2$.
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section B \quad Manipulation Drills \hfill{\normalfont\small($\leq$50 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{One idea per item, clean arithmetic. Seven multiple-choice items (A--E, exactly one correct) and three written items.}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item $\displaystyle\int_1^3 x^2\,dx$ equals
+\begin{itemize}
+\item[A)] $26$
+\item[B)] $9$
+\item[C)] $\dfrac{26}{3}$
+\item[D)] $4$
+\item[E)] $-\dfrac{26}{3}$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The line $y=x-1$ crosses the $x$-axis at $x=1$. For $0\leq x\leq 2$, which row gives the definite integral and the total area between the line and the axis?
+\begin{itemize}
+\item[A)] integral $0$; area $0$
+\item[B)] integral $0$; area $1$
+\item[C)] integral $1$; area $1$
+\item[D)] integral $0$; area $2$
+\item[E)] integral $1$; area $0$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Given $F(x)=\displaystyle\int_0^x (t^2-2t)\,dt$, the value of $F'(3)$ is
+\begin{itemize}
+\item[A)] $9$
+\item[B)] $-6$
+\item[C)] $15$
+\item[D)] $0$
+\item[E)] $3$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The trapezium rule with two strips estimates $\displaystyle\int_0^2 x^2\,dx$. Which statement is true?
+\begin{itemize}
+\item[A)] estimate $3$; overestimate
+\item[B)] estimate $3$; underestimate
+\item[C)] estimate $\dfrac83$; exact
+\item[D)] estimate $4$; overestimate
+\item[E)] estimate $6$; overestimate
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Given $\dfrac{dy}{dx}=4x$ and $y(1)=2$, the value of $y(2)$ is
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $10$
+\item[C)] $2$
+\item[D)] $8$
+\item[E)] $4$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The total area between $y=x^2-1$ and the $x$-axis for $0\leq x\leq 2$ is
+\begin{itemize}
+\item[A)] $\dfrac23$
+\item[B)] $2$
+\item[C)] $\dfrac43$
+\item[D)] $0$
+\item[E)] $\dfrac83$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Given $\displaystyle\int_0^2 f(x)\,dx=5$ and $\displaystyle\int_0^5 f(x)\,dx=12$, the value of $\displaystyle\int_2^5 f(x)\,dx$ is
+\begin{itemize}
+\item[A)] $17$
+\item[B)] $-7$
+\item[C)] $7$
+\item[D)] $5$
+\item[E)] $12$
+\end{itemize}
+
+\needspace{6\baselineskip}
+\item Evaluate $\displaystyle\int_0^3 (x^2-2x)\,dx$ and state the total area between $y=x^2-2x$ and the $x$-axis for $0\leq x\leq 3$.
+
+\needspace{6\baselineskip}
+\item Given $f'(x)=3x^2-4x+1$ and $f(1)=3$, find $f(x)$ and hence $f(2)$.
+
+\needspace{6\baselineskip}
+\item A curve $y=f(x)$ has $f'(x)=6x-6$ and passes through $(2,1)$. Find $f(x)$ and the coordinates of its minimum point.
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section C \quad Substitution \& Structure \hfill{\normalfont\small($\leq$90 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Decide what the integral means before you compute. Eight multiple-choice items (A--E, exactly one correct).}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item Given $\displaystyle\int_0^1 f=2$, $\displaystyle\int_1^3 f=5$ and $\displaystyle\int_0^4 f=11$, the value of $\displaystyle\int_3^4 f$ is
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $9$
+\item[C)] $18$
+\item[D)] $4$
+\item[E)] $7$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item For which function is $\displaystyle\int_0^2 f(x)\,dx$ equal to the total area between the graph and the $x$-axis?
+\begin{itemize}
+\item[A)] $f(x)=x$
+\item[B)] $f(x)=x-1$
+\item[C)] $f(x)=x^2-1$
+\item[D)] $f(x)=x^3-x$
+\item[E)] $f(x)=x^2-2x$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item $\displaystyle\int_{-1}^{1} (x^3+3x^2)\,dx$ equals
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $4$
+\item[C)] $1$
+\item[D)] $-2$
+\item[E)] $2$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The trapezium rule with two strips is applied to $y=x^2$ and to $y=x^3$ on $[0,1]$. Which statement is true?
+\begin{itemize}
+\item[A)] both overestimate; the $x^2$ error is larger
+\item[B)] $x^2$ overestimates; $x^3$ underestimates
+\item[C)] both overestimate; the $x^3$ error is larger
+\item[D)] both underestimate
+\item[E)] both are exact
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item A curve $y=y(x)$ satisfies $\dfrac{dy}{dx}=3x^2-12$ and $y(0)=5$. Its minimum value is
+\begin{itemize}
+\item[A)] $21$
+\item[B)] $-11$
+\item[C)] $5$
+\item[D)] $-16$
+\item[E)] $2$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The total area between $y=x^3-x$ and the $x$-axis for $-1\leq x\leq 1$ is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac14$
+\item[C)] $\dfrac34$
+\item[D)] $\dfrac12$
+\item[E)] $\dfrac32$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Given $F(x)=\displaystyle\int_0^x (t^2-t)\,dt$, $F$ has a stationary point at $x=1$. The value of $F(1)$ is
+\begin{itemize}
+\item[A)] $-\dfrac16$
+\item[B)] $\dfrac16$
+\item[C)] $0$
+\item[D)] $-\dfrac12$
+\item[E)] $\dfrac13$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The area enclosed between $y=x^2$ and $y=x$ is
+\begin{itemize}
+\item[A)] $\dfrac13$
+\item[B)] $\dfrac12$
+\item[C)] $\dfrac16$
+\item[D)] $\dfrac1{12}$
+\item[E)] $\dfrac56$
+\end{itemize}
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section D \quad Challenge \hfill{\normalfont\small(TMUA / SMC difficulty)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Lobes, tangency and constructions. Three multiple-choice items (A--E) and two written items.}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item The curve $y=x^3-3x$ meets the $x$-axis at $x=-\sqrt3$, $0$ and $\sqrt3$. The total area between the curve and the $x$-axis is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac94$
+\item[C)] $9$
+\item[D)] $\dfrac92$
+\item[E)] $\dfrac52$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The line $y=-2$ touches the curve $y=x^3-3x$ at $x=1$. The area enclosed between the curve and the line is
+\begin{itemize}
+\item[A)] $\dfrac{27}{4}$
+\item[B)] $\dfrac{27}{2}$
+\item[C)] $\dfrac34$
+\item[D)] $6$
+\item[E)] $\dfrac{21}{4}$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The area enclosed between $y=x^2$ and $y=3-2x$ is
+\begin{itemize}
+\item[A)] $\dfrac{16}{3}$
+\item[B)] $\dfrac{32}{3}$
+\item[C)] $\dfrac{64}{3}$
+\item[D)] $8$
+\item[E)] $9$
+\end{itemize}
+
+\needspace{14\baselineskip}
+\item A curve $y=f(x)$ satisfies $f'(x)=3x^2-12$ and has a local maximum value of $21$.
+\begin{enumerate}
+\item[(a)] Find $f(x)$.
+\item[(b)] Evaluate $\displaystyle\int_{-2}^{2} f(x)\,dx$.
+\end{enumerate}
+
+\needspace{14\baselineskip}
+\item A curve $y=f(x)$ satisfies $f'(x)=x^2-2x$ and passes through $(3,4)$.
+\begin{enumerate}
+\item[(a)] Find $f(x)$.
+\item[(b)] Find the area between the curve and the $x$-axis for $0\leq x\leq 3$.
+\end{enumerate}
+
+\end{enumerate}
+
+\SpeedClosing{``Split the range at every crossing; the integral counts signs, the area does not.''}
+
+\end{document}

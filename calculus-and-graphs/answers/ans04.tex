@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{4}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#4 --- Worked Solutions \& Investigations}{Henry Koduthore}
+\noindent\textit{New toolkit today: Definite Integrals $\cdot$ Signed Area $\cdot$ Trapezium Rule $\cdot$ Differential Equations. The integral counts signs; the area does not. Where a curve crosses the axis, split before you integrate.}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section A \quad Rapid Recognition}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── A1 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_0^1 x^2\,dx$.
+
+\ans{$\dfrac{1}{3}$}
+\method{$\displaystyle\int_0^1 x^2\,dx=\left[\dfrac{x^3}{3}\right]_0^1=\dfrac13-0=\dfrac13$.}
+\inv{Why is $\displaystyle\int_0^1 x^2\,dx=\dfrac13$ while the two-strip trapezium estimate is $\dfrac38$? Which is larger, and what does the gap measure?}
+
+%── A2 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_0^1 x^3\,dx$.
+
+\ans{$\dfrac{1}{4}$}
+\method{$\displaystyle\int_0^1 x^3\,dx=\left[\dfrac{x^4}{4}\right]_0^1=\dfrac14$.}
+\inv{Show $\displaystyle\int_0^1 x^n\,dx=\dfrac{1}{n+1}$ for $n=0,1,2,3$, and test the pattern on $n=4$. Which integral is larger, $\displaystyle\int_0^1 x^2\,dx$ or $\displaystyle\int_0^1 x^3\,dx$, and why?}
+
+%── A3 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_1^2 x^2\,dx$.
+
+\ans{$\dfrac{7}{3}$}
+\method{$\displaystyle\int_1^2 x^2\,dx=\left[\dfrac{x^3}{3}\right]_1^2=\dfrac83-\dfrac13=\dfrac73$.}
+\inv{Show $\displaystyle\int_1^2 x^2\,dx+\int_2^3 x^2\,dx=\int_1^3 x^2\,dx$ by computing all three values. What does this say about splitting any range into pieces?}
+
+%── A4 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_0^2 (3x^2+1)\,dx$.
+
+\ans{$10$}
+\method{$\displaystyle\int_0^2 (3x^2+1)\,dx=\big[x^3+x\big]_0^2=8+2=10$.}
+\inv{Show $\displaystyle\int_0^2 (3x^2+k)\,dx=8+2k$. For which $k$ is the integral zero, and what is the graph then?}
+
+%── A5 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_0^1 (x^3-x)\,dx$.
+
+\ans{$-\dfrac{1}{4}$}
+\method{$\displaystyle\int_0^1 (x^3-x)\,dx=\left[\dfrac{x^4}{4}-\dfrac{x^2}{2}\right]_0^1=\dfrac14-\dfrac12=-\dfrac14$.}
+\inv{The value is negative. Sketch $y=x^3-x$ on $[0,1]$ and explain why every thin strip contributes negatively there. What is the total area between the curve and the axis on that interval?}
+
+%── A6 ──────────────────────────────────────────────────────────────────────────
+\item Given $F(x)=\displaystyle\int_0^x t^2\,dt$, state $F'(x)$ and $F(1)$.
+
+\ans{$F'(x)=x^2$; $F(1)=\dfrac{1}{3}$}
+\method{By the fundamental theorem, differentiating an accumulation function returns the integrand: $F'(x)=x^2$. Also $F(x)=\dfrac{x^3}{3}$, so $F(1)=\dfrac13$.}
+\inv{For $F(x)=\displaystyle\int_0^x (t^2-t)\,dt$, solve $F'(x)=0$ and use $F''$ to classify both stationary points of $F$.}
+
+%── A7 ──────────────────────────────────────────────────────────────────────────
+\item Solve $\dfrac{dy}{dx}=6x^2$ with $y(1)=5$.
+
+\ans{$y=2x^3+3$}
+\method{Integrate: $y=2x^3+C$. Then $2(1)^3+C=5$, so $C=3$ and $y=2x^3+3$.}
+\inv{Solve the same equation with $y(0)=0$ and with $y(1)=5$. How do the two solution curves differ, and why does the initial condition not change the gradient? (Day 5 preview)}
+
+%── A8 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_0^1 \sqrt{x}\,dx$.
+
+\ans{$\dfrac{2}{3}$}
+\method{Write $\sqrt{x}=x^{1/2}$, so $\displaystyle\int_0^1 x^{1/2}\,dx=\left[\dfrac{2}{3}x^{3/2}\right]_0^1=\dfrac23$.}
+\inv{Evaluate $\displaystyle\int_0^1 x^{3/2}\,dx$ and compare it with $\displaystyle\int_0^1 x^2\,dx$. Which is larger, and is that what you expect from the graphs?}
+
+%── A9 ──────────────────────────────────────────────────────────────────────────
+\item Evaluate $\displaystyle\int_{-1}^{1} x^3\,dx$.
+
+\ans{$0$}
+\method{$\displaystyle\int_{-1}^{1}x^3\,dx=\left[\dfrac{x^4}{4}\right]_{-1}^{1}=\dfrac14-\dfrac14=0$: the two signed areas cancel.}
+\inv{Which powers of $x$ give integral $0$ over $[-1,1]$? State a rule and test it on $x^4$ and $x^5$. What does $x^4$ give over that range?}
+
+%── A10 ──────────────────────────────────────────────────────────────────────────
+\item Find the total area between $y=x-1$ and the $x$-axis for $0\leq x\leq 2$.
+
+\ans{$1$}
+\method{The line crosses at $x=1$. Below the axis on $[0,1]$ the area is $\tfrac12(1)(1)=\tfrac12$; above on $[1,2]$ it is again $\tfrac12$. Total area $=1$.}
+\inv{Compute $\displaystyle\int_0^2 (x-1)\,dx$ and compare it with the total area. Explain the difference in one sentence, naming which quantity is signed.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section B \quad Manipulation Drills}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── B1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item $\displaystyle\int_1^3 x^2\,dx$ equals
+\begin{itemize}
+\item[A)] $26$
+\item[B)] $9$
+\item[C)] $\dfrac{26}{3}$
+\item[D)] $4$
+\item[E)] $-\dfrac{26}{3}$
+\end{itemize}
+
+\ans{C) $\dfrac{26}{3}$}
+\method{$\left[\dfrac{x^3}{3}\right]_1^3=\dfrac{27}{3}-\dfrac13=\dfrac{26}{3}$. Decoys: A forgot to divide by $3$, using $x^3$; B evaluated $x^2$ at the upper limit and stopped, $3^2=9$; D squared the width of the interval, $(3-1)^2=4$; E reversed the limits.}
+\inv{Show $\displaystyle\int_1^3 x^2\,dx=\dfrac{26}{3}$ and evaluate $\displaystyle\int_3^1 x^2\,dx$. What does the change of sign mean geometrically?}
+
+%── B2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The line $y=x-1$ crosses the $x$-axis at $x=1$. For $0\leq x\leq 2$, which row gives the definite integral and the total area between the line and the axis?
+\begin{itemize}
+\item[A)] integral $0$; area $0$
+\item[B)] integral $0$; area $1$
+\item[C)] integral $1$; area $1$
+\item[D)] integral $0$; area $2$
+\item[E)] integral $1$; area $0$
+\end{itemize}
+
+\ans{B) integral $0$; area $1$}
+\method{$\displaystyle\int_0^2(x-1)\,dx=\left[\dfrac{x^2}{2}-x\right]_0^2=2-2=0$. The two triangles have areas $\tfrac12$ and $\tfrac12$, and area is unsigned, so the total is $1$. Decoys: A assumed the total area equals the size of the integral; C reported the total area as the integral; D used the bounding rectangle $2\times1=2$; E swapped the two entries.}
+\inv{For which lines $y=mx+c$ on $[0,2]$ does the integral vanish while the total area does not? Find the condition on $m$ and $c$, and give the area in terms of $m$.}
+
+%── B3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $F(x)=\displaystyle\int_0^x (t^2-2t)\,dt$, the value of $F'(3)$ is
+\begin{itemize}
+\item[A)] $9$
+\item[B)] $-6$
+\item[C)] $15$
+\item[D)] $0$
+\item[E)] $3$
+\end{itemize}
+
+\ans{E) $3$}
+\method{By the fundamental theorem $F'(x)=x^2-2x$, so $F'(3)=9-6=3$. Decoys: A differentiated only the $t^2$ term, $9$; B differentiated only the $-2t$ term, $-6$; C added the two terms instead of subtracting, $9+6=15$; D computed $F(3)=\left[\tfrac{t^3}{3}-t^2\right]_0^3=9-9=0$, the accumulation, not its slope.}
+\inv{Show $F(x)=\dfrac{x^3}{3}-x^2$. For which $x$ is $F$ increasing, and what is the connection with the sign of the integrand $t^2-2t$?}
+
+%── B4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The trapezium rule with two strips estimates $\displaystyle\int_0^2 x^2\,dx$. Which statement is true?
+\begin{itemize}
+\item[A)] estimate $3$; overestimate
+\item[B)] estimate $3$; underestimate
+\item[C)] estimate $\dfrac83$; exact
+\item[D)] estimate $4$; overestimate
+\item[E)] estimate $6$; overestimate
+\end{itemize}
+
+\ans{A) estimate $3$; overestimate}
+\method{With two strips of width $1$ the ordinates are $0,1,4$, so the estimate is $\dfrac12\big(0+2\cdot1+4\big)=3$. The exact value is $\dfrac83\approx2.67$, so $3$ is too large: the chords lie above a convex curve. Decoys: B has the right number but inverted the concavity argument; C gave the exact value and called the estimate exact; D used one strip of width $2$, $\tfrac12\cdot2(0+4)=4$; E forgot the factor $\tfrac12$, $1(0+2+4)=6$.}
+\inv{Repeat with four strips and compare both estimates with $\dfrac83$. Does doubling the number of strips halve the error? Compute $\dfrac{11}{4}-\dfrac83$ and compare it with $3-\dfrac83$.}
+
+%── B5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $\dfrac{dy}{dx}=4x$ and $y(1)=2$, the value of $y(2)$ is
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $10$
+\item[C)] $2$
+\item[D)] $8$
+\item[E)] $4$
+\end{itemize}
+
+\ans{D) $8$}
+\method{$y=2x^2+C$ and $2(1)^2+C=2$ gives $C=0$, so $y=2x^2$ and $y(2)=8$. Decoys: A computed only the change $y(2)-y(1)=8-2=6$ and forgot to add $y(1)$; B took $C=y(1)=2$, giving $y=2x^2+2$ and $10$; C evaluated the solution at $x=1$; E integrated $4x$ as $2x$, giving $y=2x$ and $4$.}
+\inv{Repeat with $y(1)=k$. Show $y(2)=8+(k-2)$, and explain why changing the initial condition slides the whole curve vertically without changing any gradient.}
+
+%── B6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The total area between $y=x^2-1$ and the $x$-axis for $0\leq x\leq 2$ is
+\begin{itemize}
+\item[A)] $\dfrac23$
+\item[B)] $2$
+\item[C)] $\dfrac43$
+\item[D)] $0$
+\item[E)] $\dfrac83$
+\end{itemize}
+
+\ans{B) $2$}
+\method{The curve crosses at $x=1$. $\displaystyle\int_0^1(x^2-1)\,dx=\dfrac13-1=-\dfrac23$, so the lower lobe has area $\dfrac23$; $\displaystyle\int_1^2(x^2-1)\,dx=\left(\dfrac83-2\right)-\left(\dfrac13-1\right)=\dfrac43$. Total $=\dfrac23+\dfrac43=2$. Decoys: A used only the lower lobe; C used only the upper lobe; D assumed the two lobes cancel; E integrated $x^2$ and ignored the $-1$.}
+\inv{Find $c$ such that $\displaystyle\int_0^2(x^2-c)\,dx=0$. Sketch that curve and explain why its two lobes on $[0,2]$ have equal areas.}
+
+%── B7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $\displaystyle\int_0^2 f(x)\,dx=5$ and $\displaystyle\int_0^5 f(x)\,dx=12$, the value of $\displaystyle\int_2^5 f(x)\,dx$ is
+\begin{itemize}
+\item[A)] $17$
+\item[B)] $-7$
+\item[C)] $7$
+\item[D)] $5$
+\item[E)] $12$
+\end{itemize}
+
+\ans{C) $7$}
+\method{Range additivity: $\displaystyle\int_0^5 f=\int_0^2 f+\int_2^5 f$, so $\displaystyle\int_2^5 f=12-5=7$. Decoys: A added the two given values; B subtracted in the wrong order, $5-12$; D returned the first given value; E returned the second given value.}
+\inv{Show that $\displaystyle\int_0^5 f=\int_0^2 f+\int_2^5 f$ for any $f$, by splitting the signed-area picture at $x=2$. Does the identity need $f\geq0$?}
+
+%── B8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Evaluate $\displaystyle\int_0^3 (x^2-2x)\,dx$ and state the total area between $y=x^2-2x$ and the $x$-axis for $0\leq x\leq 3$.
+
+\ans{integral $0$; total area $\dfrac83$}
+\method{$\displaystyle\int_0^3(x^2-2x)\,dx=\left[\dfrac{x^3}{3}-x^2\right]_0^3=9-9=0$. The curve crosses at $x=0$ and $x=2$. On $[0,2]$, $\displaystyle\int_0^2=\dfrac83-4=-\dfrac43$, area $\dfrac43$. On $[2,3]$, $\displaystyle\int_2^3=0-\left(-\dfrac43\right)=\dfrac43$, area $\dfrac43$. Total area $=\dfrac43+\dfrac43=\dfrac83$.}
+\inv{Show the two lobes have equal areas $-\dfrac43$ and $+\dfrac43$. Why does the integral vanish although the curve is not symmetric about the $x$-axis?}
+
+%── B9 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $f'(x)=3x^2-4x+1$ and $f(1)=3$, find $f(x)$ and hence $f(2)$.
+
+\ans{$f(x)=x^3-2x^2+x+3$; $f(2)=5$}
+\method{Integrate: $f(x)=x^3-2x^2+x+C$. Then $1-2+1+C=3$, so $C=3$. Hence $f(x)=x^3-2x^2+x+3$ and $f(2)=8-8+2+3=5$.}
+\inv{Show $f'(x)=(3x-1)(x-1)$ and find both turning points of $f$, giving exact $y$-values. Which is the maximum?}
+
+%── B10 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item A curve $y=f(x)$ has $f'(x)=6x-6$ and passes through $(2,1)$. Find $f(x)$ and the coordinates of its minimum point.
+
+\ans{$f(x)=3x^2-6x+1$; minimum at $(1,-2)$}
+\method{Integrate: $f(x)=3x^2-6x+C$. The point $(2,1)$ gives $12-12+C=1$, so $C=1$. Then $f'(x)=0$ at $x=1$, and $f(1)=3-6+1=-2$; since $f''=6>0$ this is a minimum.}
+\inv{Show the minimum value is $-2$ and solve $f(x)=1$. Why does the answer include the given point $(2,1)$?}
+
+%── C1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $\displaystyle\int_0^1 f=2$, $\displaystyle\int_1^3 f=5$ and $\displaystyle\int_0^4 f=11$, the value of $\displaystyle\int_3^4 f$ is
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $9$
+\item[C)] $18$
+\item[D)] $4$
+\item[E)] $7$
+\end{itemize}
+
+\ans{D) $4$}
+\method{First $\displaystyle\int_0^3 f=2+5=7$, then $\displaystyle\int_3^4 f=11-7=4$. Decoys: A used $11-5$, forgetting the piece $[0,1]$; B used $11-2$, forgetting $[1,3]$; C added all three numbers; E stopped at $\displaystyle\int_0^3 f=7$.}
+\inv{Show $\displaystyle\int_0^4 f=\int_0^1 f+\int_1^3 f+\int_3^4 f$. The three given numbers over-determine the answer: check that $2+5+4=11$, and explain what a failure of this check would mean.}
+
+%── C2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item For which function is $\displaystyle\int_0^2 f(x)\,dx$ equal to the total area between the graph and the $x$-axis?
+\begin{itemize}
+\item[A)] $f(x)=x$
+\item[B)] $f(x)=x-1$
+\item[C)] $f(x)=x^2-1$
+\item[D)] $f(x)=x^3-x$
+\item[E)] $f(x)=x^2-2x$
+\end{itemize}
+
+\ans{A) $f(x)=x$}
+\method{The integral equals the total area exactly when $f\geq0$ throughout $[0,2]$, since then no lobe cancels. Only $f(x)=x$ is non-negative there. Decoys: B has $x-1<0$ on $(0,1)$ but the solver checked only $x=2$; C has $x^2-1<0$ on $(0,1)$, again missed by checking only an endpoint; D has $x^3-x<0$ on $(0,1)$, missed by noticing only $f(2)=6>0$; E has $x^2-2x<0$ on all of $(0,2)$, missed by checking only the endpoints, where it is $0$.}
+\inv{For $f(x)=x^2-c$, find every $c$ for which the integral and the total area on $[0,2]$ disagree. What happens at the borderline case?}
+
+%── C3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item $\displaystyle\int_{-1}^{1} (x^3+3x^2)\,dx$ equals
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $4$
+\item[C)] $1$
+\item[D)] $-2$
+\item[E)] $2$
+\end{itemize}
+
+\ans{E) $2$}
+\method{The odd term integrates to $0$ over the symmetric range, and the even term doubles: $\displaystyle\int_{-1}^{1}3x^2\,dx=2\int_0^1 3x^2\,dx=2\big[x^3\big]_0^1=2$. Decoys: A assumed the whole integrand is odd; B integrated $3x^2$ as $2x^3$, giving $2-(-2)=4$; C evaluated the even term only on $[0,1]$ and forgot the factor $2$; D subtracted the even term instead of adding, $0-2$.}
+\inv{Prove that $\displaystyle\int_{-a}^{a}(\text{odd})=0$ and $\displaystyle\int_{-a}^{a}(\text{even})=2\int_0^a$. Use both to evaluate $\displaystyle\int_{-2}^{2}(x^3-4x+3)\,dx$ in one line.}
+
+%── C4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The trapezium rule with two strips is applied to $y=x^2$ and to $y=x^3$ on $[0,1]$. Which statement is true?
+\begin{itemize}
+\item[A)] both overestimate; the $x^2$ error is larger
+\item[B)] $x^2$ overestimates; $x^3$ underestimates
+\item[C)] both overestimate; the $x^3$ error is larger
+\item[D)] both underestimate
+\item[E)] both are exact
+\end{itemize}
+
+\ans{C) both overestimate; the $x^3$ error is larger}
+\method{For $x^2$: ordinates $0,\tfrac14,1$, estimate $\tfrac14\big(0+\tfrac12+1\big)=\tfrac38$, error $\tfrac38-\tfrac13=\tfrac1{24}$. For $x^3$: ordinates $0,\tfrac18,1$, estimate $\tfrac14\big(0+\tfrac14+1\big)=\tfrac5{16}$, error $\tfrac5{16}-\tfrac14=\tfrac1{16}$. Both curves are convex on $[0,1]$, so both chords lie above and both estimates are too large; $\tfrac1{16}>\tfrac1{24}$, so the $x^3$ error is larger. Decoys: A compared the two errors backwards; B thought $x^3$ is concave on $[0,1]$; D thought both are concave; E thought the rule is exact for cubics.}
+\inv{Show both errors are positive and compare $\tfrac1{24}$ with $\tfrac1{16}$. Which function is more curved on $[0,1]$, and does the size of the error agree with that?}
+
+%── C5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item A curve $y=y(x)$ satisfies $\dfrac{dy}{dx}=3x^2-12$ and $y(0)=5$. Its minimum value is
+\begin{itemize}
+\item[A)] $21$
+\item[B)] $-11$
+\item[C)] $5$
+\item[D)] $-16$
+\item[E)] $2$
+\end{itemize}
+
+\ans{B) $-11$}
+\method{Integrate: $y=x^3-12x+5$. Then $y'=0$ at $x=\pm2$, and $y''=6x$ is positive only at $x=2$, so the minimum is there: $y(2)=8-24+5=-11$. Decoys: A is the maximum value $y(-2)=21$; C is the initial value $y(0)$; D dropped the constant, $8-24=-16$; E used the stationary $x$-coordinate as if it were the value.}
+\inv{Show the maximum is $21$ at $x=-2$ and the minimum is $-11$ at $x=2$. For which constant $k$ does $y=x^3-12x+k$ have minimum value $0$?}
+
+%── C6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The total area between $y=x^3-x$ and the $x$-axis for $-1\leq x\leq 1$ is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac14$
+\item[C)] $\dfrac34$
+\item[D)] $\dfrac12$
+\item[E)] $\dfrac32$
+\end{itemize}
+
+\ans{D) $\dfrac12$}
+\method{The roots are $-1,0,1$. On $[-1,0]$, $\displaystyle\int_{-1}^0=\left[\dfrac{x^4}{4}-\dfrac{x^2}{2}\right]_{-1}^0=0-\left(\dfrac14-\dfrac12\right)=\dfrac14$. On $[0,1]$ the integral is $-\dfrac14$. Total area $=\dfrac14+\dfrac14=\dfrac12$. Decoys: A gave the definite integral, which vanishes by oddness; B used one lobe only; C integrated $-x$ as $-x^2$ on one lobe, giving $\dfrac14+\dfrac12=\dfrac34$; E made that same slip on both lobes, giving $\dfrac32$.}
+\inv{Show each lobe has area $\dfrac14$ and explain why the two lobes here are equal. What is $\displaystyle\int_{-1}^{1}(x^3-x)\,dx$, and which quantity does it measure?}
+
+%── C7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $F(x)=\displaystyle\int_0^x (t^2-t)\,dt$, $F$ has a stationary point at $x=1$. The value of $F(1)$ is
+\begin{itemize}
+\item[A)] $-\dfrac16$
+\item[B)] $\dfrac16$
+\item[C)] $0$
+\item[D)] $-\dfrac12$
+\item[E)] $\dfrac13$
+\end{itemize}
+
+\ans{A) $-\dfrac16$}
+\method{$F(1)=\left[\dfrac{t^3}{3}-\dfrac{t^2}{2}\right]_0^1=\dfrac13-\dfrac12=-\dfrac16$. Decoys: B lost the sign; C evaluated the integrand at $t=1$, $1-1=0$; D integrated only the $-t$ term; E integrated only the $t^2$ term.}
+\inv{Show $F'(x)=x(x-1)$ and sketch $F$ on $[0,1]$. Where is $F$ decreasing, and why does a negative $F(1)$ agree with the sign of the integrand there?}
+
+%── C8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The area enclosed between $y=x^2$ and $y=x$ is
+\begin{itemize}
+\item[A)] $\dfrac13$
+\item[B)] $\dfrac12$
+\item[C)] $\dfrac16$
+\item[D)] $\dfrac1{12}$
+\item[E)] $\dfrac56$
+\end{itemize}
+
+\ans{C) $\dfrac16$}
+\method{They meet where $x^2=x$, so $x=0$ or $x=1$, and $x\geq x^2$ on $[0,1]$. Area $=\displaystyle\int_0^1(x-x^2)\,dx=\dfrac12-\dfrac13=\dfrac16$. Decoys: A integrated $x^2$ only; B integrated $x$ only; D used $[0,\tfrac12]$ as the interval; E added the two integrals instead of subtracting.}
+\inv{Show the curves meet only at $x=0$ and $x=1$, and that $x\geq x^2$ between them. Find the area between $y=x^2$ and $y=x^3$.}
+
+%── D1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The curve $y=x^3-3x$ meets the $x$-axis at $x=-\sqrt3$, $0$ and $\sqrt3$. The total area between the curve and the $x$-axis is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac94$
+\item[C)] $9$
+\item[D)] $\dfrac92$
+\item[E)] $\dfrac52$
+\end{itemize}
+
+\ans{D) $\dfrac92$}
+\method{$\displaystyle\int_0^{\sqrt3}(x^3-3x)\,dx=\left[\dfrac{x^4}{4}-\dfrac{3x^2}{2}\right]_0^{\sqrt3}=\dfrac94-\dfrac92=-\dfrac94$, so the right lobe has area $\dfrac94$. The curve is odd, so the left lobe has the same area, and the total is $\dfrac92$. Decoys: A gave the definite integral over the symmetric range, which vanishes; B counted one lobe; C doubled the total as well as the lobe; E replaced $3x$ by $x$ but kept the limits $\pm\sqrt3$, giving area $\dfrac54$ per lobe and total $\dfrac52$.}
+\inv{Show $\displaystyle\int_0^{\sqrt3}(x^3-3x)\,dx=-\dfrac94$ and explain why the total area is twice its size. What is $\displaystyle\int_{-\sqrt3}^{\sqrt3}(x^3-3x)\,dx$?}
+
+%── D2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The line $y=-2$ touches the curve $y=x^3-3x$ at $x=1$. The area enclosed between the curve and the line is
+\begin{itemize}
+\item[A)] $\dfrac{27}{4}$
+\item[B)] $\dfrac{27}{2}$
+\item[C)] $\dfrac34$
+\item[D)] $6$
+\item[E)] $\dfrac{21}{4}$
+\end{itemize}
+
+\ans{A) $\dfrac{27}{4}$}
+\method{Subtract: $x^3-3x+2=(x-1)^2(x+2)$, which is positive between $x=-2$ and $x=1$. Its integral is $\left[\dfrac{x^4}{4}-\dfrac{3x^2}{2}+2x\right]_{-2}^{1}=\dfrac34-(-6)=\dfrac{27}{4}$. Decoys: B doubled the area; C used $x=0$ as the lower limit, $\dfrac34$; D used only the value at $x=-2$, $6$; E dropped the sign on the lower-limit value and subtracted, $6-\dfrac34=\dfrac{21}{4}$.}
+\inv{Show $x^3-3x+2=(x-1)^2(x+2)$, and explain why the double root at $x=1$ is exactly what "the line touches the curve" means. Where does the line meet the curve again?}
+
+%── D3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The area enclosed between $y=x^2$ and $y=3-2x$ is
+\begin{itemize}
+\item[A)] $\dfrac{16}{3}$
+\item[B)] $\dfrac{32}{3}$
+\item[C)] $\dfrac{64}{3}$
+\item[D)] $8$
+\item[E)] $9$
+\end{itemize}
+
+\ans{B) $\dfrac{32}{3}$}
+\method{Solve $x^2=3-2x$: $x^2+2x-3=0$, so $x=-3$ or $x=1$. The line is above the parabola between them, so the area is $\displaystyle\int_{-3}^{1}(3-2x-x^2)\,dx=\left[3x-x^2-\dfrac{x^3}{3}\right]_{-3}^{1}=\dfrac53-(-9)=\dfrac{32}{3}$. Decoys: A used $x=\pm1$ as the limits, giving $\dfrac{16}{3}$; C doubled the area; D approximated the region by the triangle of base $4$ and height $4$; E used $x=0$ as the upper limit, taking only the left part, $9$.}
+\inv{Show the curves meet at $x=-3$ and $x=1$ and that the line is above the parabola between them. Find the area between them for $-1\leq x\leq 1$, and compare it with option A.}
+
+%── D4 ──────────────────────────────────────────────────────────────────────────
+\needspace{14\baselineskip}
+\item A curve $y=f(x)$ satisfies $f'(x)=3x^2-12$ and has a local maximum value of $21$.
+\begin{enumerate}
+\item[(a)] Find $f(x)$.
+\item[(b)] Evaluate $\displaystyle\int_{-2}^{2} f(x)\,dx$.
+\end{enumerate}
+
+\ans{(a) $f(x)=x^3-12x+5$ \quad (b) $20$}
+\method{(a) Integrate: $f(x)=x^3-12x+C$. The stationary points satisfy $3x^2=12$, so $x=\pm2$, and $f''(-2)<0$ makes $x=-2$ the maximum. Then $f(-2)=16+C=21$, so $C=5$. (b) The terms $x^3$ and $-12x$ are odd, so both integrate to $0$ over $[-2,2]$; only the constant survives, giving $20$.}
+\inv{Explain why $\displaystyle\int_{-2}^{2}(x^3-12x)\,dx=0$ without integrating, and use it to write (b) in one line. What is the minimum value of $f$?}
+
+%── D5 ──────────────────────────────────────────────────────────────────────────
+\needspace{14\baselineskip}
+\item A curve $y=f(x)$ satisfies $f'(x)=x^2-2x$ and passes through $(3,4)$.
+\begin{enumerate}
+\item[(a)] Find $f(x)$.
+\item[(b)] Find the area between the curve and the $x$-axis for $0\leq x\leq 3$.
+\end{enumerate}
+
+\ans{(a) $f(x)=\dfrac{x^3}{3}-x^2+4$ \quad (b) $\dfrac{39}{4}$}
+\method{(a) Integrate: $f(x)=\dfrac{x^3}{3}-x^2+C$. The point $(3,4)$ gives $9-9+C=4$, so $C=4$. (b) $f'(x)=x(x-2)$, so the only stationary point in range is $x=2$, where $f(2)=\dfrac83>0$; with $f(0)=f(3)=4$, the curve stays above the axis on $[0,3]$, so no splitting is needed. Area $=\displaystyle\int_0^3\left(\dfrac{x^3}{3}-x^2+4\right)dx=\left[\dfrac{x^4}{12}-\dfrac{x^3}{3}+4x\right]_0^3=\dfrac{27}{4}-9+12=\dfrac{39}{4}$.}
+\inv{Show $f$ has minimum value $\dfrac83$ at $x=2$, and deduce that the curve does not cross the axis on $[0,3]$. Find the area between the curve and the axis for $-1\leq x\leq 0$.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Top 5 Patterns --- Worksheet \#4}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Integrate, then substitute the limits and subtract:} the antiderivative first, arithmetic second; the lower limit is subtracted, never added. \seealso{A1, A3, A4, B1, C7}
+  \item \textbf{The integral is signed, the area is not:} split at every crossing and add the sizes of the lobes. \seealso{A5, A10, B2, B6, B8, C6}
+  \item \textbf{Odd over a symmetric range gives zero:} use it before integrating anything, and remember the even half doubles. \seealso{A9, C3, C6, D1, D4}
+  \item \textbf{Undo, then absorb the constant:} $y'=f(x)$ means $y=\int f+C$, and one point fixes $C$; the stationary points then come from $y'=0$. \seealso{A7, B5, B9, B10, C5, D4, D5}
+  \item \textbf{The accumulation function has slope equal to its integrand:} $F(x)=\int_0^x f$ gives $F'=f$, not $F=f$. \seealso{A6, B3, C7}
+\end{enumerate}
+
+\section*{Common Traps --- Worksheet \#4}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Calling the integral "the area":} a lobe below the axis contributes negatively to the integral and positively to the area. \seealso{A5, B2, B6, C6}
+  \item \textbf{Forgetting to split at a crossing:} the cancellation is silent, so the error looks like a plausible small number. \seealso{B6, B8, C6, D1}
+  \item \textbf{Reversing the concavity argument for the trapezium rule:} convex means chords above the curve, so the estimate is too large. \seealso{B4, C4}
+  \item \textbf{Dropping $+C$ or mis-solving for it:} the constant is fixed by the given point, not by the gradient. \seealso{A7, B5, B9, B10, C5}
+  \item \textbf{Reading $F(x)=\int_0^x f$ as $F(x)=f(x)$:} differentiating the accumulation returns the integrand, so $F'=f$. \seealso{A6, B3, C7}
+\end{enumerate}
+
+\SpeedClosing{``Split the range at every crossing; the integral counts signs, the area does not.''}
+
+\end{document}
