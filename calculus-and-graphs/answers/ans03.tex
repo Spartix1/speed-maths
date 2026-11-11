@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{3}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#3 --- Worked Solutions \& Investigations}{Henry Koduthore}
+\noindent\textit{New toolkit today: Product Rule $\cdot$ Chain Rule $\cdot$ Quotient Rule $\cdot$ Modulus Kinks. Product, chain and quotient are beyond TMUA depth; so are the $e^{kx}$/$\ln x$ cameos and kink gradients, which are marked (beyond TMUA) where they appear.}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section A \quad Rapid Recognition}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── A1 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=x^2(x+1)$.
+
+\ans{$3x^2+2x$}
+\method{Expand first: $y=x^3+x^2$, so $y'=3x^2+2x$. By the product rule: $2x(x+1)+x^2=3x^2+2x$.}
+\inv{For $y=x^n(x+1)$, show $y'=x^{n-1}\big((n+1)x+n\big)$. Which $n$ makes the tangent at $x=1$ horizontal? ($n=-\tfrac12$.)}
+
+%── A2 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=(2x+1)^5$.
+
+\ans{$10(2x+1)^4$}
+\method{Outer derivative $5(2x+1)^4$, inner derivative $2$: $y'=10(2x+1)^4$.}
+\inv{For $y=(ax+b)^5$, show the tangent at $x=0$ has gradient $5ab^4$. Find integers $a,b$ with $b\neq0$ for which that gradient is $80$.}
+
+%── A3 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=e^{4x}$. (beyond TMUA)
+
+\ans{$4e^{4x}$}
+\method{$\dfrac{d}{dx}e^{kx}=ke^{kx}$, so $y'=4e^{4x}$.}
+\inv{Explain why $(e^{kx})'=ke^{kx}$ is the only derivative proportional to the function itself, and what that says about a quantity growing at a rate proportional to its size.}
+
+%── A4 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=\dfrac{x}{x+1}$.
+
+\ans{$\dfrac{1}{(x+1)^2}$}
+\method{$\dfrac{1\cdot(x+1)-x\cdot1}{(x+1)^2}=\dfrac{1}{(x+1)^2}$.}
+\inv{For $y=\dfrac{x}{x+a}$, show $y'=\dfrac{a}{(x+a)^2}$. For which $a$ is the gradient at $x=0$ equal to $1$?}
+
+%── A5 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=(x^2+3)^4$.
+
+\ans{$8x(x^2+3)^3$}
+\method{Outer $4(x^2+3)^3$, inner $2x$: $y'=8x(x^2+3)^3$.}
+\inv{For $y=(x^2+k)^4$, show the gradient at $x=1$ is $8(1+k)^3$. Find $k>0$ for which that gradient is $64$.}
+
+%── A6 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=\sqrt{3x+1}$.
+
+\ans{$\dfrac{3}{2\sqrt{3x+1}}$}
+\method{Write $y=(3x+1)^{1/2}$; then $y'=\tfrac12(3x+1)^{-1/2}\cdot3=\dfrac{3}{2\sqrt{3x+1}}$.}
+\inv{For $y=\sqrt{ax+b}$, show $y'=\dfrac{a}{2\sqrt{ax+b}}$. For which $a,b$ is the tangent at $x=0$ the line $y=x+1$? ($a=2$, $b=1$.)}
+
+%── A7 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=x^3\ln x$, $x>0$. (beyond TMUA)
+
+\ans{$x^2(1+3\ln x)$}
+\method{Product rule: $3x^2\ln x+x^3\cdot\dfrac1x=x^2(3\ln x+1)$.}
+\inv{Show that $x^3\ln x$ has a stationary point at $x=e^{-1/3}$, and explain why the domain $x>0$ is part of the question.}
+
+%── A8 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=(x+1)(x-2)(x+3)$.
+
+\ans{$3x^2+4x-5$}
+\method{Expand: $(x+1)(x-2)(x+3)=x^3+2x^2-5x-6$, so $y'=3x^2+4x-5$.}
+\inv{For $y=(x-a)(x-b)(x-c)$, show $y'$ is the sum of the three products of two factors. What is $y'$ at $x=a$?}
+
+%── A9 ──────────────────────────────────────────────────────────────────────────
+\item Differentiate $y=\dfrac{x^2+1}{x-1}$.
+
+\ans{$\dfrac{x^2-2x-1}{(x-1)^2}$}
+\method{$\dfrac{2x(x-1)-(x^2+1)}{(x-1)^2}=\dfrac{2x^2-2x-x^2-1}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}$.}
+\inv{Show $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$, and differentiate both forms. Why do the answers agree?}
+
+%── A10 ─────────────────────────────────────────────────────────────────────────
+\item The function $f(x)=|x-3|$ is not differentiable at $x=3$. State its gradient just to the left and just to the right of $3$. (beyond TMUA)
+
+\ans{left $-1$; right $+1$}
+\method{For $x<3$, $f(x)=3-x$, so the gradient is $-1$; for $x>3$, $f(x)=x-3$, so the gradient is $+1$. The one-sided gradients disagree at $x=3$, so no tangent exists there.}
+\inv{Explain why $|x-a|$ equals $x-a$ on one side of $a$ and $-(x-a)$ on the other, and why the two one-sided gradients disagree at $a$. Sketch the graph and mark the kink.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section B \quad Manipulation Drills}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── B1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=(x^2+1)(x+3)$.
+\begin{itemize}
+\item[A)] $2x$
+\item[B)] $3x^2+1$
+\item[C)] $3x^2+6x+1$
+\item[D)] $3x^2+6x+4$
+\item[E)] $3x^2+6x$
+\end{itemize}
+
+\ans{C) $3x^2+6x+1$}
+\method{Expand: $x^3+3x^2+x+3$, so $y'=3x^2+6x+1$. By the product rule, $2x(x+3)+(x^2+1)=3x^2+6x+1$. Decoys: A multiplies the derivatives, $(2x)(1)$; B differentiates only the $x^3$ and $x$ terms; D differentiates the constant $3$ as $3$, adding it to the derivative; E drops the constant $1$.}
+\inv{The derivative $3x^2(x+1)+(x^3+1)$ is a product rule in disguise. Name $u$ and $v$ with $y'=(uv)'$, write down $y$, and check by differentiating.}
+
+%── B2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=(3x^2+1)^4$.
+\begin{itemize}
+\item[A)] $24x(3x^2+1)^3$
+\item[B)] $4(3x^2+1)^3$
+\item[C)] $24x(3x^2+1)^4$
+\item[D)] $6x(3x^2+1)^3$
+\item[E)] $8x(3x^2+1)^3$
+\end{itemize}
+
+\ans{A) $24x(3x^2+1)^3$}
+\method{Outer $4(3x^2+1)^3$, inner $6x$: $y'=24x(3x^2+1)^3$. Decoys: B forgets the inner derivative; C keeps the outer power $4$; D drops the outer $4$; E uses $2x$ as the inner derivative instead of $6x$.}
+\inv{For $y=(ax^2+1)^4$, show $y'=8ax(ax^2+1)^3$. Show $x=0$ is stationary for every $a$, and classify it for $a>0$, $a<0$ and $a=0$.}
+
+%── B3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=\dfrac{2x+1}{x-1}$.
+\begin{itemize}
+\item[A)] $\dfrac{2}{(x-1)^2}$
+\item[B)] $\dfrac{3}{(x-1)^2}$
+\item[C)] $-\dfrac{3}{(x-1)}$
+\item[D)] $\dfrac{4x-1}{(x-1)^2}$
+\item[E)] $-\dfrac{3}{(x-1)^2}$
+\end{itemize}
+
+\ans{E) $-\dfrac{3}{(x-1)^2}$}
+\method{$\dfrac{2(x-1)-(2x+1)}{(x-1)^2}=\dfrac{2x-2-2x-1}{(x-1)^2}=-\dfrac{3}{(x-1)^2}$. Decoys: A multiplies the derivatives, $2\cdot1$; B loses the minus sign; C forgets to square the denominator; D adds the terms instead of subtracting, $2(x-1)+(2x+1)=4x-1$.}
+\inv{Show that no tangent to $y=\dfrac{2x+1}{x-1}$ is horizontal, and find where the gradient is $-\dfrac34$.}
+
+%── B4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The tangent to $y=(x^2+1)^3$ at $x=1$ has gradient
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $12$
+\item[C)] $24$
+\item[D)] $48$
+\item[E)] $2$
+\end{itemize}
+
+\ans{C) $24$}
+\method{$y'=3(x^2+1)^2\cdot2x=6x(x^2+1)^2$. At $x=1$: $6\cdot4=24$. Decoys: A drops $(x^2+1)^2$, leaving $6x$; B drops the inner $x$, leaving $3(x^2+1)^2=12$; D keeps the cube power, $6\cdot8=48$; E takes the inner derivative $2x$ alone.}
+\inv{Show that $y'=6x(x^2+1)^2$ is odd: $y'(-x)=-y'(x)$. What does that say about the tangents at $x=1$ and $x=-1$?}
+
+%── B5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=x^2e^{3x}$. (beyond TMUA)
+\begin{itemize}
+\item[A)] $6xe^{3x}$
+\item[B)] $3x^2e^{3x}$
+\item[C)] $2xe^{3x}$
+\item[D)] $xe^{3x}(3x+2)$
+\item[E)] $xe^{3x}(2x+3)$
+\end{itemize}
+
+\ans{D) $xe^{3x}(3x+2)$}
+\method{Product rule with $(e^{3x})'=3e^{3x}$: $y'=2xe^{3x}+3x^2e^{3x}=xe^{3x}(3x+2)$. Decoys: A multiplies the derivatives, $(2x)(3e^{3x})$; B drops $u'$; C drops $v'$; E swaps the two coefficients when collecting terms, giving $2x^2+3x$.}
+\inv{For $y=xe^{-x}$, show $y'=(1-x)e^{-x}$, locate the stationary point, and classify it. Why does the curve flatten as $x\to\\infty$?}
+
+%── B6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=\ln(5x)$, $x>0$. (beyond TMUA)
+\begin{itemize}
+\item[A)] $\dfrac{1}{5x}$
+\item[B)] $\dfrac{1}{x}$
+\item[C)] $\dfrac{5}{x}$
+\item[D)] $5$
+\item[E)] $\ln 5+\dfrac{1}{x}$
+\end{itemize}
+
+\ans{B) $\dfrac{1}{x}$}
+\method{$\ln(5x)=\ln5+\ln x$, so $y'=0+\dfrac1x$. By the chain rule, $\dfrac{1}{5x}\cdot5=\dfrac1x$. Decoys: A forgets the inner $5$; C keeps the $5$ instead of cancelling it; D differentiates the inner function only; E differentiates $\ln5$ as though it survived.}
+\inv{Show that $\ln(5x)=\ln5+\ln x$ for $x>0$, and deduce the derivative. Why does the constant $\ln5$ disappear?}
+
+%── B7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=\dfrac{x+1}{x^2+1}$.
+\begin{itemize}
+\item[A)] $\dfrac{1-2x-x^2}{(x^2+1)^2}$
+\item[B)] $\dfrac{x^2+1-2x}{(x^2+1)^2}$
+\item[C)] $\dfrac{1+2x-x^2}{(x^2+1)^2}$
+\item[D)] $\dfrac{3x^2+2x+1}{(x^2+1)^2}$
+\item[E)] $\dfrac{1}{2x}$
+\end{itemize}
+
+\ans{A) $\dfrac{1-2x-x^2}{(x^2+1)^2}$}
+\method{$\dfrac{1\cdot(x^2+1)-(x+1)\cdot2x}{(x^2+1)^2}=\dfrac{x^2+1-2x^2-2x}{(x^2+1)^2}=\dfrac{1-2x-x^2}{(x^2+1)^2}$. Decoys: B forgets the $2x$ factor on $(x+1)$; C flips the sign of the middle term; D adds the numerator terms; E differentiates top and bottom separately.}
+\inv{Show $y'=\dfrac{1-2x-x^2}{(x^2+1)^2}$ and find where the tangent is horizontal.}
+
+%── B8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=x\sqrt{x+1}$.
+
+\ans{$\dfrac{3x+2}{2\sqrt{x+1}}$}
+\method{Product rule plus chain: $y'=\sqrt{x+1}+x\cdot\dfrac{1}{2\sqrt{x+1}}=\dfrac{2(x+1)+x}{2\sqrt{x+1}}=\dfrac{3x+2}{2\sqrt{x+1}}$.}
+\inv{Show $x\sqrt{x+1}=(x+1)^{3/2}-(x+1)^{1/2}$, differentiate that form, and check it agrees with the product-rule answer.}
+
+%── B9 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=\dfrac{x^2+2x+3}{x+1}$.
+
+\ans{$\dfrac{x^2+2x-1}{(x+1)^2}$}
+\method{$\dfrac{(2x+2)(x+1)-(x^2+2x+3)}{(x+1)^2}=\dfrac{2x^2+4x+2-x^2-2x-3}{(x+1)^2}=\dfrac{x^2+2x-1}{(x+1)^2}$.}
+\inv{Show $\dfrac{x^2+2x+3}{x+1}=x+1+\dfrac{2}{x+1}$ and differentiate this form. Which route is faster, and why?}
+
+%── B10 ─────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Differentiate $y=(x^2+1)^{3/2}$ and evaluate the derivative at $x=1$.
+
+\ans{$3x\sqrt{x^2+1}$; at $x=1$ it is $3\sqrt2$}
+\method{$y'=\tfrac32(x^2+1)^{1/2}\cdot2x=3x\sqrt{x^2+1}$; at $x=1$, $3\sqrt2$.}
+\inv{Show $y'=3x\sqrt{x^2+1}$ and find every $x$ where the gradient is $3\sqrt2$.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section C \quad Substitution \& Structure}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── C1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $f(x)=x^2g(x)$, with $g(2)=3$ and $g'(2)=-1$, find $f'(2)$.
+\begin{itemize}
+\item[A)] $8$
+\item[B)] $12$
+\item[C)] $-4$
+\item[D)] $10$
+\item[E)] $2$
+\end{itemize}
+
+\ans{A) $8$}
+\method{$f'=2xg+x^2g'$, so $f'(2)=4\cdot3+4\cdot(-1)=8$. Decoys: B keeps only $2xg$; C keeps only $x^2g'$; D uses $xg'$ instead of $x^2g'$, giving $12-2=10$; E drops the $2$ in $2xg$, giving $6-4=2$.}
+\inv{Show that if $f(x)=x^ng(x)$ then $f'(x)=x^{n-1}\big(ng(x)+xg'(x)\big)$. Use it on $x^3\ln x$.}
+
+%── C2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The table gives $f(2)=3$, $f'(2)=5$, $g(1)=2$ and $g'(1)=4$. For $h(x)=f(g(x))$, find $h'(1)$.
+\begin{itemize}
+\item[A)] $8$
+\item[B)] $15$
+\item[C)] $20$
+\item[D)] $5$
+\item[E)] $4$
+\end{itemize}
+
+\ans{C) $20$}
+\method{$h'(1)=f'(g(1))g'(1)=f'(2)\cdot4=20$. Decoys: A multiplies $g(1)g'(1)=8$; B multiplies $f(2)f'(2)=15$; D uses $f'(2)$ alone; E uses $g'(1)$ alone.}
+\inv{Show that $h'(1)$ depends on $f'(g(1))$ and $g'(1)$ but not on $f(g(1))$. Construct a table where $f(1)$ changes but $h'(1)$ does not.}
+
+%── C3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The gradient of $y=(x^2-3x+1)^5$ at $x=0$ is
+\begin{itemize}
+\item[A)] $15$
+\item[B)] $-15$
+\item[C)] $5$
+\item[D)] $-3$
+\item[E)] $-75$
+\end{itemize}
+
+\ans{B) $-15$}
+\method{$y'=5(x^2-3x+1)^4(2x-3)$; at $x=0$ the inner value is $1$, so $y'=5\cdot1\cdot(-3)=-15$. Decoys: A loses the sign; C keeps the outer $5$ only; D keeps the inner derivative only; E applies the outer power $5$ a second time, $5\cdot5\cdot(-3)$.}
+\inv{Find all stationary points of $y=(x^2-3x+1)^5$, and explain why $x=0$ is not one of them.}
+
+%── C4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The tangent to $y=\dfrac{x^2}{x+1}$ is horizontal at
+\begin{itemize}
+\item[A)] $x=0$ only
+\item[B)] $x=-2$ only
+\item[C)] $x=-1$
+\item[D)] $x=0$ or $x=-2$
+\item[E)] $x=0$ or $x=2$
+\end{itemize}
+
+\ans{D) $x=0$ or $x=-2$}
+\method{$y'=\dfrac{2x(x+1)-x^2}{(x+1)^2}=\dfrac{x^2+2x}{(x+1)^2}=\dfrac{x(x+2)}{(x+1)^2}$, zero at $x=0$ and $x=-2$. Decoys: A divides by $x+2$ and loses $x=-2$; B divides by $x$ and loses $x=0$; C sets the denominator to zero, where the function is undefined; E makes a sign slip, reading $x-2=0$.}
+\inv{Show $y'=\dfrac{x(x+2)}{(x+1)^2}$ and sketch the sign of $y'$. On which intervals is the function increasing?}
+
+%── C5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The gradient of $y=\sqrt{x^2+6x}$ at $x=3$ is
+\begin{itemize}
+\item[A)] $\dfrac{\sqrt3}{3}$
+\item[B)] $2\sqrt3$
+\item[C)] $6$
+\item[D)] $\dfrac{4\sqrt3}{3}$
+\item[E)] $\dfrac{2\sqrt3}{3}$
+\end{itemize}
+
+\ans{E) $\dfrac{2\sqrt3}{3}$}
+\method{$y'=\dfrac{2x+6}{2\sqrt{x^2+6x}}=\dfrac{x+3}{\sqrt{x^2+6x}}$; at $x=3$, $\dfrac{6}{\sqrt{27}}=\dfrac{6}{3\sqrt3}=\dfrac{2}{\sqrt3}=\dfrac{2\sqrt3}{3}$. Decoys: A cancels the $2$ from the numerator but leaves it in the denominator, giving $\dfrac{6}{2\sqrt{27}}=\dfrac{\sqrt3}{3}$; B simplifies $\sqrt{27}$ as $\sqrt3$, giving $\dfrac{6}{\sqrt3}=2\sqrt3$; C keeps the numerator only; D omits the factor $\tfrac12$ from differentiating the square root, giving $\dfrac{12}{\sqrt{27}}=\dfrac{4\sqrt3}{3}$.}
+\inv{Show that the tangent to $y=\sqrt{x^2+6x}$ is vertical where the expression under the root is zero. Find those points and explain the graph there.}
+
+%── C6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The function $y=(x-1)^2(x+2)$ is increasing on
+\begin{itemize}
+\item[A)] $x<-1$ or $x>1$
+\item[B)] $-1<x<1$
+\item[C)] $x>1$
+\item[D)] $x<-1$
+\item[E)] all real $x$
+\end{itemize}
+
+\ans{A) $x<-1$ or $x>1$}
+\method{$y'=2(x-1)(x+2)+(x-1)^2=(x-1)(2x+4+x-1)=3(x-1)(x+1)$, positive outside the roots. Decoys: B gives the decreasing interval; C keeps only the right branch; D keeps only the left branch; E assumes a squared factor never changes the sign.}
+\inv{Show $y'=3(x-1)(x+1)$ and find both turning values. Which is the maximum, and which is the minimum?}
+
+%── C7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The gradient of $y=x\sqrt{x+1}$ at $x=3$ is
+\begin{itemize}
+\item[A)] $\dfrac{11}{2}$
+\item[B)] $\dfrac{11}{4}$
+\item[C)] $\dfrac{3}{2}$
+\item[D)] $\dfrac{5}{4}$
+\item[E)] $11$
+\end{itemize}
+
+\ans{B) $\dfrac{11}{4}$}
+\method{$y'=\dfrac{3x+2}{2\sqrt{x+1}}$; at $x=3$, $\dfrac{11}{4}$. Decoys: A forgets the $2$ in the denominator; C uses the inner derivative $2x=6$ in place of $3x+2$; D uses $x+2$ in the numerator; E keeps the numerator only.}
+\inv{For $y=x\sqrt{x+1}$, show that $x=0$ is the only point where the gradient is $1$ (beware the extraneous root from squaring).}
+
+%── C8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The curve $y=(ax+1)^2$, with $a>0$, has gradient $24$ at $x=1$. Find $a$.
+\begin{itemize}
+\item[A)] $4$
+\item[B)] $12$
+\item[C)] $3$
+\item[D)] $-4$
+\item[E)] $2$
+\end{itemize}
+
+\ans{C) $3$}
+\method{$y'=2a(ax+1)$, so at $x=1$ we need $2a(a+1)=24$, i.e. $a^2+a-12=0=(a-3)(a+4)$. With $a>0$, $a=3$. Decoys: A factors with a sign slip; B uses $24/2$; D keeps the negative root; E divides $24$ by $12$.}
+\inv{Show the gradient at $x=1$ is $2a(a+1)$ and find both $a$ giving $24$. Why does the question impose $a>0$?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section D \quad Challenge}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── D1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The gradient of $y=x^2(x+1)^3$ at $x=1$ is
+\begin{itemize}
+\item[A)] $16$
+\item[B)] $12$
+\item[C)] $24$
+\item[D)] $28$
+\item[E)] $20$
+\end{itemize}
+
+\ans{D) $28$}
+\method{$y'=2x(x+1)^3+x^2\cdot3(x+1)^2$. At $x=1$: $2\cdot8+1\cdot3\cdot4=16+12=28$. Decoys: A keeps the first term only; B keeps the chain term only; C differentiates $(x+1)^3$ as $2(x+1)^2$, giving $16+8$; E adds $16+4$, using $(x+1)^3=8$ but dropping the $3$.}
+\inv{Show $y'=x(x+1)^2(5x+2)$ and find all three stationary points.}
+
+%── D2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item At which values of $x$ is $y=|x^2-4|$ not differentiable? (beyond TMUA)
+\begin{itemize}
+\item[A)] $x=\pm2$
+\item[B)] $x=0$
+\item[C)] $x=\pm2$ and $x=0$
+\item[D)] nowhere
+\item[E)] $x=2$ only
+\end{itemize}
+
+\ans{A) $x=\pm2$}
+\method{At $x=2$ and $x=-2$ the expression inside the modulus is zero, and the one-sided gradients are $-4$ and $+4$ there; they disagree, so the graph has a corner. At $x=0$ the curve is smooth (the modulus changes nothing near it). Decoys: B confuses the kink of $|x|$ with the kink of this composite; C adds the smooth point; D forgets that a modulus only kinks at its zeros; E notices only one kink.}
+\inv{Show the one-sided gradients of $|x^2-4|$ at $x=2$ are $-4$ on the left and $+4$ on the right, and explain why the curve has a corner there. Where else is it not differentiable?}
+
+%── D3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The tangent to $y=x\sqrt{x+1}$ at $x=0$ is
+\begin{itemize}
+\item[A)] $y=2x$
+\item[B)] $y=x$
+\item[C)] $y=\dfrac{x}{2}$
+\item[D)] $y=2x+1$
+\item[E)] $y=0$
+\end{itemize}
+
+\ans{B) $y=x$}
+\method{At $x=0$, $y=0$ and $y'=\dfrac{3x+2}{2\sqrt{x+1}}=1$, so the tangent is $y=x$. Decoys: A forgets the $2$ in the denominator; C halves twice; D forgets that the point is $(0,0)$; E assumes a zero value means a horizontal tangent.}
+\inv{Find the tangent to $y=x\sqrt{x+1}$ at $x=0$ and show it passes through the origin. Is there another point on the curve with gradient $1$? Justify your answer.}
+
+%── D4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The curve $y=\dfrac{ax+2}{x-1}$ has gradient $-3$ at $x=2$. Find $a$.
+\begin{itemize}
+\item[A)] $-5$
+\item[B)] $5$
+\item[C)] $1$
+\item[D)] $-1$
+\item[E)] $-2$
+\end{itemize}
+
+\ans{C) $1$}
+\method{$y'=\dfrac{a(x-1)-(ax+2)}{(x-1)^2}=\dfrac{-(a+2)}{(x-1)^2}$. At $x=2$ this is $-(a+2)$, so $-(a+2)=-3$ and $a=1$. Decoys: A solves $-(a+2)=3$; B distributes the minus only to $a$, writing $-a+2=-3$, so $a=5$; D differentiates $x-1$ as $x+1$, giving $a-2=-3$, so $a=-1$; E sets the gradient to zero, $-(a+2)=0$, so $a=-2$.}
+\inv{Show $y'=-\dfrac{a+2}{(x-1)^2}$. For which $a$ is the gradient the same at every $x$? What is the curve then?}
+
+%── D5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Let $f(1)=2$ and $g(1)=3$. The derivatives at $x=1$ satisfy $(fg)'(1)=7$ and $\left(\dfrac{f}{g}\right)'(1)=-\dfrac19$.
+\begin{enumerate}
+\item[(a)] Find $f'(1)$ and $g'(1)$.
+\item[(b)] Hence find $(f^2g)'(1)$.
+\end{enumerate}
+
+\ans{$f'(1)=1$, $g'(1)=2$; $(f^2g)'(1)=20$}
+\method{(a) The product rule gives $f'g+fg'=7$, so $3f'+2g'=7$. The quotient rule gives $\dfrac{f'g-fg'}{g^2}=-\dfrac19$, so $\dfrac{3f'-2g'}{9}=-\dfrac19$ and $3f'-2g'=-1$. Adding, $6f'=6$, so $f'=1$; then $3+2g'=7$, so $g'=2$. (b) $(f^2)'=2ff'=4$ at $x=1$, so $(f^2g)'(1)=(f^2)'g+f^2g'=4\cdot3+4\cdot2=20$.}
+\inv{Show that $\dfrac{(fg)'}{fg}=\dfrac{f'}{f}+\dfrac{g'}{g}$ and $\dfrac{(f/g)'}{f/g}=\dfrac{f'}{f}-\dfrac{g'}{g}$ wherever the functions are non-zero. Use the first identity to differentiate $x^2(x+1)^3$ in one line.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Top 5 Patterns --- Worksheet \#3}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Name the outermost operation first:} product, quotient or composite decides the rule; everything inside is then a separate, smaller derivative. \seealso{A1, A2, A5, B2, B8, D1}
+  \item \textbf{Chain rule: outer derivative times inner derivative:} the inner derivative is the step students forget most often. \seealso{A2, A5, A6, B4, C3, C8}
+  \item \textbf{Quotient rule order matters:} $\dfrac{u'v-uv'}{v^2}$; reversing the numerator changes only the sign, and forgetting to square $v$ is the other common slip. \seealso{A4, A9, B3, B7, C4, D4}
+  \item \textbf{Simplify before you differentiate:} expand a product of polynomials, split a fraction, or use $\ln(5x)=\ln5+\ln x$. \seealso{A1, A8, B6, B9}
+  \item \textbf{A composite is stationary when its inner derivative is zero:} $(f(g))'=f'(g)g'$, so solve $g'=0$ (unless $f'(g)=0$). \seealso{C3, C4, C6, D1}
+\end{enumerate}
+
+\section*{Common Traps --- Worksheet \#3}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{$(uv)'\neq u'v'$:} differentiating each factor and multiplying gives the wrong derivative every time. \seealso{B1, B3, B5}
+  \item \textbf{Chain rule skipped on the inner polynomial:} $(2x+1)^5$ is not $5(2x+1)^4$. \seealso{A2, B2, B4}
+  \item \textbf{Quotient differentiated as $u'/v'$:} the quotient rule is not a quotient of derivatives. \seealso{A4, B3, B7}
+  \item \textbf{The modulus kinks where its argument is zero:} away from those points it is differentiable; at them the one-sided gradients disagree. \seealso{A10, D2}
+  \item \textbf{$\ln x$ derivative is $1/x$, not $x\ln x$:} and $\ln(5x)$ has the same derivative as $\ln x$. \seealso{B6}
+\end{enumerate}
+
+\SpeedClosing{``Read the function as a recipe --- the outermost operation differentiates first.''}
+
+\end{document}

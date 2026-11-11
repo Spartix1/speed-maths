@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{3}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#3}{Henry Koduthore}
+\SpeedMeta{The product, chain and quotient rules as one differentiation machinery}{product rule, chain rule, quotient rule, modulus kinks}
+\noindent\textit{New toolkit today: Product Rule $\cdot$ Chain Rule $\cdot$ Quotient Rule $\cdot$ Modulus Kinks. Product, chain and quotient are beyond TMUA depth; so are the $e^{kx}$/$\ln x$ cameos and kink gradients, which are marked (beyond TMUA) where they appear.}
+
+\vspace{2pt}
+\noindent\textit{Attempt each question before checking answers. Time yourself. No calculators.}
+
+\section*{Section A \quad Rapid Recognition \hfill{\normalfont\small($\leq$15 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Differentiate, simplify lightly, move on. No working shown needed.}
+
+\begin{enumerate}
+
+\item Differentiate $y=x^2(x+1)$.
+
+\item Differentiate $y=(2x+1)^5$.
+
+\item Differentiate $y=e^{4x}$. (beyond TMUA)
+
+\item Differentiate $y=\dfrac{x}{x+1}$.
+
+\item Differentiate $y=(x^2+3)^4$.
+
+\item Differentiate $y=\sqrt{3x+1}$.
+
+\item Differentiate $y=x^3\ln x$, $x>0$. (beyond TMUA)
+
+\item Differentiate $y=(x+1)(x-2)(x+3)$.
+
+\item Differentiate $y=\dfrac{x^2+1}{x-1}$.
+
+\item The function $f(x)=|x-3|$ is not differentiable at $x=3$. State its gradient just to the left and just to the right of $3$. (beyond TMUA)
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section B \quad Manipulation Drills \hfill{\normalfont\small($\leq$50 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{One rule per item, clean algebra. Seven multiple-choice items (A--E, exactly one correct) and three written items.}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=(x^2+1)(x+3)$.
+\begin{itemize}
+\item[A)] $2x$
+\item[B)] $3x^2+1$
+\item[C)] $3x^2+6x+1$
+\item[D)] $3x^2+6x+4$
+\item[E)] $3x^2+6x$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=(3x^2+1)^4$.
+\begin{itemize}
+\item[A)] $24x(3x^2+1)^3$
+\item[B)] $4(3x^2+1)^3$
+\item[C)] $24x(3x^2+1)^4$
+\item[D)] $6x(3x^2+1)^3$
+\item[E)] $8x(3x^2+1)^3$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=\dfrac{2x+1}{x-1}$.
+\begin{itemize}
+\item[A)] $\dfrac{2}{(x-1)^2}$
+\item[B)] $\dfrac{3}{(x-1)^2}$
+\item[C)] $-\dfrac{3}{(x-1)}$
+\item[D)] $\dfrac{4x-1}{(x-1)^2}$
+\item[E)] $-\dfrac{3}{(x-1)^2}$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The tangent to $y=(x^2+1)^3$ at $x=1$ has gradient
+\begin{itemize}
+\item[A)] $6$
+\item[B)] $12$
+\item[C)] $24$
+\item[D)] $48$
+\item[E)] $2$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=x^2e^{3x}$. (beyond TMUA)
+\begin{itemize}
+\item[A)] $6xe^{3x}$
+\item[B)] $3x^2e^{3x}$
+\item[C)] $2xe^{3x}$
+\item[D)] $xe^{3x}(3x+2)$
+\item[E)] $xe^{3x}(2x+3)$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=\ln(5x)$, $x>0$. (beyond TMUA)
+\begin{itemize}
+\item[A)] $\dfrac{1}{5x}$
+\item[B)] $\dfrac{1}{x}$
+\item[C)] $\dfrac{5}{x}$
+\item[D)] $5$
+\item[E)] $\ln 5+\dfrac{1}{x}$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item Differentiate $y=\dfrac{x+1}{x^2+1}$.
+\begin{itemize}
+\item[A)] $\dfrac{1-2x-x^2}{(x^2+1)^2}$
+\item[B)] $\dfrac{x^2+1-2x}{(x^2+1)^2}$
+\item[C)] $\dfrac{1+2x-x^2}{(x^2+1)^2}$
+\item[D)] $\dfrac{3x^2+2x+1}{(x^2+1)^2}$
+\item[E)] $\dfrac{1}{2x}$
+\end{itemize}
+
+\needspace{6\baselineskip}
+\item Differentiate $y=x\sqrt{x+1}$.
+
+\needspace{6\baselineskip}
+\item Differentiate $y=\dfrac{x^2+2x+3}{x+1}$.
+
+\needspace{6\baselineskip}
+\item Differentiate $y=(x^2+1)^{3/2}$ and evaluate the derivative at $x=1$.
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section C \quad Substitution \& Structure \hfill{\normalfont\small($\leq$90 s each)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Spot which rule is doing the work. Eight multiple-choice items (A--E, exactly one correct).}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item Given $f(x)=x^2g(x)$, with $g(2)=3$ and $g'(2)=-1$, find $f'(2)$.
+\begin{itemize}
+\item[A)] $8$
+\item[B)] $12$
+\item[C)] $-4$
+\item[D)] $10$
+\item[E)] $2$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The table gives $f(2)=3$, $f'(2)=5$, $g(1)=2$ and $g'(1)=4$. For $h(x)=f(g(x))$, find $h'(1)$.
+\begin{itemize}
+\item[A)] $8$
+\item[B)] $15$
+\item[C)] $20$
+\item[D)] $5$
+\item[E)] $4$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The gradient of $y=(x^2-3x+1)^5$ at $x=0$ is
+\begin{itemize}
+\item[A)] $15$
+\item[B)] $-15$
+\item[C)] $5$
+\item[D)] $-3$
+\item[E)] $-75$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The tangent to $y=\dfrac{x^2}{x+1}$ is horizontal at
+\begin{itemize}
+\item[A)] $x=0$ only
+\item[B)] $x=-2$ only
+\item[C)] $x=-1$
+\item[D)] $x=0$ or $x=-2$
+\item[E)] $x=0$ or $x=2$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The gradient of $y=\sqrt{x^2+6x}$ at $x=3$ is
+\begin{itemize}
+\item[A)] $\dfrac{\sqrt3}{3}$
+\item[B)] $2\sqrt3$
+\item[C)] $6$
+\item[D)] $\dfrac{4\sqrt3}{3}$
+\item[E)] $\dfrac{2\sqrt3}{3}$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The function $y=(x-1)^2(x+2)$ is increasing on
+\begin{itemize}
+\item[A)] $x<-1$ or $x>1$
+\item[B)] $-1<x<1$
+\item[C)] $x>1$
+\item[D)] $x<-1$
+\item[E)] all real $x$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The gradient of $y=x\sqrt{x+1}$ at $x=3$ is
+\begin{itemize}
+\item[A)] $\dfrac{11}{2}$
+\item[B)] $\dfrac{11}{4}$
+\item[C)] $\dfrac{3}{2}$
+\item[D)] $\dfrac{5}{4}$
+\item[E)] $11$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The curve $y=(ax+1)^2$, with $a>0$, has gradient $24$ at $x=1$. Find $a$.
+\begin{itemize}
+\item[A)] $4$
+\item[B)] $12$
+\item[C)] $3$
+\item[D)] $-4$
+\item[E)] $2$
+\end{itemize}
+
+\end{enumerate}
+
+\needspace{22\baselineskip}
+\section*{Section D \quad Challenge \hfill{\normalfont\small(TMUA / SMC difficulty)}}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\noindent\textit{Composites, kinks and a construction. Four multiple-choice items (A--E) and one written proof.}
+
+\begin{enumerate}
+
+\needspace{10\baselineskip}
+\item The gradient of $y=x^2(x+1)^3$ at $x=1$ is
+\begin{itemize}
+\item[A)] $16$
+\item[B)] $12$
+\item[C)] $24$
+\item[D)] $28$
+\item[E)] $20$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item At which values of $x$ is $y=|x^2-4|$ not differentiable? (beyond TMUA)
+\begin{itemize}
+\item[A)] $x=\pm2$
+\item[B)] $x=0$
+\item[C)] $x=\pm2$ and $x=0$
+\item[D)] nowhere
+\item[E)] $x=2$ only
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The tangent to $y=x\sqrt{x+1}$ at $x=0$ is
+\begin{itemize}
+\item[A)] $y=2x$
+\item[B)] $y=x$
+\item[C)] $y=\dfrac{x}{2}$
+\item[D)] $y=2x+1$
+\item[E)] $y=0$
+\end{itemize}
+
+\needspace{10\baselineskip}
+\item The curve $y=\dfrac{ax+2}{x-1}$ has gradient $-3$ at $x=2$. Find $a$.
+\begin{itemize}
+\item[A)] $-5$
+\item[B)] $5$
+\item[C)] $1$
+\item[D)] $-1$
+\item[E)] $-2$
+\end{itemize}
+
+\needspace{14\baselineskip}
+\item Let $f(1)=2$ and $g(1)=3$. The derivatives at $x=1$ satisfy $(fg)'(1)=7$ and $\left(\dfrac{f}{g}\right)'(1)=-\dfrac19$.
+\begin{enumerate}
+\item[(a)] Find $f'(1)$ and $g'(1)$.
+\item[(b)] Hence find $(f^2g)'(1)$.
+\end{enumerate}
+
+\end{enumerate}
+
+\SpeedClosing{``Read the function as a recipe --- the outermost operation differentiates first.''}
+
+\end{document}
