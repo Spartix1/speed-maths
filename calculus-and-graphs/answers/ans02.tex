@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{2}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#2 --- Worked Solutions \& Investigations}{Henry Koduthore}
+\noindent\textit{New toolkit today: Stationary Points $\cdot$ Sign Charts $\cdot$ The Second-Derivative Test $\cdot$ The First-Derivative Sign Test $\cdot$ Cubic Trichotomy.}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section A \quad Rapid Recognition}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── A1 ──────────────────────────────────────────────────────────────────────────
+\item A function $f$ has a stationary point at $x=2$ with $f''(2)=-5$. State the nature of the stationary point.
+
+\ans{local maximum}
+\method{$f'(2)=0$ and $f''(2)<0$, so the gradient is decreasing through zero: $+$ then $-$.}
+\inv{The condition $f''(2)<0$ is enough to guarantee a maximum, but not necessary. Show that $f(x)=-x^4$ has a maximum at $0$ even though $f''(0)=0$. What can and can't the second-derivative test tell you?}
+
+%── A2 ──────────────────────────────────────────────────────────────────────────
+\item $f(x)=x^3-3x^2$. Is $f$ increasing or decreasing at $x=1$? At $x=3$?
+
+\ans{decreasing at $x=1$; increasing at $x=3$}
+\method{$f'(x)=3x^2-6x$, so $f'(1)=-3<0$ and $f'(3)=9>0$.}
+\inv{Find the full interval on which $f$ is decreasing ($0<x<2$). Where inside it is $f$ decreasing fastest, and what is the gradient there? ($x=1$, gradient $-3$.)}
+
+%── A3 ──────────────────────────────────────────────────────────────────────────
+\item Find the $x$-coordinate of the stationary point of $y=x^2-6x+1$.
+
+\ans{$x=3$}
+\method{$\dfrac{dy}{dx}=2x-6=0$, so $x=3$.}
+\inv{For $y=x^2+bx+c$, show that the stationary point is always at $x=-\dfrac{b}{2}$, whatever $c$ is. Find the minimum value, and show that it is negative exactly when $b^2-4c>0$. Why does that match the discriminant?}
+
+%── A4 ──────────────────────────────────────────────────────────────────────────
+\item Find the coordinates of the stationary points of $y=x^3-12x$.
+
+\ans{$(-2,16)$ and $(2,-16)$}
+\method{$\dfrac{dy}{dx}=3x^2-12=0$ gives $x=\pm2$; then $y(-2)=16$ and $y(2)=-16$.}
+\inv{For $y=x^3-kx$, for which $k$ are there two stationary points, and for which none? Show that for $k>0$ the stationary values are $\pm\dfrac{2k}{3}\sqrt{\dfrac{k}{3}}$. Check with $k=12$.}
+
+%── A5 ──────────────────────────────────────────────────────────────────────────
+\item A cubic with positive $x^3$ coefficient has a local maximum value $4$ and a local minimum value $-2$. How many real roots does it have?
+
+\ans{$3$}
+\method{The curve comes up from below, rises above the $x$-axis to the maximum ($4>0$), falls below it to the minimum ($-2<0$), then rises for ever, so it crosses the $x$-axis three times.}
+\inv{Make a table of the number of real roots for every sign pattern of (maximum value, minimum value): both positive, both negative, opposite signs, and one of them zero. Explain each boundary case.}
+
+%── A6 ──────────────────────────────────────────────────────────────────────────
+\item Find and classify the stationary point of $y=2x^3-3x^2-12x$ with $x>0$.
+
+\ans{$(2,-20)$, local minimum}
+\method{$\dfrac{dy}{dx}=6x^2-6x-12=6(x-2)(x+1)=0$, so $x=2$ (since $x>0$); $y=-20$; $\dfrac{d^2y}{dx^2}=12x-6=18>0$, so minimum.}
+\inv{Classify the other stationary point, $(-1,7)$, both by the second-derivative test and by the sign of $f'$ either side. (Day 5 preview.) For which $k$ does $2x^3-3x^2-12x=k$ have three real roots? ($-20<k<7$.)}
+
+%── A7 ──────────────────────────────────────────────────────────────────────────
+\item For which values of $x$ is $f(x)=x^3-3x^2-9x+5$ decreasing?
+
+\ans{$-1<x<3$}
+\method{$f'(x)=3x^2-6x-9=3(x+1)(x-3)<0$ between the roots, so $-1<x<3$.}
+\inv{Show that $f$ decreases fastest at $x=1$, exactly midway between the stationary points. Prove that for any cubic with two stationary points, the point where $f''=0$ is always midway between them.}
+
+%── A8 ──────────────────────────────────────────────────────────────────────────
+\item How many real roots does $x^3-3x+1=0$ have?
+
+\ans{$3$}
+\method{$f'(x)=3x^2-3=0$ at $x=\pm1$; $f(-1)=3>0$ (local maximum) and $f(1)=-1<0$ (local minimum); the turning values have opposite signs, so there are $3$ real roots.}
+\inv{Locate each root between consecutive integers using sign changes: $f(-2)=-1$, $f(-1)=3$, $f(0)=1$, $f(1)=-1$, $f(2)=3$. So the roots lie in $(-2,-1)$, $(0,1)$ and $(1,2)$.}
+
+%── A9 ──────────────────────────────────────────────────────────────────────────
+\item $f(x)=5-x^4$. Show that $f''(0)=0$, then determine the nature of the stationary point at $x=0$.
+
+\ans{maximum at $(0,5)$}
+\method{$f'(x)=-4x^3$ and $f''(x)=-12x^2$, so $f'(0)=0$ and $f''(0)=0$ (the second-derivative test is inconclusive). Sign test: $f'(x)>0$ for $x<0$ and $f'(x)<0$ for $x>0$, so it is a maximum.}
+\inv{$g(x)=x^3$ also has $g'(0)=g''(0)=0$. Does it have a turning point at $0$? What does comparing $x^4$ and $x^3$ show about why $f''=0$ tells you nothing on its own?}
+
+%── A10 ─────────────────────────────────────────────────────────────────────────
+\item The curve $y=f(x)=x^3-5x^2+8x-4$ touches the $x$-axis at $x=2$. Show that $f(2)=f'(2)=0$, and find the other root of $f(x)=0$.
+
+\ans{$x=1$}
+\method{$f(2)=8-20+16-4=0$; $f'(x)=3x^2-10x+8$, so $f'(2)=12-20+8=0$. Hence $(x-2)^2$ is a factor: $f(x)=(x-2)^2(x-1)$. Expansion: $(x^2-4x+4)(x-1)=x^3-5x^2+8x-4$. The other root is $x=1$.}
+\inv{$f(1.5)>0$ and $f(2.5)>0$, but $f(0.5)<0$. Explain from the factorisation why the curve touches the axis at $x=2$ but crosses it at $x=1$. What happens to the sign around a triple root, as in $(x-2)^3$?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section B \quad Manipulation Drills}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── B1 ──────────────────────────────────────────────────────────────────────────
+\item For $y=x^3-6x^2+5$, find the $x$-coordinate of the local maximum.
+\begin{itemize}
+\item[A)] $x=4$
+\item[B)] $x=2$
+\item[C)] $x=-4$
+\item[D)] $x=0$
+\item[E)] $x=12$
+\end{itemize}
+
+\ans{D) $x=0$}
+\method{$\dfrac{dy}{dx}=3x^2-12x=3x(x-4)$, so the stationary points are $x=0$ and $x=4$; $\dfrac{d^2y}{dx^2}=6x-12$, which is $-12<0$ at $x=0$ (local maximum) and $+12>0$ at $x=4$ (local minimum). Decoys: A is the local minimum; B applies the vertex formula $-b/(2a)$ to the cubic's coefficients, $-(-12)/(2\cdot3)=2$; C is a sign slip in $3x(x-4)=0$; E differentiates $x^3$ as $x^2$ and $-6x^2$ as $-12x$, giving $y'=x^2-12x$ and the non-zero root $12$.}
+\inv{Write $y=x^3-6x^2+k$. Find the two values of $k$ for which one turning value is zero, and the number of real roots on each side of those values. Why do the turning \emph{positions} not move as $k$ changes?}
+
+%── B2 ──────────────────────────────────────────────────────────────────────────
+\item How many stationary points does $y=x^4-4x^2$ have?
+\begin{itemize}
+\item[A)] $3$
+\item[B)] $1$
+\item[C)] $2$
+\item[D)] $4$
+\item[E)] $0$
+\end{itemize}
+
+\ans{A) $3$}
+\method{$\dfrac{dy}{dx}=4x^3-8x=4x(x^2-2)$, so $x=0$ and $x=\pm\sqrt2$: three stationary points. Decoys: B keeps only $x=\sqrt2$ and drops the negative root as well as $0$; C divides by $x$ and loses $x=0$, leaving $x=\pm\sqrt2$ counted as two; D counts the roots of $y=x^2(x^2-4)$, with $x=0$ counted twice; E applies $b^2-4ac$ to the cubic $4x^3-8x$ with $c=0$, gets $0$, and concludes no roots.}
+\inv{For $y=x^4-4x^2+c$, show that the number of stationary points is independent of $c$ but the number of real roots is not. Find the values of $c$ for which the quartic has exactly $2$, $3$ and $4$ distinct real roots.}
+
+%── B3 ──────────────────────────────────────────────────────────────────────────
+\item The function $f(x)=x^3+3x$ is increasing on
+\begin{itemize}
+\item[A)] $x>0$
+\item[B)] $x<-1$ or $x>1$
+\item[C)] $-1<x<1$
+\item[D)] $x\neq0$
+\item[E)] all real $x$
+\end{itemize}
+
+\ans{E) all real $x$}
+\method{$f'(x)=3x^2+3=3(x^2+1)>0$ for every $x$, so $f$ is strictly increasing on $\mathbb{R}$. Decoys: A solves $x^2>0$ as $x>0$; B solves $3x^2-3>0$, a sign slip on the constant; C solves $3x^2-3<0$ and also flips the inequality; D solves $x^2>0$ but keeps both signs and then excludes $0$.}
+\inv{Prove that $x^3+3x$ is strictly increasing without calculus: write $x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)$ and show the second factor is positive unless $x_1=x_2=0$. What does this say about using $f'>0$ as a test?}
+
+%── B4 ──────────────────────────────────────────────────────────────────────────
+\item The diagram shows the graph of $y=f'(x)$ for a cubic $f$. Which describes the stationary points of $f$?
+
+\vspace{2pt}
+\begin{center}
+\cgDtwoB
+\end{center}
+
+\begin{itemize}
+\item[A)] local maximum at $x=-2$, local minimum at $x=0$, local maximum at $x=2$
+\item[B)] local minimum at $x=-2$, local maximum at $x=0$, local minimum at $x=2$
+\item[C)] local minimum at $x=-2$ only
+\item[D)] local maximum at $x=-2$ and $x=2$, local minimum at $x=0$
+\item[E)] local maximum at $x=0$ only
+\end{itemize}
+
+\ans{B) local minimum at $x=-2$, local maximum at $x=0$, local minimum at $x=2$}
+\method{The graph of $f'$ is negative for $x<-2$, positive for $-2<x<0$, negative for $0<x<2$, and positive for $x>2$. So $f$ falls, rises, falls, rises: a local minimum at $-2$, a local maximum at $0$, and a local minimum at $2$. Decoys: A reverses every classification; C notices only the first sign change; D reads the sign pattern as $+,-,+$, treating both outer roots as maxima; E keeps only the middle root, where $f'$ changes from $+$ to $-$.}
+\inv{Redraw the graph of $f'$ with the same three roots but a negative leading coefficient. Sketch $f$, and explain why $f$ now has two local maxima and one local minimum. How can the picture of $f'$ give you the shape of $f$ without any formula?}
+
+%── B5 ──────────────────────────────────────────────────────────────────────────
+\item For which values of $x$ is $f(x)=x^3+3x^2-9x$ increasing?
+\begin{itemize}
+\item[A)] $-3<x<1$
+\item[B)] $x>1$
+\item[C)] $x<-3$ or $x>1$
+\item[D)] $x<-3$
+\item[E)] all real $x$
+\end{itemize}
+
+\ans{C) $x<-3$ or $x>1$}
+\method{$f'(x)=3x^2+6x-9=3(x+3)(x-1)$, which is positive outside the roots, so $x<-3$ or $x>1$. Decoys: A solves $f'<0$ (the decreasing interval); B keeps only the right-hand interval; D keeps only the left-hand interval; E assumes a positive leading coefficient makes $f'$ positive everywhere.}
+\inv{For $f(x)=x^3+3x^2-9x+c$, show that the increasing intervals do not depend on $c$ but the number of real roots does. Find the range of $c$ for which $f$ has three distinct real roots.}
+
+%── B6 ──────────────────────────────────────────────────────────────────────────
+\item The curve $y=x^3+ax$ has a stationary point at $x=2$. Find $a$.
+\begin{itemize}
+\item[A)] $12$
+\item[B)] $-4$
+\item[C)] $4$
+\item[D)] $-12$
+\item[E)] $-6$
+\end{itemize}
+
+\ans{D) $-12$}
+\method{$y'=3x^2+a$, so $y'(2)=12+a=0$ and $a=-12$. Decoys: A solves $12-a=0$; B substitutes $x=2$ into $y$ instead of $y'$, so $8+2a=0$; C equates the gradient to the value, $12+a=8+2a$, giving $a=4$; E differentiates $x^3$ as $3x$, so $3x+a=0$ and $a=-6$.}
+\inv{With $a=-12$, show that the stationary point at $x=2$ is a local minimum. Find where the curve crosses the $x$-axis, and for which $a$ the curve has no stationary points at all.}
+
+%── B7 ──────────────────────────────────────────────────────────────────────────
+\item How many distinct real roots does $x^3-3x^2+4=0$ have?
+\begin{itemize}
+\item[A)] $2$
+\item[B)] $3$
+\item[C)] $1$
+\item[D)] $0$
+\item[E)] $4$
+\end{itemize}
+
+\ans{A) $2$}
+\method{$x=2$ gives $8-12+4=0$, and division gives $x^3-3x^2+4=(x-2)^2(x+1)$; check the expansion $(x^2-4x+4)(x+1)=x^3-3x^2+4$. The distinct roots are $x=2$ and $x=-1$, so there are two. Decoys: B counts the double root twice; C keeps only $x=2$; D treats a repeated root as meaning no real roots; E double-counts the shared root $2$ when combining the quadratic factor's roots with the double root.}
+\inv{For which $k$ does $x^3-3x^2+k=0$ have exactly two distinct real roots? Use the turning values $f(0)=k$ and $f(2)=k-4$, and check your answer against the factorisation above, which is the case $k=4$.}
+
+%── B8 ──────────────────────────────────────────────────────────────────────────
+\item Find and classify the stationary points of $y=x^4-8x^2+3$.
+
+\ans{local maximum $(0,3)$; local minima $(-2,-13)$ and $(2,-13)$}
+\method{$\dfrac{dy}{dx}=4x^3-16x=4x(x-2)(x+2)$, so $x=0,\pm2$. $\dfrac{d^2y}{dx^2}=12x^2-16$: at $x=0$ it is $-16<0$ (maximum, $y=3$); at $x=\pm2$ it is $32>0$ (minima, $y=16-32+3=-13$).}
+\inv{For $y=x^4-8x^2+c$, describe how the three turning values move as $c$ varies. Find $c$ for which the local maximum is zero, and explain why the quartic then has exactly three distinct real roots.}
+
+%── B9 ──────────────────────────────────────────────────────────────────────────
+\item Find the values of $k$ for which $y=x^3-3x+k$ has exactly two distinct real roots.
+
+\ans{$k=\pm2$}
+\method{$y'=3x^2-3$, so the turning points are at $x=\pm1$, with values $2+k$ at $x=-1$ (maximum) and $-2+k$ at $x=1$ (minimum). Exactly two distinct real roots means one turning value is zero: $k=2$ or $k=-2$.}
+\inv{For $k=2$, factorise $x^3-3x+2$ completely; for $k=-2$, factorise $x^3-3x-2$. What happens to the number of real roots for $k$ just above $2$?}
+
+%── B10 ─────────────────────────────────────────────────────────────────────────
+\item The curve $y=x^3+ax^2+bx$ has a stationary point at $(2,-4)$. Find $a$ and $b$.
+
+\ans{$a=-3$ and $b=0$}
+\method{The point gives $8+4a+2b=-4$, so $2a+b=-6$. The stationary condition gives $y'=3x^2+2ax+b$ and $12+4a+b=0$. Subtracting, $2a=-6$, so $a=-3$ and $b=0$. Check: $y=x^3-3x^2$ has $y(2)=8-12=-4$ and $y'(2)=12-12=0$.}
+\inv{Show that if $y=x^3+ax^2+bx$ has a stationary point at $x=t$, then $b=-3t^2-2at$ and the stationary value is $-2t^3-at^2$. Use this to find every cubic of this form with a stationary point at $(2,-4)$.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section C \quad Substitution \& Structure}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── C1 ──────────────────────────────────────────────────────────────────────────
+\item For which values of $k$ does $y=x^3-3x+k$ have three distinct real roots?
+\begin{itemize}
+\item[A)] $-2<k<2$
+\item[B)] $-2\leq k\leq2$
+\item[C)] $k>2$
+\item[D)] $k<-2$
+\item[E)] all real $k$
+\end{itemize}
+
+\ans{A) $-2<k<2$}
+\method{The turning values are $2+k$ at $x=-1$ and $-2+k$ at $x=1$. Three distinct roots need the maximum above zero and the minimum below it: $2+k>0$ and $-2+k<0$, so $-2<k<2$. Decoys: B includes the endpoints, where a turning value is zero and two roots coincide; C requires the minimum to be positive, giving $k>2$; D requires the maximum to be negative, giving $k<-2$; E ignores the turning heights.}
+\inv{Sketch $y=x^3-3x$ and draw the horizontal lines $y=-k$ for $k=2.5$ and $k=-2.5$. Explain why the number of intersections can change only when the line passes through a turning point, and count the roots in each case.}
+
+%── C2 ──────────────────────────────────────────────────────────────────────────
+\item A cubic has a local maximum at $x=-2$ and a local minimum at $x=4$. At which $x$ is its second derivative zero?
+\begin{itemize}
+\item[A)] $x=-2$
+\item[B)] $x=2$
+\item[C)] $x=0$
+\item[D)] $x=1$
+\item[E)] $x=3$
+\end{itemize}
+
+\ans{D) $x=1$}
+\method{For a cubic, $f'$ is a quadratic with roots $-2$ and $4$, so $f''(x)=k(x+2)(x-4)$ up to a constant factor and $f''=0$ at the midpoint $\frac{-2+4}{2}=1$. Decoys: A puts $f''=0$ at the maximum itself; B averages $4$ and $0$; C assumes the inflection is on the $y$-axis; E averages $4$ and $2$, using $|-2|$.}
+\inv{For a cubic with stationary points at $x=p$ and $x=q$, show that $f''=0$ at $(p+q)/2$ and that the graph has point symmetry about that point. Verify both claims for $f(x)=x^3-3x^2-9x$.}
+
+%── C3 ──────────────────────────────────────────────────────────────────────────
+\item For $f(x)=x^3-3x^2-9x$, on which interval is $f$ both decreasing and concave up?
+\begin{itemize}
+\item[A)] $-1<x<1$
+\item[B)] $1<x<3$
+\item[C)] $x>3$
+\item[D)] $-1<x<3$
+\item[E)] $x>1$
+\end{itemize}
+
+\ans{B) $1<x<3$}
+\method{$f'(x)=3(x+1)(x-3)<0$ on $-1<x<3$, and $f''(x)=6x-6>0$ on $x>1$. Both hold exactly on $1<x<3$. Decoys: A solves $f''>0$ as $x<1$; C takes the increasing-and-concave-up region; D ignores concavity; E ignores monotonicity.}
+\inv{Find the interval where $f$ is increasing and concave down, and the interval where it is decreasing and concave up. Explain why the two answers are mirror images about $x=1$.}
+
+%── C4 ──────────────────────────────────────────────────────────────────────────
+\item For which values of $p$ is $f(x)=x^3+px^2+3x$ increasing on the whole real line?
+\begin{itemize}
+\item[A)] $p\geq3$
+\item[B)] $-3<p<3$
+\item[C)] $-3\leq p\leq3$
+\item[D)] $p\leq-3$ or $p\geq3$
+\item[E)] all real $p$
+\end{itemize}
+
+\ans{C) $-3\leq p\leq3$}
+\method{$f'(x)=3x^2+2px+3$. For $f'\geq0$ everywhere we need the discriminant $4p^2-36\leq0$, so $p^2\leq9$ and $-3\leq p\leq3$. Decoys: A solves $p^2\geq9$ and keeps the positive half; B uses a strict inequality and excludes the double-root cases $p=\pm3$; D solves $p^2\geq9$ correctly but keeps the outside; E assumes the leading coefficient alone decides.}
+\inv{Show that $p=3$ makes $f'$ a perfect square and $p=-3$ makes it the negative of one. Sketch $f'$ in both cases, and explain why $f$ is still increasing on $\mathbb{R}$ even though $f'=0$ at one point.}
+
+%── C5 ──────────────────────────────────────────────────────────────────────────
+\item The graph of $y=f'(x)$ is a parabola opening upwards with roots $x=-1$ and $x=3$. Which is true of $f$?
+\begin{itemize}
+\item[A)] $f$ is increasing on $-1<x<3$
+\item[B)] $f$ has a local maximum at $x=3$ and a local minimum at $x=-1$
+\item[C)] $f$ has no stationary points
+\item[D)] $f$ has two local maxima
+\item[E)] $f$ has a local maximum at $x=-1$ and a local minimum at $x=3$
+\end{itemize}
+
+\ans{E) $f$ has a local maximum at $x=-1$ and a local minimum at $x=3$}
+\method{An upward parabola is negative between its roots and positive outside them, so $f'$ changes from $+$ to $-$ at $-1$ (maximum) and from $-$ to $+$ at $3$ (minimum). Decoys: A reads the region where the parabola is below the axis as positive; B swaps the two classifications; C sees the roots but not the sign changes; D reads both roots as $+$ to $-$.}
+\inv{Sketch $f$ and mark its maximum and minimum. Then sketch $f''$ and explain how the sign of $f''$ locates the inflection point of $f$. Why is the inflection always midway between the two stationary points?}
+
+%── C6 ──────────────────────────────────────────────────────────────────────────
+\item How many distinct real roots does $x^3-3x^2+2=0$ have?
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $3$
+\item[C)] $2$
+\item[D)] $1$
+\item[E)] $4$
+\end{itemize}
+
+\ans{B) $3$}
+\method{$x=1$ gives $1-3+2=0$, so $x^3-3x^2+2=(x-1)(x^2-2x-2)$, and the quadratic has roots $1\pm\sqrt3$. All three are real and distinct. Decoys: A counts stationary points instead of roots and finds neither turning value is zero; C keeps only the two irrational roots; D stops at $x=1$ and assumes the quadratic has no real roots; E double-counts $x=1$ when merging the inspected root with the quadratic factor's roots.}
+\inv{Show the factorisation $(x-1)(x-1-\sqrt3)(x-1+\sqrt3)$ by expanding, then locate each root between consecutive integers. Use $f(0)=2$ and $f(2)=-2$ to explain why there is exactly one root in each interval.}
+
+%── C7 ──────────────────────────────────────────────────────────────────────────
+\item The line $y=ax$ is tangent to $y=x^3-3x$. Find $a$.
+\begin{itemize}
+\item[A)] $a=-3$
+\item[B)] $a=0$
+\item[C)] $a=3$
+\item[D)] $a=6$
+\item[E)] no such $a$
+\end{itemize}
+
+\ans{A) $a=-3$}
+\method{Tangency at $x=t$ needs equal gradients and a shared point: $a=3t^2-3$ and $t^3-3t=at$. Substituting gives $t^3-3t=(3t^2-3)t$, so $2t^3=0$ and $t=0$; hence $a=-3$. Decoys: B treats the inflection at $x=0$ as a stationary point and takes gradient $0$; C makes a sign slip in $3t^2-3$ at $t=0$; D substitutes the curve's root $t=\sqrt3$ into $f'$ instead of imposing tangency; E gives up after the cubic in $t$ looks degenerate.}
+\inv{Show that the only tangent to $y=x^3-3x$ through the origin is $y=-3x$, and that the origin is a triple intersection of the line and the curve. Which lines through the origin meet the curve at three distinct points?}
+
+%── C8 ──────────────────────────────────────────────────────────────────────────
+\item How many roots of $x^3-3x^2+1=0$ lie in the interval $0<x<3$?
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $1$
+\item[C)] $3$
+\item[D)] $2$
+\item[E)] $4$
+\end{itemize}
+
+\ans{D) $2$}
+\method{$f(0)=1>0$, $f(1)=-1<0$, $f(2)=-3<0$, $f(3)=1>0$. The sign changes give one root in $(0,1)$ and one in $(2,3)$, so two roots lie in $0<x<3$. Decoys: A sees $f(0)>0$ and $f(3)>0$ and concludes no sign change; B finds only the first interval; C counts all three real roots (the third is negative); E counts the endpoints as roots.}
+\inv{Show that the third root lies in $(-1,0)$ and that the three roots sum to $3$. Use the factorisation $x^3-3x^2+1=(x-r_1)(x-r_2)(x-r_3)$ to explain the sum.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section D \quad Challenge}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── D1 ──────────────────────────────────────────────────────────────────────────
+\item The curve $y=x^3-3x^2+4$ touches the $x$-axis at $x=2$. Find its other intersection with the $x$-axis.
+\begin{itemize}
+\item[A)] $x=-2$
+\item[B)] $x=-1$
+\item[C)] $x=0$
+\item[D)] $x=1$
+\item[E)] $x=2$
+\end{itemize}
+
+\ans{B) $x=-1$}
+\method{The touch at $x=2$ makes $(x-2)^2$ a factor: $x^3-3x^2+4=(x-2)^2(x+1)$, checked by expanding $(x^2-4x+4)(x+1)=x^3-3x^2+4$. The other intersection is $x=-1$. Decoys: A reads the linear factor as $(x+2)$; C drops the constant $4$ and keeps the root $0$ of $x^2(x-3)=0$; D gives the inflection point $x=1$; E repeats the touching point.}
+\inv{For $y=x^3-3x^2+c$, find the two values of $c$ for which the curve touches the $x$-axis, and the other root in each case. Why must a tangency to the axis satisfy both $f=0$ and $f'=0$?}
+
+%── D2 ──────────────────────────────────────────────────────────────────────────
+\item For which values of $k$ is the line $y=x+k$ tangent to $y=x^3$?
+\begin{itemize}
+\item[A)] $k=\pm\dfrac{1}{3\sqrt3}$
+\item[B)] $k=\pm\dfrac{2\sqrt3}{3}$
+\item[C)] $k=\pm\dfrac{1}{\sqrt3}$
+\item[D)] $k=\pm\dfrac{2}{3\sqrt3}$
+\item[E)] $k=\dfrac{2}{3\sqrt3}$ only
+\end{itemize}
+
+\ans{D) $k=\pm\dfrac{2}{3\sqrt3}$}
+\method{Tangency at $x=t$: $3t^2=1$, so $t=\pm\frac{1}{\sqrt3}$, and $t^3=t+k$, so $k=t^3-t=t(t^2-1)=-\frac{2t}{3}$. Hence $k=\mp\frac{2}{3\sqrt3}$, i.e. $k=\pm\frac{2}{3\sqrt3}$. Decoys: A drops the factor $2$; B cancels the $3$ into the root; C gives $t$ instead of $k$; E keeps only the positive value.}
+\inv{Find the point of contact for each value of $k$, and explain why a line of gradient $1$ can be tangent to $y=x^3$ at two different points. What is the relation between the two points of contact?}
+
+%── D3 ──────────────────────────────────────────────────────────────────────────
+\item A cubic has exactly two distinct real roots. Which must be true?
+\begin{itemize}
+\item[A)] One of its turning values is zero
+\item[B)] Both turning values are positive
+\item[C)] It has no stationary points
+\item[D)] It has three stationary points
+\item[E)] It has a triple root
+\end{itemize}
+
+\ans{A) One of its turning values is zero}
+\method{A cubic's graph has at most two turning points, and its root count changes only when a horizontal line sweeps past a turning value. With exactly two distinct roots, the repeated root must be a tangency to the axis, so one turning value is zero. Decoys: B describes a cubic with one real root and both turns above the axis; C confuses two roots with a monotonic cubic; D gives a cubic three stationary points, which is impossible because $f'$ is quadratic; E counts $2=1+1$ as a triple root.}
+\inv{Construct a cubic with a double root at $x=1$ and a simple root at $x=-2$, and verify one turning value is zero. Then explain why no cubic can have three stationary points.}
+
+%── D4 ──────────────────────────────────────────────────────────────────────────
+\item The curves $y=x^3$ and $y=x^2+k$ touch at a point. Find $k$.
+\begin{itemize}
+\item[A)] $0$ only
+\item[B)] $-\dfrac{4}{27}$ only
+\item[C)] $0$ or $-\dfrac{4}{27}$
+\item[D)] $\dfrac{4}{27}$
+\item[E)] $0$ or $\dfrac{4}{27}$
+\end{itemize}
+
+\ans{C) $0$ or $-\dfrac{4}{27}$}
+\method{At a shared point $x=t$: $t^3=t^2+k$, so $k=t^3-t^2$; equal gradients give $3t^2=2t$, so $t=0$ or $t=\frac23$. Then $k=0$ or $k=\frac{8}{27}-\frac49=-\frac{4}{27}$. Decoys: A keeps only $t=0$; B keeps only $t=\frac23$; D computes $k=t^2-t^3$ at $t=\frac23$; E uses $k=t^3-t^2$ but takes the positive value at $t=\frac23$.}
+\inv{For each solution, find the common point and the common tangent. Explain why the number of intersections of the two curves changes as $k$ passes through $0$ and $-\frac{4}{27}$, and sketch the three cases.}
+
+%── D5 ──────────────────────────────────────────────────────────────────────────
+\item The curve $y=f(x)=x^3-3x^2+2$ and the parabola $y=g(x)=x^2+bx+c$ touch at $x=2$.
+\begin{enumerate}
+\item[(a)] Show that this forces $b=-4$ and $c=2$.
+\item[(b)] Show that the two curves also meet at $x=0$, and explain why they cross there rather than touch.
+\item[(c)] Find $b$ and $c$ if instead the curves touch at $x=0$.
+\end{enumerate}
+
+\ans{$b=-4$, $c=2$; they cross at $x=0$; $b=0$, $c=2$}
+\method{(a) Equal values at $x=2$: $f(2)=8-12+2=-2$ and $g(2)=4+2b+c$, so $2b+c=-6$. Equal gradients: $f'(x)=3x^2-6x$ gives $f'(2)=0$, while $g'(x)=2x+b$ gives $4+b=0$, so $b=-4$ and then $c=2$. (b) With $b=-4$, $c=2$, $f(x)-g(x)=x^3-3x^2+2-(x^2-4x+2)=x^3-4x^2+4x=x(x-2)^2$. The factor $x$ is simple, so $f-g$ changes sign at $x=0$: the curves cross. (c) At $x=0$, $f(0)=2$ and $f'(0)=0$, so $g(0)=c=2$ and $g'(0)=b=0$.}
+\inv{For $g(x)=x^2+bx+c$ touching $f$ at $x=t$, show that $b=3t^2-8t$ and $c=-2t^3+4t^2+2$. Find $t$ for which $f-g$ has a triple root, and explain what the two curves do geometrically at that point.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Top 5 Patterns --- Worksheet \#2}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Stationary points are the roots of $f'$:} differentiate, factor, and solve immediately; a quadratic $f'$ has $0$, $1$ or $2$ roots according to its discriminant. \seealso{A4, A6, B2, B6, B8}
+  \item \textbf{Classify with $f''$, fall back on the sign of $f'$:} $f''<0$ gives a maximum, $f''>0$ a minimum, and $f''=0$ is inconclusive, not impossible. \seealso{A1, A9, B1, B8, C4}
+  \item \textbf{Turning values decide the root count:} with a positive leading coefficient, the cubic has $3$ roots if max $>0>$ min, $2$ if one turning value is $0$, and $1$ otherwise. \seealso{A5, A8, B7, B9, C1, C8}
+  \item \textbf{Tangency is a double root:} a curve touches the $x$-axis when $f(a)=f'(a)=0$; a line touches a curve when $f(x)-(\text{line})$ has a double root. \seealso{A10, D1, D2, D4, D5}
+  \item \textbf{Order the roots before you sign-chart:} the sign of $f'$ alternates at simple roots, so list the roots of $f'$ in order and test one point in each interval. \seealso{A2, A7, B3, B5, C3, C5}
+\end{enumerate}
+
+\section*{Common Traps --- Worksheet \#2}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{$f'(c)=0$ does not mean an extremum:} $x^3$ has a stationary inflection, not a turning point. Check the sign of $f'$ either side. \seealso{A9, C4}
+  \item \textbf{$f''=0$ is inconclusive, not impossible:} use the first-derivative sign test and keep the point. \seealso{A9, B8}
+  \item \textbf{Decreasing is not the same as concave down:} $f'<0$ controls monotonicity and $f''<0$ controls concavity; a function can be decreasing and concave up. \seealso{A1, C3}
+  \item \textbf{Never divide by $x$ to solve $f'(x)=0$:} factor it out, or you lose the stationary point at $x=0$. \seealso{B2, B1}
+  \item \textbf{Distinct roots are distinct values:} a double root counts once when the question says ``distinct''. \seealso{B7, C6, D3}
+\end{enumerate}
+
+\SpeedClosing{``Two signs decide the shape: the sign of $f'$ and the sign of $f''$.''}
+
+\end{document}

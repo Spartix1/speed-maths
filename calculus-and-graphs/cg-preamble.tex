@@ -68,3 +68,26 @@
     \draw[cgcurve, domain=-2.0:2.9, samples=200]
       plot (\x,{0.36*(-(\x*\x*\x*\x)/4 + \x*\x*\x - 4*\x)});
   \end{tikzpicture}}
+
+% ── Day 2 B4: graph of y = f'(x) for a cubic f ────────────────────────────────
+% Single panel, 4.0 cm tall (y in [-2.5,2.5] at 0.8 cm/unit; x in [-3.1,3.1] at
+% 0.9 cm/unit). The curve is y = 0.22(x^3 - 4x), whose roots are exactly -2, 0, 2
+% and which has turning points at x = +-2/sqrt(3) (about +-1.15). Those turning
+% points are NOT marked, because the question is about the roots of f' (the
+% stationary points of f), not about the extrema of f'. Ticks and labels at
+% x = -2, 0, 2 only.
+\newcommand{\cgDtwoB}{%
+  \begin{tikzpicture}[x=0.9cm, y=0.8cm]
+    \clip (-3.1,-2.5) rectangle (3.1,2.5);
+    \draw[->, line width=0.5pt] (-3.0,0)--(3.1,0);
+    \draw[->, line width=0.5pt] (0,-2.5)--(0,2.5);
+    \foreach \tx in {-2,0,2}{%
+      \draw[line width=0.5pt] (\tx,-0.10)--(\tx,0.10);}%
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (-2,0) {$-2$};
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (0,0) {$0$};
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (2,0) {$2$};
+    \draw[cgcurve, domain=-2.75:2.75, samples=200]
+      plot (\x,{0.22*(\x*\x*\x - 4*\x)});
+    \node[above, font=\scriptsize] at (2.85,0.08) {$x$};
+    \node[right, font=\scriptsize] at (0.12,2.15) {$y=f'(x)$};
+  \end{tikzpicture}}
