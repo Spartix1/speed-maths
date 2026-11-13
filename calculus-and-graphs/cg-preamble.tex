@@ -69,6 +69,89 @@
       plot (\x,{0.36*(-(\x*\x*\x*\x)/4 + \x*\x*\x - 4*\x)});
   \end{tikzpicture}}
 
+% ── Day 5 B3: y = f(x) = x^2 - 4x + 3 for a transformation read-off ──────────
+% x in [-0.6,4.7] at 1.0 cm/unit, y in [-1.9,3.8] at 1.0 cm/unit (equal
+% scaling). Roots at x = 1 and x = 3, vertex at (2,-1). All three x-values are
+% ticked and labelled; the vertex guides are dashed.
+\newcommand{\cgFiveBthree}{%
+  \begin{tikzpicture}[x=1.0cm, y=1.0cm]
+    \clip (-0.6,-1.9) rectangle (4.7,3.8);
+    \draw[->, line width=0.5pt] (-0.5,0)--(4.65,0);
+    \draw[->, line width=0.5pt] (0,-1.8)--(0,3.75);
+    \foreach \tx in {1,2,3}{%
+      \draw[line width=0.5pt] (\tx,-0.10)--(\tx,0.10);}%
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (1,0) {$1$};
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (2,0) {$2$};
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (3,0) {$3$};
+    \draw[line width=0.5pt] (0,-1)--(-0.1,-1);
+    \node[left=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (0,-1) {$-1$};
+    \draw[cgdash] (2,0)--(2,-1)--(0,-1);
+    \draw[cgcurve, domain=-0.05:4.05, samples=200]
+      plot (\x,{(\x-2)*(\x-2)-1});
+    \fill[black] (2,-1) circle (1.2pt);
+    \node[below right, font=\scriptsize, fill=white, inner sep=0.8pt] at (2.05,-1.02) {$(2,-1)$};
+    \node[above, font=\scriptsize] at (4.45,0.08) {$x$};
+    \node[right, font=\scriptsize] at (0.12,3.40) {$y=f(x)$};
+  \end{tikzpicture}}
+
+% ── Day 5 C4: y = x^2 - 2x against the threshold line y = 3 ──────────────────
+% Solves x^2 > 2x + 3 graphically. x in [-3.2,4.0] at 0.6 cm/unit, y in
+% [-2.3,7.2] at 0.6 cm/unit (equal scaling). The dashed line y = 3 cuts the
+% parabola at (-1,3) and (3,3); the vertex is (1,-1). The height 3 and the
+% values -1, 1, 2, 3 are all ticked, and the two intersection labels sit in
+% empty space to the left and above-left of their dots.
+\newcommand{\cgFiveCfour}{%
+  \begin{tikzpicture}[x=0.6cm, y=0.6cm]
+    \clip (-3.2,-2.3) rectangle (4.0,7.2);
+    \draw[->, line width=0.5pt] (-3.15,0)--(3.95,0);
+    \draw[->, line width=0.5pt] (0,-2.25)--(0,7.05);
+    \foreach \tx in {-1,1,2,3}{%
+      \draw[line width=0.5pt] (\tx,-0.14)--(\tx,0.14);}%
+    \node[below=2pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (-1,0) {$-1$};
+    \node[below=2pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (1,0) {$1$};
+    \node[below=2pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (2,0) {$2$};
+    \node[below=2pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (3,0) {$3$};
+    \draw[line width=0.5pt] (0,-1)--(-0.14,-1);
+    \node[left=2pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (0,-1) {$-1$};
+    \draw[cgdash] (-3.15,3)--(3.95,3);
+    \draw[cgcurve, domain=-3.2:4.0, samples=200] plot (\x,{\x*\x-2*\x});
+    \fill[black] (-1,3) circle (1.2pt);
+    \fill[black] (3,3) circle (1.2pt);
+    \node[below left=2pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (-1,3) {$(-1,3)$};
+    \node[above left=2pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (3,3) {$(3,3)$};
+    \node[above left=1pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (0,3) {$3$};
+    \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (1.85,4.55) {$y=x^2-2x$};
+    \node[above, font=\scriptsize] at (3.82,0.12) {$x$};
+    \node[right, font=\scriptsize] at (0.12,6.88) {$y$};
+  \end{tikzpicture}}
+
+% ── Day 5 D5 answer: y = x^3 - 3x with the two threshold heights ─────────────
+% x in [-2.4,4.1] at 1.0 cm/unit, y in [-3.2,3.2] at 1.0 cm/unit (equal
+% scaling). Turning points (-1,2) and (1,-2); dashed horizontals at y = 2 and
+% y = -2 are the values of c giving a double root. The frame is widened on the
+% right so both threshold labels sit wholly inside it.
+\newcommand{\cgFiveDfive}{%
+  \begin{tikzpicture}[x=1.0cm, y=1.0cm]
+    \clip (-2.4,-3.2) rectangle (4.1,3.2);
+    \draw[->, line width=0.5pt] (-2.35,0)--(4.05,0);
+    \draw[->, line width=0.5pt] (0,-3.15)--(0,3.15);
+    \foreach \tx in {-1,1}{%
+      \draw[line width=0.5pt] (\tx,-0.10)--(\tx,0.10);}%
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (-1,0) {$-1$};
+    \node[below=1.5pt, font=\scriptsize, fill=white, inner sep=0.6pt] at (1,0) {$1$};
+    \draw[cgdash] (-2.3,2)--(2.7,2);
+    \draw[cgdash] (-2.3,-2)--(2.7,-2);
+    \node[right, font=\scriptsize] at (2.8,2) {$y=2$};
+    \node[right, font=\scriptsize] at (2.8,-2) {$y=-2$};
+    \draw[cgcurve, domain=-2.05:2.05, samples=200]
+      plot (\x,{\x*\x*\x-3*\x});
+    \fill[black] (-1,2) circle (1.2pt);
+    \fill[black] (1,-2) circle (1.2pt);
+    \node[above left, font=\scriptsize] at (-1,2) {$(-1,2)$};
+    \node[below right, font=\scriptsize] at (1,-2) {$(1,-2)$};
+    \node[above, font=\scriptsize] at (3.95,0.06) {$x$};
+  \end{tikzpicture}}
+
 % ── Day 2 B4: graph of y = f'(x) for a cubic f ────────────────────────────────
 % Single panel, 4.0 cm tall (y in [-2.5,2.5] at 0.8 cm/unit; x in [-3.1,3.1] at
 % 0.9 cm/unit). The curve is y = 0.22(x^3 - 4x), whose roots are exactly -2, 0, 2
