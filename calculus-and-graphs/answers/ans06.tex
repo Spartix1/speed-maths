@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{6}
+
+\begin{document}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#6 --- Worked Solutions \& Investigations}{Henry Koduthore}
+\noindent\textit{New toolkit today: Rational Curves $\cdot$ Substitution $\cdot$ Symmetry. Divide before sketching: the quotient is the tail, a surviving denominator factor is a wall, and a cancelled factor is a hole. Substitution reverses the chain rule, and symmetry decides an integral before any antiderivative is written. Every item using a tool beyond the TMUA specification is marked (beyond TMUA).}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section A \quad Rapid Recognition}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── A1 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) Find $\displaystyle\int 2x(x^2+1)^3\,dx$.
+
+\ans{$\dfrac{(x^2+1)^4}{4}+C$}
+\method{Let $u=x^2+1$; then $du=2x\,dx$, so the integral is $\displaystyle\int u^3\,du=\dfrac{u^4}{4}+C=\dfrac{(x^2+1)^4}{4}+C$. The factor $2x$ is exactly the derivative of the inside.}
+\inv{Differentiate your answer and recover the integrand. If the curve passes through $(1,5)$, what is the value of $C$?}
+
+%── A2 ──────────────────────────────────────────────────────────────────────────
+\item A rational curve has a vertical asymptote at $x=3$ and a single missing point at $x=1$. State which value gives the hole and which gives the wall.
+
+\ans{hole at $x=1$; wall at $x=3$}
+\method{A hole is an isolated missing point: the curve approaches a finite height there. A wall is a vertical asymptote: the curve runs away to $\pm\infty$. So $x=1$ is the hole and $x=3$ is the wall.}
+\inv{If a factor $(x-1)$ appears in both numerator and denominator, which feature does it create? Explain with the limit as $x\to1$.}
+
+%── A3 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) Evaluate $\displaystyle\int_{-2}^{2}\frac{x}{x^2+1}\,dx$.
+
+\ans{$0$}
+\method{The integrand $f(x)=\dfrac{x}{x^2+1}$ is odd: $f(-x)=-f(x)$. The interval is symmetric about $0$, so the area to the left cancels the area to the right and the integral is $0$.}
+\inv{Split the integral at $0$ and substitute $u=-x$ in the left half to prove the cancellation. What is the corresponding result for the even integrand $\dfrac{x^2}{x^2+1}$?}
+
+%── A4 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) State the horizontal asymptote of $y=\dfrac{2x^2-1}{x^2+3}$.
+
+\ans{$y=2$}
+\method{Divide numerator and denominator by $x^2$: $y=\dfrac{2-1/x^2}{1+3/x^2}\to2$ as $x\to\pm\infty$. The horizontal asymptote is the ratio of the leading coefficients, $2/1=2$.}
+\inv{Find the horizontal asymptote of $y=\dfrac{2x^2-1}{4x^2+3}$, and state the ratio rule you used.}
+
+%── A5 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) Find $\displaystyle\int 3x^2(x^3+1)^5\,dx$.
+
+\ans{$\dfrac{(x^3+1)^6}{6}+C$}
+\method{Let $u=x^3+1$; then $du=3x^2\,dx$, so the integral is $\displaystyle\int u^5\,du=\dfrac{u^6}{6}+C=\dfrac{(x^3+1)^6}{6}+C$.}
+\inv{Differentiate the answer. What is $\displaystyle\int kx^2(x^3+1)^n\,dx$ for a constant $k$?}
+
+%── A6 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) Evaluate $\displaystyle\int_0^1 x(x^2+1)^2\,dx$.
+
+\ans{$\dfrac76$}
+\method{Let $u=x^2+1$; then $du=2x\,dx$, so $x\,dx=\tfrac12du$. The limits become $u=1$ at $x=0$ and $u=2$ at $x=1$. Hence the integral is $\displaystyle\frac12\int_1^2 u^2\,du=\frac12\cdot\frac{8-1}{3}=\frac76$.}
+\inv{Expand $(x^2+1)^2$ and integrate term by term. Do you get $\dfrac76$? Which route is shorter?}
+
+%── A7 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) The curve $y=\dfrac{x^2-4}{x-2}$ has a hole. State its $x$-coordinate and the equation of the simplified curve.
+
+\ans{hole at $x=2$, at the point $(2,4)$; simplified curve $y=x+2$}
+\method{Factor $x^2-4=(x-2)(x+2)$. For $x\neq2$ the curve is $y=x+2$. At $x=2$ the simplified expression has value $4$, but the original is undefined, so the graph is the line $y=x+2$ with a hole at $(2,4)$.}
+\inv{Sketch the curve and mark the hole. Which numerator would make $x=2$ a wall instead of a hole?}
+
+%── A8 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) State the oblique asymptote of $y=\dfrac{x^2+1}{x}$.
+
+\ans{$y=x$}
+\method{Divide: $y=x+\dfrac1x$. As $x\to\pm\infty$ the fraction $\dfrac1x\to0$, so the curve approaches the line $y=x$. The quotient is the oblique asymptote; the remainder gives the approach.}
+\inv{Show that this curve never meets $y=x$. Compare with $y=\dfrac{x^2+x}{x}=x+1$ for $x\neq0$, which is a line with a hole at $0$.}
+
+%── A9 ──────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) State a function whose derivative is $e^x+xe^x$.
+
+\ans{$xe^x$}
+\method{By the product rule, $(xe^x)'=1\cdot e^x+x\cdot e^x=e^x+xe^x$. The sum is the expanded derivative of a product, so recognise it backwards.}
+\inv{Verify the derivative. Explain why this is reverse-product recognition rather than a new differentiation rule.}
+
+%── A10 ─────────────────────────────────────────────────────────────────────────
+\item (beyond TMUA) For the curve $y=\dfrac{x+1}{x^2-9}$, state its horizontal asymptote and the number of its vertical asymptotes.
+
+\ans{horizontal asymptote $y=0$; two vertical asymptotes}
+\method{The denominator has degree $2$, the numerator degree $1$, so $y\to0$ as $x\to\pm\infty$. Also $x^2-9=(x-3)(x+3)$, and the numerator is nonzero at $x=\pm3$, so both are walls.}
+\inv{Compare with $y=\dfrac{x^2+1}{x^2-9}$: state its horizontal asymptote and its vertical asymptotes. Why does the numerator's degree matter?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section B \quad Manipulation Drills}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── B1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) $\displaystyle\int_0^1 2x(x^2+1)^3\,dx$ equals
+\begin{itemize}
+\item[A)] $\dfrac14$
+\item[B)] $\dfrac{15}{2}$
+\item[C)] $\dfrac{15}{4}$
+\item[D)] $4$
+\item[E)] $\dfrac{15}{8}$
+\end{itemize}
+
+\ans{C) $\dfrac{15}{4}$}
+\method{Let $u=x^2+1$, so $du=2x\,dx$; the limits are $u=1$ and $u=2$. Then $\displaystyle\int_1^2u^3\,du=\frac{2^4-1^4}{4}=\frac{15}{4}$. Decoys: A kept the $x$-limits $0,1$ in $u$, giving $\int_0^1u^3du=\tfrac14$; B took $du=x\,dx$, which doubles the integral; D evaluated the antiderivative at the upper limit only, giving $4$; E divided by $8$ instead of $4$.}
+\inv{Evaluate the same integral by expanding $(x^2+1)^3$ and integrating term by term. Compare the labour with the substitution.}
+
+%── B2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The oblique asymptote of $y=\dfrac{x^2+2x+4}{x+1}$ is
+\begin{itemize}
+\item[A)] $y=x$
+\item[B)] $y=x+1$
+\item[C)] $y=x+2$
+\item[D)] $y=x+3$
+\item[E)] $y=x-1$
+\end{itemize}
+
+\ans{B) $y=x+1$}
+\method{Divide: $(x+1)(x+1)=x^2+2x+1$, so $\dfrac{x^2+2x+4}{x+1}=x+1+\dfrac{3}{x+1}$. The fraction tends to $0$, so the oblique asymptote is $y=x+1$. Decoys: A dropped the quotient constant; C added the denominator's constant a second time; D read the remainder $3$ as the constant of the asymptote; E made a sign slip in the constant.}
+\inv{Divide $\dfrac{x^2-3x+5}{x-1}$ and state its oblique asymptote. Does the curve ever meet that asymptote?}
+
+%── B3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) $\displaystyle\int_0^1 (e^x+xe^x)\,dx$ equals
+\begin{itemize}
+\item[A)] $e$
+\item[B)] $e-1$
+\item[C)] $2e-2$
+\item[D)] $2e-1$
+\item[E)] $1$
+\end{itemize}
+
+\ans{A) $e$}
+\method{Recognise the integrand as $(xe^x)'=e^x+xe^x$. Then $\displaystyle\int_0^1(e^x+xe^x)\,dx=\big[xe^x\big]_0^1=1\cdot e-0\cdot1=e$. Decoys: B integrated $e^x$ only and dropped $xe^x$; C treated $xe^x$ as $e^x$, giving $2e^x$ and hence $2e-2$; D did the same but forgot the lower limit; E evaluated at $x=0$ only.}
+\inv{Differentiate $xe^x$ and confirm the recognition. Then evaluate $\displaystyle\int_0^1(e^x-xe^x)\,dx$ and explain why it is not simply $e$.}
+
+%── B4 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The function $f$ is odd and $\displaystyle\int_0^1 f(x)\,dx=3$. Then $\displaystyle\int_{-1}^{0} f(x)\,dx$ equals
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $3$
+\item[C)] $6$
+\item[D)] $-3$
+\item[E)] $-6$
+\end{itemize}
+
+\ans{D) $-3$}
+\method{For odd $f$, substituting $u=-x$ gives $\displaystyle\int_{-1}^0f(x)\,dx=-\int_0^1f(u)\,du=-3$. The left half is the negative mirror of the right half. Decoys: A assumed oddness makes every integral zero; B kept the sign; C doubled without a sign; E doubled and then applied the sign.}
+\inv{Prove the rule $\displaystyle\int_{-a}^0f=-\int_0^af$ for odd $f$ using $u=-x$. Apply it to $f(x)=x^3$ with $a=1$.}
+
+%── B5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) $\displaystyle\int_0^2 (2x+1)^3\,dx$ equals
+\begin{itemize}
+\item[A)] $39$
+\item[B)] $78$
+\item[C)] $156$
+\item[D)] $624$
+\item[E)] $625$
+\end{itemize}
+
+\ans{B) $78$}
+\method{Let $u=2x+1$, so $du=2\,dx$ and $dx=\tfrac12du$; the limits are $u=1$ and $u=5$. Then $\displaystyle\frac12\int_1^5u^3\,du=\frac12\cdot\frac{625-1}{4}=78$. Decoys: A divided by $2$ twice; C omitted the factor $\tfrac12$; D forgot to divide by the new exponent $4$; E evaluated only the upper limit.}
+\inv{Evaluate $\displaystyle\int_0^2(1-2x)^3\,dx$. Watch the sign of $du$ and the order of the new limits.}
+
+%── B6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The number of times the curve $y=\dfrac{x-1}{x^2-4}$ crosses the $x$-axis is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $2$
+\item[C)] $3$
+\item[D)] $4$
+\item[E)] $1$
+\end{itemize}
+
+\ans{E) $1$}
+\method{The curve crosses the $x$-axis where the numerator is zero and the denominator is not: $x-1=0$, so $x=1$. The denominator vanishes at $x=\pm2$, but those are walls, not crossings, because the numerator is nonzero there. Decoys: A thought the walls block all crossings; B counted the two walls; C counted the numerator root plus both walls; D counted the degrees.}
+\inv{Sketch the curve near $x=1$ and near each wall. For which numerator would $x=2$ become a crossing rather than a wall?}
+
+%── B7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) $\displaystyle\int_1^2 (2x-3)^4\,dx$ equals
+\begin{itemize}
+\item[A)] $\dfrac{1}{10}$
+\item[B)] $\dfrac25$
+\item[C)] $\dfrac15$
+\item[D)] $0$
+\item[E)] $1$
+\end{itemize}
+
+\ans{C) $\dfrac15$}
+\method{Let $u=2x-3$, so $du=2\,dx$ and $dx=\tfrac12du$; the limits are $u=-1$ and $u=1$. The integrand is even, so $\displaystyle\frac12\int_{-1}^{1}u^4\,du=\int_0^1u^4\,du=\frac15$. Decoys: A halved the answer a second time; B omitted the factor $\tfrac12$; D wrongly claimed the integrand is odd; E evaluated an endpoint value.}
+\inv{Explain why $u^4$ is even, not odd, and why the integral is therefore positive. Compare with $\displaystyle\int_{-1}^{1}u^3\,du$.}
+
+%── B8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) Write $\dfrac{x^2-3x+5}{x-1}$ in the form $x+a+\dfrac{b}{x-1}$, and state the oblique asymptote of the curve.
+
+\ans{$x-2+\dfrac{3}{x-1}$; oblique asymptote $y=x-2$}
+\method{Divide: $(x-1)(x-2)=x^2-3x+2$, so the remainder is $3$ and $\dfrac{x^2-3x+5}{x-1}=x-2+\dfrac{3}{x-1}$. As $x\to\pm\infty$ the fraction tends to $0$, so the oblique asymptote is $y=x-2$.}
+\inv{Show that this curve never meets $y=x-2$. What would the remainder have to be for a crossing to occur?}
+
+%── B9 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) Use the substitution $u=1+x^2$ to evaluate $\displaystyle\int_0^1 \frac{x}{(1+x^2)^2}\,dx$.
+
+\ans{$\dfrac14$}
+\method{Let $u=1+x^2$; then $du=2x\,dx$, so $x\,dx=\tfrac12du$. The limits are $u=1$ and $u=2$. Hence $\displaystyle\frac12\int_1^2u^{-2}\,du=\frac12\left[-\frac1u\right]_1^2=\frac12\left(1-\frac12\right)=\frac14$.}
+\inv{Evaluate the same integral without substitution by guessing an antiderivative of the form $\dfrac{1}{1+x^2}$, and check by differentiation.}
+
+%── B10 ─────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Find the area of the region enclosed by $y=x^2$ and $y=2x$.
+
+\ans{$\dfrac43$}
+\method{Intersections: $x^2=2x$ gives $x=0$ and $x=2$. Between them the line is above the parabola, since $2x-x^2=x(2-x)>0$ on $(0,2)$. The area is $\displaystyle\int_0^2(2x-x^2)\,dx=\left[x^2-\frac{x^3}{3}\right]_0^2=4-\frac83=\frac43$.}
+\inv{Find the area enclosed by $y=x^2$ and $y=x$, and decide which of the two regions is larger without integrating twice.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section C \quad Rational Structure}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── C1 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item The area of the region enclosed by $y=x^2$ and $y=x+2$ is
+\begin{itemize}
+\item[A)] $-\dfrac92$
+\item[B)] $3$
+\item[C)] $\dfrac92$
+\item[D)] $\dfrac{15}{2}$
+\item[E)] $\dfrac{21}{2}$
+\end{itemize}
+
+\ans{C) $\dfrac92$}
+\method{Intersections: $x^2=x+2$ gives $(x-2)(x+1)=0$, so $x=-1$ and $x=2$. The line is above the parabola between them, and $\displaystyle\int_{-1}^2(x+2-x^2)\,dx=\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^2=\frac92$. Decoys: A reversed the order of subtraction; B integrated only $x^2$; D integrated only $x+2$; E added the two separate integrals instead of subtracting.}
+\inv{Compare this region with the one enclosed by $y=x^2$ and $y=2x$ from B10. Which is larger, and by how much?}
+
+%── C2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The curve $y=\dfrac{2x^2-3x+1}{x-1}$
+\begin{itemize}
+\item[A)] has oblique asymptote $y=2x-1$ and a hole at $x=1$
+\item[B)] has oblique asymptote $y=2x$ and a hole at $x=1$
+\item[C)] has oblique asymptote $y=2x-1$ and a vertical asymptote $x=1$
+\item[D)] has oblique asymptote $y=2x+1$ and a hole at $x=1$
+\item[E)] has a vertical asymptote $x=1$ only
+\end{itemize}
+
+\ans{A) has oblique asymptote $y=2x-1$ and a hole at $x=1$}
+\method{Factor the numerator: $2x^2-3x+1=(2x-1)(x-1)$. For $x\neq1$ the curve is $y=2x-1$, so the tail is the line $y=2x-1$ and $x=1$ is a hole, not a wall. Decoys: B dropped the quotient constant; C failed to cancel the shared factor; D made a sign slip in the constant; E cancelled the numerator completely.}
+\inv{Find the coordinates of the hole. What happens to the graph if the numerator is changed to $2x^2-3x+2$?}
+
+%── C3 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The function $f$ is odd and $\displaystyle\int_0^2 f(x)\,dx=5$. Then $\displaystyle\int_{-2}^{2}(f(x)+3)\,dx$ equals
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $6$
+\item[C)] $10$
+\item[D)] $12$
+\item[E)] $24$
+\end{itemize}
+
+\ans{D) $12$}
+\method{The odd part contributes $0$ over the symmetric interval. The constant contributes $\displaystyle\int_{-2}^{2}3\,dx=3\cdot4=12$. Decoys: A let the oddness kill the constant as well; B used a half-width of $2$ instead of the full width $4$; C doubled the given integral; E doubled the constant term.}
+\inv{State and prove the general rule for $\displaystyle\int_{-a}^{a}(f(x)+c)\,dx$ when $f$ is odd. What changes if $f$ is even?}
+
+%── C4 ──────────────────────────────────────────────────────────────────────────
+\needspace{20\baselineskip}
+\item The curve shown is
+\begin{center}
+\cgSixCfour
+\end{center}
+\begin{itemize}
+\item[A)] $y=\dfrac{x^2-4}{x^2-1}$
+\item[B)] $y=\dfrac{x^2-1}{x^2-4}$
+\item[C)] $y=\dfrac{x-1}{x^2-4}$
+\item[D)] $y=\dfrac{x^2+1}{x^2-4}$
+\item[E)] $y=\dfrac{x^2-1}{x^2+4}$
+\end{itemize}
+
+\ans{B) $y=\dfrac{x^2-1}{x^2-4}$}
+\method{Read the features: the curve crosses the $x$-axis at $x=\pm1$, has vertical asymptotes at $x=\pm2$, and approaches $y=1$ horizontally. The rule with numerator $x^2-1$ and denominator $x^2-4$ has exactly those roots, walls and ratio. Decoys: A swaps numerator and denominator, so its walls would be at $\pm1$ and its horizontal asymptote $1$; C has only one root; D has no roots; E has no walls.}
+\inv{For each wrong rule, state its roots, its walls and its horizontal asymptote. Which single visible feature rules it out fastest?}
+
+%── C5 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The vertical gap between $y=\dfrac{x^2+1}{x-1}$ and its asymptote $y=x+1$ at $x=3$ is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac12$
+\item[C)] $2$
+\item[D)] $3$
+\item[E)] $1$
+\end{itemize}
+
+\ans{E) $1$}
+\method{Divide: $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$. The distance to the asymptote is $\left|\dfrac{2}{x-1}\right|$, which at $x=3$ equals $\dfrac22=1$. Decoys: A assumed the curve lies on its asymptote; B dropped the numerator $2$; C read the remainder's numerator; D evaluated the quotient $x+1$ at $x=2$.}
+\inv{Find the $x$ at which the vertical distance is $\dfrac12$. What happens to the distance as $x\to\infty$?}
+
+%── C6 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item Given $\dfrac{dy}{dx}=\dfrac{x^2+1}{x^2}$ and $y=2$ when $x=1$, the value of $y$ when $x=2$ is
+\begin{itemize}
+\item[A)] $\dfrac32$
+\item[B)] $\dfrac52$
+\item[C)] $\dfrac72$
+\item[D)] $4$
+\item[E)] $\dfrac92$
+\end{itemize}
+
+\ans{C) $\dfrac72$}
+\method{Divide first: $\dfrac{x^2+1}{x^2}=1+\dfrac1{x^2}$. Integrate: $y=x-\dfrac1x+C$. The condition $y(1)=2$ gives $2=1-1+C$, so $C=2$ and $y=x-\dfrac1x+2$. At $x=2$, $y=2-\dfrac12+2=\dfrac72$. Decoys: A omitted $C$; B made a sign slip and recomputed $C$ as $0$; D dropped the $1/x$ term but kept $C=2$; E made the sign slip but kept $C=2$.}
+\inv{Differentiate your solution and recover the differential equation. Find the $x>0$ at which $y$ is stationary.}
+
+%── C7 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) Which substitution turns $\displaystyle\int_0^1 x^2(x^3+1)^4\,dx$ into a polynomial integral in $u$?
+\begin{itemize}
+\item[A)] $u=x^3+1$
+\item[B)] $u=x^2$
+\item[C)] $u=x^3$
+\item[D)] $u=x^2+1$
+\item[E)] $u=(x^3+1)^4$
+\end{itemize}
+
+\ans{A) $u=x^3+1$}
+\method{With $u=x^3+1$, $du=3x^2\,dx$, so $x^2\,dx=\tfrac13du$ and the integral becomes $\displaystyle\frac13\int_1^2u^4\,du$, a polynomial in $u$. Decoys: B and D leave a square root of $u$ in the bracket; C leaves $(u+1)^4$ but still needs the cube root for $x^2$; E is the whole bracket, not a substitution that linearises the power.}
+\inv{Carry out the substitution and evaluate the integral. What is the value?}
+
+%── C8 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The curve $y=\dfrac{x^2+ax+1}{x-1}$ has oblique asymptote $y=x+3$. Then $a$ equals
+\begin{itemize}
+\item[A)] $-2$
+\item[B)] $1$
+\item[C)] $3$
+\item[D)] $2$
+\item[E)] $4$
+\end{itemize}
+
+\ans{D) $2$}
+\method{Divide: $(x-1)(x+a+1)=x^2+ax-a-1$, so the quotient is $x+a+1$ and the remainder is $a+2$. The oblique asymptote is $y=x+a+1$. Setting $a+1=3$ gives $a=2$. Decoys: A forced the remainder to vanish instead; B solved $a+1=2$; C read $3$ as $a$ directly; E double-counted the quotient constant.}
+\inv{Find the $a$ for which the oblique asymptote is $y=x-2$. Where is the vertical asymptote in that case?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section D \quad Challenge}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── D1 ──────────────────────────────────────────────────────────────────────────
+\needspace{10\baselineskip}
+\item (beyond TMUA) The curve $y=\dfrac{x^2-1}{x^2-2x+1}$
+\begin{itemize}
+\item[A)] has a hole at $x=1$ only
+\item[B)] has a vertical asymptote $x=1$ only
+\item[C)] has a hole at $x=1$ and a vertical asymptote $x=-1$
+\item[D)] has vertical asymptotes $x=1$ and $x=-1$
+\item[E)] has a hole at $x=1$ and a horizontal asymptote $y=0$
+\end{itemize}
+
+\ans{B) has a vertical asymptote $x=1$ only}
+\method{Factor: numerator $(x-1)(x+1)$ and denominator $(x-1)^2$. One factor of $x-1$ cancels, leaving $\dfrac{x+1}{x-1}$ for $x\neq1$. The denominator still vanishes at $x=1$, and the numerator there is $2$, so $x=1$ is a wall. No factor survives in both, so there is no hole. Decoys: A thought cancelling one factor removes the wall; C invented a hole; D treated the numerator's root as a wall; E chose the wrong horizontal asymptote.}
+\inv{Sketch the curve, including its horizontal asymptote. What would change if the numerator were $(x-1)^2(x+1)$?}
+
+%── D2 ──────────────────────────────────────────────────────────────────────────
+\needspace{9\baselineskip}
+\item (beyond TMUA) The number of values of $k$ for which $y=\dfrac{x^2+k}{x^2-1}$ has a hole is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $2$
+\item[C)] infinitely many
+\item[D)] $3$
+\item[E)] $1$
+\end{itemize}
+
+\ans{E) $1$}
+\method{A hole needs a common factor, so the numerator must vanish at $x=1$ or $x=-1$. Both give $1+k=0$, the same condition $k=-1$. Hence exactly one value of $k$. Decoys: A assumed no value works; B counted the two walls as two values; C thought every $k$ works; D counted the numerator's degree.}
+\inv{For $k=-1$, find the hole and the simplified curve. What happens at each wall?}
+
+%── D3 ──────────────────────────────────────────────────────────────────────────
+\needspace{14\baselineskip}
+\item (beyond TMUA) Let $f$ be an odd function.
+\begin{enumerate}
+\item[(a)] By substituting $u=-x$, show that $\displaystyle\int_{-a}^{0} f(x)\,dx=-\int_{0}^{a} f(x)\,dx$ for $a>0$.
+\item[(b)] Hence prove that $\displaystyle\int_{-a}^{a} f(x)\,dx=0$ for every $a>0$.
+\end{enumerate}
+
+\ans{(a) shown \quad (b) $0$}
+\method{(a) In $\displaystyle\int_{-a}^{0}f(x)\,dx$ put $u=-x$, so $dx=-du$; when $x=-a$, $u=a$, and when $x=0$, $u=0$. Then
+\[
+\int_{-a}^{0}f(x)\,dx=\int_{a}^{0}f(-u)(-du)=\int_{0}^{a}f(-u)\,du=-\int_{0}^{a}f(u)\,du,
+\]
+using $f(-u)=-f(u)$ and reversing the limits. (b) Split at $0$:
+\[
+\int_{-a}^{a}f(x)\,dx=\int_{-a}^{0}f(x)\,dx+\int_{0}^{a}f(x)\,dx=-\int_{0}^{a}f(x)\,dx+\int_{0}^{a}f(x)\,dx=0.
+\]}
+\inv{Prove the even analogue: for even $f$, $\displaystyle\int_{-a}^{a}f=2\int_{0}^{a}f$. Apply both rules to $f(x)=x^3$ and $f(x)=x^2$.}
+
+%── D4 ──────────────────────────────────────────────────────────────────────────
+\needspace{14\baselineskip}
+\item (beyond TMUA)
+\begin{enumerate}
+\item[(a)] Construct a rational function with holes at $x=1$ and $x=-2$ and exactly one vertical asymptote, whose simplified graph is not a constant. Exhibit it.
+\item[(b)] Verify the holes and the asymptote.
+\end{enumerate}
+
+\ans{(a) $f(x)=\dfrac{(x-1)(x+2)(x+1)}{(x-1)(x+2)(x-3)}$ \quad (b) holes at $x=1$, $x=-2$; wall $x=3$}
+\method{(a) Put a shared factor $(x-1)(x+2)$ in numerator and denominator to create the two holes, keep a surviving factor $(x-3)$ in the denominator to create the wall, and keep $(x+1)$ in the numerator so the simplified curve is not constant. (b) For $x\notin\{1,-2,3\}$, cancellation gives $f(x)=\dfrac{x+1}{x-3}$. At $x=1$ the simplified value is $\dfrac{2}{-2}=-1$, and at $x=-2$ it is $\dfrac{-1}{-5}=\dfrac15$; both are finite, so both points are holes. At $x=3$ the simplified denominator vanishes while the numerator is $4\neq0$, so $x=3$ is a vertical asymptote.}
+\inv{Modify your construction to give the simplified curve an oblique asymptote. Can you keep exactly two holes and one vertical asymptote?}
+
+%── D5 ──────────────────────────────────────────────────────────────────────────
+\needspace{16\baselineskip}
+\item \begin{enumerate}
+\item[(a)] Find the constant $a$ for which $\displaystyle\int_0^1 (x^2-ax)\,dx=0$.
+\item[(b)] (beyond TMUA) For this $a$, show that the curve $y=\dfrac{x^2-ax}{x^2+1}$ crosses its horizontal asymptote exactly once, and state where.
+\end{enumerate}
+
+\ans{(a) $a=\dfrac23$ \quad (b) it crosses $y=1$ exactly once, at $x=-\dfrac32$}
+\method{(a) $\displaystyle\int_0^1(x^2-ax)\,dx=\left[\frac{x^3}{3}-\frac{ax^2}{2}\right]_0^1=\frac13-\frac{a}{2}$. Setting this to $0$ gives $a=\dfrac23$. (b) With $a=\dfrac23$, the curve is $y=\dfrac{x^2-\frac23x}{x^2+1}$. Since the numerator and denominator have the same degree and leading coefficient, the horizontal asymptote is $y=1$. A crossing satisfies
+\[
+x^2-\tfrac23x=x^2+1 \quad\Longrightarrow\quad -\tfrac23x=1 \quad\Longrightarrow\quad x=-\tfrac32.
+\]
+This is one linear equation with exactly one solution, so the curve crosses $y=1$ exactly once, at $\left(-\dfrac32,1\right)$.}
+\inv{Interpret the zero signed area in (a) graphically. If the asymptote were $y=2$, where would the curve cross it?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Top 5 Patterns --- Worksheet \#6}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Divide before sketching:} polynomial division gives the tail (the asymptote), the remainder gives the approach, and a cancelled factor gives a hole. \seealso{A2, A7, A8, B2, B8, C2, C5, C8, D1, D4}
+  \item \textbf{Substitution reverses the chain rule:} choose $u$ as the inside function, convert $dx$ and the limits, and never mix old $x$-limits with the new $u$. \seealso{A1, A5, A6, B1, B5, B9, C7}
+  \item \textbf{Reverse-product recognition:} a sum of the form $e^x+xe^x$ is the expanded derivative of $xe^x$; spot the product instead of integrating term by term. \seealso{A9, B3}
+  \item \textbf{Symmetry decides before integration:} over $[-a,a]$ an odd integrand contributes $0$ and an even one doubles, but a constant term never vanishes. \seealso{A3, B4, C3, D3}
+  \item \textbf{Area between curves:} find the intersections, subtract lower from upper, and integrate the difference; the sign of the difference decides which is upper. \seealso{B10, C1, D5}
+\end{enumerate}
+
+\section*{Common Traps --- Worksheet \#6}
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \textbf{Hole versus wall:} a factor cancelled from both numerator and denominator is a hole; a surviving denominator root is a wall. \seealso{A2, A7, C2, D1, D2, D4}
+  \item \textbf{Keeping the old limits after substituting:} change the limits to $u$-values, or convert back before evaluating. \seealso{A6, B1, B5, B9}
+  \item \textbf{Reading the remainder as the asymptote:} the oblique asymptote is the quotient, never the remainder. \seealso{A8, B2, B8, C5, C8}
+  \item \textbf{Claiming symmetry on the wrong range:} the odd-zero and even-double rules need an interval symmetric about $0$. \seealso{A3, B4, C3, D3}
+  \item \textbf{Assuming a curve never crosses its asymptote:} a horizontal asymptote can be crossed where numerator equals denominator; solve for it. \seealso{D5}
+\end{enumerate}
+
+\SpeedClosing{``Divide before sketching: the quotient is the tail, the remainder is the approach, and a cancelled factor is only a hole.''}
+
+\end{document}
