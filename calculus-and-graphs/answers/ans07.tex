@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\input{../../shared/preamble}
+\input{../cg-preamble}
+\SpeedHeader{Calculus and Graphs}{7}
+
+\begin{document}
+
+% Tighten list spacing so no question block splits across pages.
+\setlist[enumerate,1]{itemsep=5pt}
+\setlist[itemize,1]{itemsep=2pt, topsep=4pt, parsep=0pt}
+
+\SpeedTitleBlock{Daily Calculus \& Graphs Drill \#7 --- Worked Solutions \& Investigations}{Henry Koduthore}
+\noindent\textit{Capstone day: no new toolkit. Every item recombines Days 1--6. When stuck, draw it: the curve knows the answer before your algebra does. One item is marked (beyond TMUA).}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section A \quad Rapid Recognition}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── A1 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Evaluate $\displaystyle\int_1^2 6x\,dx$.
+
+\ans{$9$}
+\method{An antiderivative of $6x$ is $3x^2$, so $\displaystyle\int_1^2 6x\,dx=\big[3x^2\big]_1^2=12-3=9$.}
+\inv{Evaluate $\displaystyle\int_1^2 6x^2\,dx$. Why is the answer not simply twice the value of the first integral?}
+
+%── A2 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Given $f(x)=x^3$, find $f''(-1)$.
+
+\ans{$-6$}
+\method{$f'(x)=3x^2$ and $f''(x)=6x$, so $f''(-1)=-6$. Differentiate twice before substituting.}
+\inv{Find $f''(1)$ and $f''(0)$ for the same cubic. Where does $f''$ change sign?}
+
+%── A3 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Evaluate $\displaystyle\int_0^2 (3x^2-4x)\,dx$.
+
+\ans{$0$}
+\method{An antiderivative is $x^3-2x^2$. At $x=2$ it is $8-8=0$, and at $x=0$ it is $0$, so the signed integral is $0$.}
+\inv{Sketch $y=3x^2-4x$ on $[0,2]$. Why can a signed integral be zero while the total area is not?}
+
+%── A4 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item How many distinct real roots does $x^2+2x+5=0$ have?
+
+\ans{$0$ real roots}
+\method{The discriminant is $2^2-4\cdot1\cdot5=4-20=-16<0$, so there are no real roots. Completing the square gives $(x+1)^2+4>0$ for every real $x$.}
+\inv{Find the smallest integer $c$ for which $x^2+2x+c=0$ has real roots. What happens at that value?}
+
+%── A5 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Given $f(x)=x^4-2x^3+x^2$, find $f''(1)$.
+
+\ans{$2$}
+\method{$f'(x)=4x^3-6x^2+2x$, so $f''(x)=12x^2-12x+2$. At $x=1$ this is $12-12+2=2$.}
+\inv{Evaluate $f''(0)$ and $f''\left(\tfrac12\right)$. Does $f''$ change sign on $[0,1]$?}
+
+%── A6 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item The graph of $y=f'(x)$ is the straight line through $(0,-2)$ and $(2,2)$. At what value of $x$ is $f$ stationary?
+
+\ans{$1$}
+\method{The line has gradient $\dfrac{2-(-2)}{2-0}=2$ and intercept $-2$, so $f'(x)=2x-2$. A stationary point of $f$ needs $f'(x)=0$, giving $x=1$.}
+\inv{If the line passed through $(0,-4)$ and $(2,0)$ instead, where would $f$ be stationary?}
+
+%── A7 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item The trapezium rule with two strips is applied to $y=\dfrac1x$ on $[1,3]$. Is the estimate an over-estimate or an under-estimate?
+
+\ans{over-estimate}
+\method{$f''(x)=\dfrac{2}{x^3}>0$ on $[1,3]$, so the curve is convex. Each chord lies above the curve, so the trapezium sum is larger than the true integral.}
+\inv{What is the direction of the error for $y=\dfrac1{x^2}$ on $[1,3]$? Both functions are convex there.}
+
+%── A8 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item On an interval where $f$ is concave down, does the tangent to the curve lie above or below the curve?
+
+\ans{above the curve}
+\method{Concave down means $f'$ is decreasing, so the curve bends away below each tangent. For example $f(x)=-x^2$ has tangent $y=-2ax+a^2$ at $x=a$, and $f(x)-(-2ax+a^2)=-(x-a)^2\leq0$.}
+\inv{Repeat for a concave-up curve such as $f(x)=x^2$. Where does the tangent lie, and why?}
+
+%── A9 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Find the area of the region between $y=x$ and $y=x^3$ for $0\leq x\leq 1$.
+
+\ans{$\dfrac14$}
+\method{On $[0,1]$, $x\geq x^3$, so the area is $\displaystyle\int_0^1(x-x^3)\,dx=\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1=\frac12-\frac14=\frac14$.}
+\inv{Find the area between the same two curves on $[-1,1]$. The difference $x-x^3$ is odd; what does that tell you before integrating?}
+
+%── A10 ────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item (beyond TMUA) State the horizontal asymptote of $y=\dfrac{3x^2+1}{x^2-2}$.
+
+\ans{$y=3$}
+\method{The numerator and denominator have the same degree, so the limit at infinity is the ratio of leading coefficients, $\dfrac31=3$. The same value is approached as $x\to-\infty$.}
+\inv{State the horizontal asymptote of $y=\dfrac{3x^2+1}{2x^2-2}$. Why does the constant term not affect it?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section B \quad Mixed Drills}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── B1 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item How many distinct real solutions does $|x^2-4|=5$ have?
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $1$
+\item[C)] $2$
+\item[D)] $3$
+\item[E)] $4$
+\end{itemize}
+
+\ans{C) $2$}
+\method{The equation splits into $x^2-4=5$ and $x^2-4=-5$. The first gives $x^2=9$, so $x=\pm3$. The second gives $x^2=-1$, which has no real solution. Hence there are exactly two distinct real solutions. Decoys: A discarded both branches because the second fails; B kept only the positive root $x=3$; D counted $x^2=-1$ as giving one real root; E made the sign slip $x^2=5-4=1$ on the negative branch and counted $\pm1$ as well.}
+\inv{Solve $|x^2-4|=k$ for $k=0$, $k=4$ and $k=5$. How does the count change as the horizontal line crosses the turning values?}
+
+%── B2 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item For $f(x)=x^2$ on the interval $[1,3]$, the average rate of change equals the instantaneous rate of change at $x=$
+\begin{itemize}
+\item[A)] $2$
+\item[B)] $1$
+\item[C)] $\dfrac52$
+\item[D)] $3$
+\item[E)] $\dfrac43$
+\end{itemize}
+
+\ans{A) $2$}
+\method{The average rate on $[1,3]$ is $\dfrac{f(3)-f(1)}{3-1}=\dfrac{9-1}{2}=4$. The instantaneous rate is $f'(x)=2x$. Setting $2x=4$ gives $x=2$, which lies in $[1,3]$. Decoys: B equated $2x$ to the average $x$-value $2$; C used the average of the function values, $\frac{1+9}{2}=5$, giving $x=\frac52$; D read the rate at the right endpoint; E divided the rise by the upper endpoint, $\frac{8}{3}$, giving $x=\frac43$.}
+\inv{Repeat for $f(x)=x^3$ on $[1,2]$. Solve $3x^2=7$ and check that the solution lies in the interval.}
+
+%── B3 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The function $f(x)=x^3-6x^2+9x$ is decreasing exactly when
+\begin{itemize}
+\item[A)] $x<1$
+\item[B)] $x>3$
+\item[C)] $x<1$ or $x>3$
+\item[D)] $0<x<3$
+\item[E)] $1<x<3$
+\end{itemize}
+
+\ans{E) $1<x<3$}
+\method{$f'(x)=3x^2-12x+9=3(x-1)(x-3)$. The product is negative strictly between the roots, so $f$ is decreasing on $1<x<3$. Decoys: A and B chose the increasing intervals; C took their union, which is where $f'>0$; D used the $y$-intercept $0$ as a boundary instead of the roots of $f'$.}
+\inv{State the increasing intervals of the same cubic. Where is $f'(x)\geq0$, and why does the endpoint not affect monotonicity?}
+
+%── B4 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The region bounded by $y=x^2$, its tangent at $x=1$, and the $y$-axis has area
+\begin{itemize}
+\item[A)] $\dfrac16$
+\item[B)] $\dfrac13$
+\item[C)] $\dfrac12$
+\item[D)] $\dfrac23$
+\item[E)] $\dfrac56$
+\end{itemize}
+
+\ans{B) $\dfrac13$}
+\method{At $x=1$ the curve has value $1$ and gradient $2$, so the tangent is $y=2x-1$. Between $x=0$ and $x=1$ the curve lies above the tangent, and
+\[
+x^2-(2x-1)=x^2-2x+1=(x-1)^2.
+\]
+Hence the area is $\displaystyle\int_0^1(x-1)^2\,dx=\left[\frac{(x-1)^3}{3}\right]_0^1=\frac13$. Decoys: A used the chord $y=x$ instead of the tangent, giving $\frac16$; C swapped the boundaries, integrating $x-(2x-1)=1-x$, giving $\frac12$; D used the horizontal line $y=1$ instead of the tangent, giving $\frac23$; E added the curve's area to the tangent triangle instead of subtracting.}
+\inv{Repeat with the tangent at $x=2$. Find the tangent line, the difference, and the area between the curve, the tangent and the $y$-axis.}
+
+%── B5 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item Given $\displaystyle\int_0^2 f(x)\,dx=5$ and $\displaystyle\int_0^2 g(x)\,dx=3$, the value of $\displaystyle\int_0^2 (2f(x)-3g(x))\,dx$ is
+\begin{itemize}
+\item[A)] $-1$
+\item[B)] $4$
+\item[C)] $7$
+\item[D)] $1$
+\item[E)] $19$
+\end{itemize}
+
+\ans{D) $1$}
+\method{The integral is linear, so $\displaystyle\int_0^2(2f-3g)=2\int_0^2f-3\int_0^2g=2\cdot5-3\cdot3=10-9=1$. Decoys: A swapped the coefficients, $3\cdot3-2\cdot5=-1$; B used $2\int g$ instead of $3\int g$, giving $10-6=4$; C subtracted $\int g$ only once, giving $10-3=7$; E added the two contributions, $10+9=19$.}
+\inv{Evaluate $\displaystyle\int_0^2(3f+2g)\,dx$ and $\displaystyle\int_0^2(f-g)\,dx$ from the same data.}
+
+%── B6 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The number of turning points of $y=x^4-4x$ is
+\begin{itemize}
+\item[A)] $1$
+\item[B)] $0$
+\item[C)] $2$
+\item[D)] $3$
+\item[E)] $4$
+\end{itemize}
+
+\ans{A) $1$}
+\method{$y'=4x^3-4=4(x-1)(x^2+x+1)$. The quadratic factor has discriminant $1-4=-3<0$, so the only real stationary point is $x=1$. There $y''=12x^2=12>0$, so it is a minimum and hence a turning point. Decoys: B thought $x^3=1$ has no real root; C assumed every quartic has two turning points; D counted the three cube roots of $1$, including two complex ones; E counted one stationary point per degree.}
+\inv{Find the number of turning points of $y=x^4+4x$. Compare the sign of $y''$ at the stationary point.}
+
+%── B7 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The number of distinct real roots of $x^4-5x^2+4=0$ is
+\begin{itemize}
+\item[A)] $2$
+\item[B)] $3$
+\item[C)] $4$
+\item[D)] $0$
+\item[E)] $5$
+\end{itemize}
+
+\ans{C) $4$}
+\method{Put $u=x^2$. Then $u^2-5u+4=(u-1)(u-4)=0$, so $u=1$ or $u=4$. Each positive value of $u$ gives two real $x$-values: $x=\pm1$ and $x=\pm2$. Hence there are four distinct real roots. Decoys: A kept only the positive square roots; B dropped one negative root; D thought the quartic is always positive; E also counted $x=0$ as a root even though the equation has no $x^3$ or constant term to force one.}
+\inv{Describe the number of real roots of $x^4-5x^2+4=k$ as $k$ varies. Which values of $k$ give a tangency to the axis?}
+
+%── B8 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Show that $x^3+4x-3=0$ has exactly one real root.
+
+\ans{exactly one real root}
+\method{Let $f(x)=x^3+4x-3$. Then $f'(x)=3x^2+4>0$ for every real $x$, so $f$ is strictly increasing and can have at most one real root. For existence, $f(0)=-3<0$ and $f(1)=1+4-3=2>0$. By the intermediate value theorem there is a root in $(0,1)$. Strict increase makes it unique.}
+\inv{Explain why $f'(x)>0$ everywhere rules out a second root. Could a cubic with $f'(x)\geq0$ everywhere have two distinct roots?}
+
+%── B9 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item A cubic $f$ has stationary points at $x=-1$ and $x=2$, and $f(0)=3$. Find $f(x)$.
+
+\ans{$f(x)=2x^3-3x^2-12x+3$}
+\method{The derivative must be a multiple of $(x+1)(x-2)=x^2-x-2$, so $f'(x)=k(x^2-x-2)$. Integrating,
+\[
+f(x)=k\left(\frac{x^3}{3}-\frac{x^2}{2}-2x\right)+C.
+\]
+The condition $f(0)=3$ gives $C=3$. Choosing $k=6$ clears the fractions and gives $f(x)=2x^3-3x^2-12x+3$. Check: $f'(x)=6x^2-6x-12=6(x+1)(x-2)$, so the stationary points are indeed $x=-1$ and $x=2$.}
+\inv{What changes if $f(0)=0$? Write the resulting cubic and verify its stationary points.}
+
+%── B10 ─────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item Find the total area between $y=x^2-4$ and the $x$-axis for $0\leq x\leq 3$.
+
+\ans{$\dfrac{23}{3}$}
+\method{The curve crosses the axis at $x=2$. On $[0,2]$ it is below the axis, and on $[2,3]$ it is above, so the total area is
+\[
+\int_0^2(4-x^2)\,dx+\int_2^3(x^2-4)\,dx
+=\left[4x-\frac{x^3}{3}\right]_0^2+\left[\frac{x^3}{3}-4x\right]_2^3
+=\frac{16}{3}+\frac73=\frac{23}{3}.
+\]
+Splitting at the root is essential: the signed integral over $[0,3]$ is $-3$, not the area.}
+\inv{Compute the signed integral $\displaystyle\int_0^3(x^2-4)\,dx$ and compare it with the total area. Why do they differ in sign and size?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section C \quad Synthesis}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── C1 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The equation $x^3-6x^2+9x=k$ has three distinct real roots exactly when
+\begin{itemize}
+\item[A)] $0\leq k\leq 4$
+\item[B)] $0<k<4$
+\item[C)] $k<0$ or $k>4$
+\item[D)] $k>4$
+\item[E)] $0<k<3$
+\end{itemize}
+
+\ans{B) $0<k<4$}
+\method{Let $f(x)=x^3-6x^2+9x$. Then $f'(x)=3(x-1)(x-3)$, so the turning points are at $x=1$ and $x=3$. Their values are $f(1)=4$ (local maximum) and $f(3)=0$ (local minimum). A horizontal line $y=k$ cuts the curve three times exactly when it lies strictly between the two turning values: $0<k<4$. Decoys: A included the endpoints, where the line touches a turning point and two of the three roots coalesce; C read the inequality the wrong way, outside the turning values; D kept only the region above the maximum; E used the turning $x$-value $3$ as a height instead of the turning value $0$.}
+\inv{Count the distinct real roots at $k=0$, $k=4$ and $k=-1$. Factor the equation at each endpoint value.}
+
+%── C2 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The inequality $x^2-2ax+4>0$ holds for every real $x$ exactly when
+\begin{itemize}
+\item[A)] $a<-2$ or $a>2$
+\item[B)] $-2\leq a\leq 2$
+\item[C)] $a>2$
+\item[D)] $-2<a<2$
+\item[E)] $-4<a<4$
+\end{itemize}
+
+\ans{D) $-2<a<2$}
+\method{The quadratic has positive leading coefficient, so it is positive for every real $x$ exactly when it has no real root: discriminant $<0$. Here the discriminant is $(-2a)^2-4\cdot1\cdot4=4a^2-16$, so $4a^2-16<0$, i.e. $a^2<4$, giving $-2<a<2$. Decoys: A solved the opposite inequality, requiring two real roots; B included the endpoints, where the discriminant is zero and the quadratic equals $0$ at one point, so it is not strictly positive; C kept only the positive half of the solution; E forgot to divide by $4$ and solved $a^2<16$.}
+\inv{Find all $a$ for which the inequality is $\geq0$ for every real $x$. How do the endpoints enter?}
+
+%── C3 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The area of the region enclosed by $y=x^3$ and its tangent at $x=1$ is
+\begin{itemize}
+\item[A)] $0$
+\item[B)] $\dfrac{15}{4}$
+\item[C)] $\dfrac{21}{2}$
+\item[D)] $\dfrac{27}{8}$
+\item[E)] $\dfrac{27}{4}$
+\end{itemize}
+
+\ans{E) $\dfrac{27}{4}$}
+\method{At $x=1$ the curve has value $1$ and gradient $3$, so the tangent is $y=3x-2$. The difference is
+\[
+x^3-(3x-2)=x^3-3x+2=(x-1)^2(x+2),
+\]
+so the curve meets the tangent at $x=1$ (a double root) and again at $x=-2$. Between these values the curve lies above the tangent, so
+\[
+\text{area}=\int_{-2}^{1}(x^3-3x+2)\,dx
+=\left[\frac{x^4}{4}-\frac{3x^2}{2}+2x\right]_{-2}^{1}
+=\frac34-\left(-6\right)=\frac{27}{4}.
+\]
+Decoys: A thought a tangent touches without crossing, so no area is enclosed; B integrated the curve alone, getting $\left|\int_{-2}^{1}x^3\,dx\right|=\frac{15}{4}$; C integrated the tangent alone, getting $\left|\int_{-2}^{1}(3x-2)\,dx\right|=\frac{21}{2}$; D halved the correct area because the contact is a double root.}
+\inv{Find the area between $y=x^3$ and its tangent at $x=-2$. Why does the double root appear at the other intersection?}
+
+%── C4 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The tangents to $y=x^3-3x^2+2$ with gradient $9$ touch the curve at
+\begin{itemize}
+\item[A)] $x=3$ only
+\item[B)] $x=-1$ only
+\item[C)] $x=3$ or $x=-1$
+\item[D)] $x=0$ or $x=2$
+\item[E)] $x=3$ or $x=0$
+\end{itemize}
+
+\ans{C) $x=3$ or $x=-1$}
+\method{The gradient is $y'=3x^2-6x$. Setting this equal to $9$ gives $3x^2-6x-9=0$, i.e. $x^2-2x-3=0$, so $(x-3)(x+1)=0$. Both $x=3$ and $x=-1$ give gradient $9$, and they give different tangent lines ($y=9x-25$ and $y=9x+7$). Decoys: A kept only the positive root; B kept only the negative root; D solved $y'=0$ instead of $y'=9$, finding the stationary points $x=0$ and $x=2$; E kept one correct root and one stationary point.}
+\inv{Find the equations of the two tangents. Are they parallel? Where does each meet the curve again?}
+
+%── C5 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{11.5cm}
+\item Let $f(x)=x^3-3x+2$. A student argues that $x^3-3x+2=0$ has three distinct real roots:
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=2pt]
+\item $f'(x)=3(x-1)(x+1)$, so the stationary points are $x=-1$ and $x=1$.
+\item $f(-1)=4>0$ and $f(1)=0$, so the local maximum is above the axis and the local minimum lies on it.
+\item Since $f(x)\to-\infty$ as $x\to-\infty$, there is a root to the left of $-1$.
+\item Since the local minimum lies on the axis, the curve crosses there and again to the right of $1$; hence there are three distinct real roots.
+\end{enumerate}
+In which line is the flaw?
+\begin{itemize}
+\item[A)] line 1
+\item[B)] line 2
+\item[C)] line 3
+\item[D)] line 4
+\item[E)] there is no flaw
+\end{itemize}
+
+\ans{D) line 4}
+\method{Line 4 is false twice over. At $x=1$ the curve touches the axis but does not cross it, because $f(x)=(x-1)^2(x+2)$ has a double root there. Also, for $x>1$ both factors are positive, so $f(x)>0$ and there is no root to the right of $1$. The actual roots are $x=-2$ and $x=1$ (a touching point), so there are two distinct real roots, not three. Decoys: A is correct --- the derivative is $3(x-1)(x+1)$; B is correct --- $f(-1)=4$ and $f(1)=0$; C is correct --- $f\to-\infty$ on the left and $f(-1)>0$ gives a root in $(-\infty,-1)$; E misses the touching-versus-crossing error.}
+\inv{Correct the argument. How many distinct real roots does $x^3-3x+2=0$ have, and what are they?}
+
+%── C6 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item Which cubic has a local maximum at $(0,3)$ and a local minimum at $(2,-1)$?
+\begin{itemize}
+\item[A)] $y=x^3-3x^2+3$
+\item[B)] $y=x^3-3x^2+2$
+\item[C)] $y=x^3-6x^2+9x$
+\item[D)] $y=x^3-3x^2-3$
+\item[E)] $y=x^3+3x^2+3$
+\end{itemize}
+
+\ans{A) $y=x^3-3x^2+3$}
+\method{A cubic with turning points at $x=0$ and $x=2$ has derivative $k x(x-2)=k(x^2-2x)$. Integrating gives $f(x)=k\left(\frac{x^3}{3}-x^2\right)+C$. The condition $f(0)=3$ gives $C=3$, and $f(2)=-1$ gives $k\left(\frac83-4\right)+3=-1$, so $-\frac{4k}{3}=-4$ and $k=3$. Hence $f(x)=x^3-3x^2+3$. Decoys: B shifts $x^3-3x^2$ up by $2$, giving maximum $2$ and minimum $-2$; C has turning points at $x=1$ and $x=3$; D subtracts $3$, giving maximum $-3$ and minimum $-7$; E has the wrong sign on $x^2$, so its turning points are $x=0$ and $x=-2$ and the point at $x=0$ is a minimum.}
+\inv{Can a cubic have a local maximum at $(0,3)$ and a local minimum at $(2,3)$? What does that force about the derivative?}
+
+%── C7 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item The tangent to $y=x^3$ at $x=a$ passes through $(1,0)$. The possible values of $a$ are
+\begin{itemize}
+\item[A)] $a=0$ only
+\item[B)] $a=\dfrac32$ only
+\item[C)] $a=0$ or $a=\dfrac32$
+\item[D)] $a=1$ only
+\item[E)] there is no real $a$
+\end{itemize}
+
+\ans{C) $a=0$ or $a=\dfrac32$}
+\method{The tangent at $x=a$ is $y=a^3+3a^2(x-a)=3a^2x-2a^3$. Passing through $(1,0)$ gives
+\[
+0=3a^2-2a^3=a^2(3-2a),
+\]
+so $a=0$ or $a=\dfrac32$. The case $a=0$ is genuine: the tangent at the origin is $y=0$, which passes through $(1,0)$. Decoys: A discarded the degenerate root $a=0$; B divided by $a$ and kept only the nonzero root; D confused the contact $x$-coordinate with the external point's $x$-coordinate; E thought no tangent from an external point can pass through $(1,0)$.}
+\inv{For which points $(h,0)$ on the $x$-axis does the tangent at $x=1$ pass? Use $y=3x-2$.}
+
+%── C8 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{13cm}
+\item Which panel shows the graph of $y=(x^2-1)^2$?
+\begin{center}
+\begin{tabular}{ccc}
+\cgSevenCsixA & \cgSevenCsixB & \cgSevenCsixC \\[2pt]
+\textbf{A} & \textbf{B} & \textbf{C} \\[10pt]
+\cgSevenCsixD & \cgSevenCsixE & \\[2pt]
+\textbf{D} & \textbf{E} &
+\end{tabular}
+\end{center}
+
+\ans{B) panel B}
+\method{The graph of $y=(x^2-1)^2$ has $y$-intercept $1$, touches the $x$-axis at $x=-1$ and $x=1$ without crossing, and has a local maximum at $(0,1)$. Panel B shows exactly this: two touching points at $\pm1$, intercept $1$, and a central hump. Decoys: A crosses at $\pm1$ and $\pm2$ (it is $(x^2-1)(x^2-4)/4$); C touches at $\pm2$, not $\pm1$ (it is $(x^2-4)^2/16$); D has no roots at $\pm1$ and no turning point there (it is $1-x^4/4$); E has $y$-intercept $0$ and a root at $0$ (it is $x^2(x^2-2)/2$).}
+\inv{Sketch $y=(x^2-4)^2$ and $y=(x^2-1)^2$ on the same axes. Which features distinguish them fastest?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\needspace{7cm}
+\section*{Section D \quad Challenge}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
+
+%── D1 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item (TMUA / SMC difficulty) The equation $x^4-2x^2=k$ has four distinct real roots exactly when
+\begin{itemize}
+\item[A)] $-1<k<0$
+\item[B)] $-1\leq k\leq 0$
+\item[C)] $0<k<1$
+\item[D)] $k<-1$
+\item[E)] $-1<k<1$
+\end{itemize}
+
+\ans{A) $-1<k<0$}
+\method{Put $u=x^2\geq0$. Then $u^2-2u-k=0$, so $u=1\pm\sqrt{1+k}$. Four distinct real $x$-values require two distinct positive values of $u$. The larger value $1+\sqrt{1+k}$ is positive whenever $k\geq-1$. The smaller value is positive exactly when $\sqrt{1+k}<1$, i.e. $0<1+k<1$, so $-1<k<0$. Decoys: B included the endpoints --- at $k=-1$ the two $u$-values coincide and give only $x=\pm1$, while at $k=0$ the smaller value is $0$ and gives the single root $x=0$; C reversed the inequality, keeping $0<k<1$ where the smaller $u$ is negative; D took $k<-1$, where $\sqrt{1+k}$ is not real; E kept only the lower bound $k>-1$ and forgot the upper bound $k<0$.}
+\inv{Count the distinct real roots at $k=-1$, $k=0$ and $k=1$. Draw the graph of $y=x^4-2x^2$ and the horizontal lines $y=k$.}
+
+%── D2 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{14\baselineskip}
+\item (TMUA / SMC difficulty) The function $f$ has a local maximum at $(2,5)$. The function $g(x)=f(2x-4)$ has a local maximum at
+\begin{itemize}
+\item[A)] $(5,5)$
+\item[B)] $(6,5)$
+\item[C)] $(1,5)$
+\item[D)] $(3,5)$
+\item[E)] $(3,10)$
+\end{itemize}
+
+\ans{D) $(3,5)$}
+\method{The input to $f$ must equal $2$, so $2x-4=2$, giving $x=3$. The height is unchanged because the transformation acts only on the input, so the maximum is at $(3,5)$. Decoys: A applied the shift before the scaling and solved $2(x-4)=2$, giving $x=5$; B added $4$ to the $x$-coordinate and ignored the factor $2$, giving $x=6$; C moved $-4$ across with the wrong sign, giving $2x=2$ and $x=1$; E doubled the maximum value because the input is scaled by $2$.}
+\inv{Find the local maximum of $f(3x+1)$ under the same hypothesis. Which transformation moves the input to $2$?}
+
+%── D3 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item (SMC difficulty) Show that $x^4-2x^2=1$ has exactly two distinct real roots, and state them.
+
+\ans{exactly two: $x=\pm\sqrt{1+\sqrt2}$}
+\method{Let $g(x)=x^4-2x^2-1$. Then $g'(x)=4x^3-4x=4x(x-1)(x+1)$, so the turning points are at $x=-1$, $0$ and $1$. Their values are $g(-1)=g(1)=-2$ (minima) and $g(0)=-1$ (local maximum). All three turning values are negative. Since $g(x)\to+\infty$ as $x\to\pm\infty$, the graph rises from below the axis on each outer branch and crosses the axis exactly once on each side. Hence there are exactly two distinct real roots. For their values, put $u=x^2$: $u^2-2u-1=0$ gives $u=1\pm\sqrt2$. Only $u=1+\sqrt2$ is positive, so $x=\pm\sqrt{1+\sqrt2}$.}
+\inv{How many distinct real roots does $x^4-2x^2=k$ have for $k=-2$, $k=-1$, $k=0$ and $k=1$? Relate the counts to the three turning values.}
+
+%── D4 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{7\baselineskip}
+\item (SMC difficulty) Construct a quartic with exactly three turning points, a local maximum at $(0,3)$, and local minima at $(1,0)$ and $(-1,0)$.
+
+\ans{$f(x)=3(x^2-1)^2=3x^4-6x^2+3$}
+\method{Three turning points at $x=-1$, $0$ and $1$ force the derivative to be a multiple of $x(x-1)(x+1)=x^3-x$:
+\[
+f'(x)=k(x^3-x),\qquad f(x)=k\left(\frac{x^4}{4}-\frac{x^2}{2}\right)+C.
+\]
+The condition $f(0)=3$ gives $C=3$. The condition $f(1)=0$ gives $k\left(\frac14-\frac12\right)+3=0$, so $-\frac{k}{4}=-3$ and $k=12$. Hence
+\[
+f(x)=12\left(\frac{x^4}{4}-\frac{x^2}{2}\right)+3=3x^4-6x^2+3=3(x^2-1)^2.
+\]
+Check: $f'(x)=12x(x-1)(x+1)$, so the turning points are $-1$, $0$ and $1$; $f(0)=3$ is the maximum and $f(\pm1)=0$ are the minima.}
+\inv{Can a quartic with three turning points have a local maximum at $(0,-3)$ and local minima at $(\pm1,0)$? What goes wrong?}
+
+%── D5 ──────────────────────────────────────────────────────────────────────────
+
+\needspace{18\baselineskip}
+\item (SMC difficulty) Let $f(x)=px^2+qx+r$ with $p<0$, and let $a<b$.
+\begin{enumerate}
+\item[(a)] Show that $\displaystyle f\!\left(\frac{a+b}{2}\right)-\frac{f(a)+f(b)}{2}=-\frac{p(b-a)^2}{4}$.
+\item[(b)] Hence show that the one-strip trapezium rule underestimates $\displaystyle\int_a^b f(x)\,dx$. Identify the error as $\dfrac{p(b-a)^3}{6}$.
+\end{enumerate}
+
+\ans{(a) shown \quad (b) error $=\dfrac{p(b-a)^3}{6}<0$, so the trapezium underestimates}
+\method{(a) Let $m=\dfrac{a+b}{2}$. Then
+\[
+f(m)=pm^2+qm+r,\qquad \frac{f(a)+f(b)}{2}=\frac{p(a^2+b^2)+q(a+b)+2r}{2}.
+\]
+Since $a+b=2m$, the $q$- and $r$-terms agree, and
+\[
+f(m)-\frac{f(a)+f(b)}{2}=p\left(m^2-\frac{a^2+b^2}{2}\right)
+=p\left(\frac{(a+b)^2}{4}-\frac{a^2+b^2}{2}\right)
+=-\frac{p(b-a)^2}{4}.
+\]
+(b) The trapezium estimate is $T=\dfrac{b-a}{2}\big(f(a)+f(b)\big)$, while
+\[
+I=\int_a^b(px^2+qx+r)\,dx=\frac{p(b^3-a^3)}{3}+\frac{q(b^2-a^2)}{2}+r(b-a).
+\]
+Subtracting, the $q$- and $r$-terms cancel and
+\[
+T-I=p\left[\frac{(b-a)(a^2+b^2)}{2}-\frac{b^3-a^3}{3}\right]
+=p\cdot\frac{(b-a)^3}{6}.
+\]
+Since $p<0$ and $(b-a)^3>0$, this error is negative: $T<I$, so the trapezium rule underestimates the integral. Part (a) says the same thing graphically --- the midpoint of the chord lies below the curve because $p<0$ makes $f$ concave down.}
+\inv{What happens when $p>0$? When $p=0$? Explain both from the sign of the error formula.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Top 5 Patterns --- Worksheet \#7}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{One sketch, many answers:} roots, signs, turning values and asymptotes come from the same picture; read the feature the question names before computing anything else. \seealso{A3, A6, B3, B6, C1, C8, D1}
+  \item \textbf{Turning values decide root counts:} a horizontal line meets a curve three times exactly between its turning values; the endpoints are where two roots coalesce. \seealso{B7, C1, C6, D1, D3}
+  \item \textbf{Tangency is a double root of the difference:} for a line and a curve, subtract first, then factor; the contact point is a double root of $f-\text{line}$. \seealso{C3, C5, C7}
+  \item \textbf{Split at every crossing:} total area is the sum of the absolute values of the signed pieces; the signed integral alone can cancel. \seealso{A9, B4, B10, C3}
+  \item \textbf{Transform the input, not the output:} for $f(ax+b)$, solve $ax+b=\text{old input}$; the height is unchanged unless something is added outside. \seealso{A6, D2}
+\end{enumerate}
+
+\section*{Common Traps --- Worksheet \#7}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Crossing a threshold silently:} strict versus non-strict inequalities at a turning value change the root count. \seealso{C1, C2, D1}
+  \item \textbf{Touching read as crossing:} at a local minimum on the axis the curve touches but does not cross; that is one distinct root, not two. \seealso{C5, D3}
+  \item \textbf{Dropping the degenerate root:} dividing by $a$ or by $x$ can discard a genuine solution such as $a=0$. \seealso{B1, C7}
+  \item \textbf{Using the turning $x$-value as a height:} the line $y=k$ is compared with turning \emph{values}, not with the $x$-coordinates where they occur. \seealso{C1, D1}
+  \item \textbf{Integrating one boundary only:} the area between a curve and a line needs the difference, not the curve or the line alone. \seealso{B4, C3}
+\end{enumerate}
+
+\vspace{-18pt}
+\SpeedClosing{``When stuck, draw it: the curve knows the answer before your algebra does.''}
+
+\end{document}
