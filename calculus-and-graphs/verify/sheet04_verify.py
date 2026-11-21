@@ -208,18 +208,18 @@ def check_B1():
     assert correct == sympy.Rational(26, 3)
 
     _assert_options(r'$\displaystyle\int_1^3 x^2\,dx$ equals', {
-        'A': '$26$', 'B': '$9$', 'C': r'$\dfrac{26}{3}$',
-        'D': '$4$', 'E': r'$-\dfrac{26}{3}$'})
+        'A': '$26$', 'B': '$9$', 'C': r'$-\dfrac{26}{3}$',
+        'D': '$4$', 'E': r'$\dfrac{26}{3}$'})
 
     F_cubed = x**3
     assert F_cubed.subs(x, 3) - F_cubed.subs(x, 1) == 26          # A
     assert (x**2).subs(x, 3) == 9                                  # B
     width = x.subs(x, 3) - x.subs(x, 1)
     assert width**2 == 4                                           # D
-    assert _defint(x**2, 3, 1) == -sympy.Rational(26, 3)           # E
+    assert _defint(x**2, 3, 1) == -sympy.Rational(26, 3)           # C
 
-    assert _mcq_answer('B1') == 'C'
-    return 'C'
+    assert _mcq_answer('B1') == 'E'
+    return 'E'
 
 
 def check_B2():
@@ -257,15 +257,15 @@ def check_B3():
     assert F.subs(x, 3) == 0
 
     _assert_options(r'Given $F(x)=\displaystyle\int_0^x (t^2-2t)\,dt$', {
-        'A': '$9$', 'B': '$-6$', 'C': '$15$', 'D': '$0$', 'E': '$3$'})
+        'A': '$9$', 'B': '$-6$', 'C': '$3$', 'D': '$0$', 'E': '$15$'})
 
     assert (x**2).subs(x, 3) == 9                                  # A
     assert (-2*x).subs(x, 3) == -6                                 # B
-    assert (x**2).subs(x, 3) - (-2*x).subs(x, 3) == 15             # C
+    assert (x**2).subs(x, 3) - (-2*x).subs(x, 3) == 15             # E
     assert F.subs(x, 3) == 0                                       # D
 
-    assert _mcq_answer('B3') == 'E'
-    return 'E'
+    assert _mcq_answer('B3') == 'C'
+    return 'C'
 
 
 def check_B4():
@@ -312,10 +312,10 @@ def check_B5():
     assert (2*x).subs(x, 2) == 4                                    # E: 2x not 2x^2
 
     _assert_options(r'Given $\dfrac{dy}{dx}=4x$ and $y(1)=2$', {
-        'A': '$6$', 'B': '$10$', 'C': '$2$', 'D': '$8$', 'E': '$4$'})
+        'A': '$6$', 'B': '$10$', 'C': '$2$', 'D': '$4$', 'E': '$8$'})
 
-    assert _mcq_answer('B5') == 'D'
-    return 'D'
+    assert _mcq_answer('B5') == 'E'
+    return 'E'
 
 
 def check_B6():

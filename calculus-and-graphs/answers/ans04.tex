@@ -96,13 +96,13 @@
 \begin{itemize}
 \item[A)] $26$
 \item[B)] $9$
-\item[C)] $\dfrac{26}{3}$
+\item[C)] $-\dfrac{26}{3}$
 \item[D)] $4$
-\item[E)] $-\dfrac{26}{3}$
+\item[E)] $\dfrac{26}{3}$
 \end{itemize}
 
-\ans{C) $\dfrac{26}{3}$}
-\method{$\left[\dfrac{x^3}{3}\right]_1^3=\dfrac{27}{3}-\dfrac13=\dfrac{26}{3}$. Decoys: A forgot to divide by $3$, using $x^3$; B evaluated $x^2$ at the upper limit and stopped, $3^2=9$; D squared the width of the interval, $(3-1)^2=4$; E reversed the limits.}
+\ans{E) $\dfrac{26}{3}$}
+\method{$\left[\dfrac{x^3}{3}\right]_1^3=\dfrac{27}{3}-\dfrac13=\dfrac{26}{3}$. Decoys: A forgot to divide by $3$, using $x^3$; B evaluated $x^2$ at the upper limit and stopped, $3^2=9$; D squared the width of the interval, $(3-1)^2=4$; C reversed the limits.}
 \inv{Show $\displaystyle\int_1^3 x^2\,dx=\dfrac{26}{3}$ and evaluate $\displaystyle\int_3^1 x^2\,dx$. What does the change of sign mean geometrically?}
 
 %── B2 ──────────────────────────────────────────────────────────────────────────
@@ -126,13 +126,13 @@
 \begin{itemize}
 \item[A)] $9$
 \item[B)] $-6$
-\item[C)] $15$
+\item[C)] $3$
 \item[D)] $0$
-\item[E)] $3$
+\item[E)] $15$
 \end{itemize}
 
-\ans{E) $3$}
-\method{By the fundamental theorem $F'(x)=x^2-2x$, so $F'(3)=9-6=3$. Decoys: A differentiated only the $t^2$ term, $9$; B differentiated only the $-2t$ term, $-6$; C added the two terms instead of subtracting, $9+6=15$; D computed $F(3)=\left[\tfrac{t^3}{3}-t^2\right]_0^3=9-9=0$, the accumulation, not its slope.}
+\ans{C) $3$}
+\method{By the fundamental theorem $F'(x)=x^2-2x$, so $F'(3)=9-6=3$. Decoys: A differentiated only the $t^2$ term, $9$; B differentiated only the $-2t$ term, $-6$; E added the two terms instead of subtracting, $9+6=15$; D computed $F(3)=\left[\tfrac{t^3}{3}-t^2\right]_0^3=9-9=0$, the accumulation, not its slope.}
 \inv{Show $F(x)=\dfrac{x^3}{3}-x^2$. For which $x$ is $F$ increasing, and what is the connection with the sign of the integrand $t^2-2t$?}
 
 %── B4 ──────────────────────────────────────────────────────────────────────────
@@ -157,12 +157,12 @@
 \item[A)] $6$
 \item[B)] $10$
 \item[C)] $2$
-\item[D)] $8$
-\item[E)] $4$
+\item[D)] $4$
+\item[E)] $8$
 \end{itemize}
 
-\ans{D) $8$}
-\method{$y=2x^2+C$ and $2(1)^2+C=2$ gives $C=0$, so $y=2x^2$ and $y(2)=8$. Decoys: A computed only the change $y(2)-y(1)=8-2=6$ and forgot to add $y(1)$; B took $C=y(1)=2$, giving $y=2x^2+2$ and $10$; C evaluated the solution at $x=1$; E integrated $4x$ as $2x$, giving $y=2x$ and $4$.}
+\ans{E) $8$}
+\method{$y=2x^2+C$ and $2(1)^2+C=2$ gives $C=0$, so $y=2x^2$ and $y(2)=8$. Decoys: A computed only the change $y(2)-y(1)=8-2=6$ and forgot to add $y(1)$; B took $C=y(1)=2$, giving $y=2x^2+2$ and $10$; C evaluated the solution at $x=1$; D integrated $4x$ as $2x$, giving $y=2x$ and $4$.}
 \inv{Repeat with $y(1)=k$. Show $y(2)=8+(k-2)$, and explain why changing the initial condition slides the whole curve vertically without changing any gradient.}
 
 %── B6 ──────────────────────────────────────────────────────────────────────────
@@ -218,6 +218,13 @@
 \ans{$f(x)=3x^2-6x+1$; minimum at $(1,-2)$}
 \method{Integrate: $f(x)=3x^2-6x+C$. The point $(2,1)$ gives $12-12+C=1$, so $C=1$. Then $f'(x)=0$ at $x=1$, and $f(1)=3-6+1=-2$; since $f''=6>0$ this is a minimum.}
 \inv{Show the minimum value is $-2$ and solve $f(x)=1$. Why does the answer include the given point $(2,1)$?}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section C \quad Substitution \& Structure}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
 
 %── C1 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
@@ -338,6 +345,13 @@
 \ans{C) $\dfrac16$}
 \method{They meet where $x^2=x$, so $x=0$ or $x=1$, and $x\geq x^2$ on $[0,1]$. Area $=\displaystyle\int_0^1(x-x^2)\,dx=\dfrac12-\dfrac13=\dfrac16$. Decoys: A integrated $x^2$ only; B integrated $x$ only; D used $[0,\tfrac12]$ as the interval; E added the two integrals instead of subtracting.}
 \inv{Show the curves meet only at $x=0$ and $x=1$, and that $x\geq x^2$ between them. Find the area between $y=x^2$ and $y=x^3$.}
+
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════════
+\section*{Section D \quad Challenge}
+%═══════════════════════════════════════════════════════════════════════════════
+\begin{enumerate}
 
 %── D1 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}

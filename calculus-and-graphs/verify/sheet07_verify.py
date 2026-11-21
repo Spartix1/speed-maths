@@ -203,12 +203,12 @@ def check_B1():
     assert _count_roots(x**2 - 4 - 5) == 2                 # +5 branch
     assert _count_roots(x**2 - 4 + 5) == 0                 # -5 branch
     assert len([s for s in sols if s > 0]) == 1            # B: positive root only
-    assert _count_roots(x**2 - 4 - 5) + 1 == 3             # D: one spurious root
+    assert _count_roots(x**2 - 4 - 5) + 1 == 3             # C: one spurious root
     assert len([s for s in sols if s > 0]) + 3 == 4        # E: sign-slip on -5 branch
     _assert_options(r'How many distinct real solutions does $|x^2-4|=5$ have?',
-                    {'A': '$0$', 'B': '$1$', 'C': '$2$', 'D': '$3$', 'E': '$4$'})
-    assert _mcq_answer('B1') == 'C'
-    return 'C'
+                    {'A': '$0$', 'B': '$1$', 'C': '$3$', 'D': '$2$', 'E': '$4$'})
+    assert _mcq_answer('B1') == 'D'
+    return 'D'
 
 
 def check_B2():
@@ -272,11 +272,11 @@ def check_B5():
     assert 3*Ig - 2*If == -1                                # A: swapped coefficients
     assert 2*If - 2*Ig == 4                                 # B: used 2g
     assert 2*If - Ig == 7                                   # C: subtracted g once
-    assert 2*If + 3*Ig == 19                                # E: added
+    assert 2*If + 3*Ig == 19                                # D: added
     _assert_options(r'Given $\displaystyle\int_0^2 f(x)\,dx=5$',
-                    {'A': '$-1$', 'B': '$4$', 'C': '$7$', 'D': '$1$', 'E': '$19$'})
-    assert _mcq_answer('B5') == 'D'
-    return 'D'
+                    {'A': '$-1$', 'B': '$4$', 'C': '$7$', 'D': '$19$', 'E': '$1$'})
+    assert _mcq_answer('B5') == 'E'
+    return 'E'
 
 
 def check_B6():
@@ -327,15 +327,22 @@ def check_B8():
 
 
 def check_B9():
-    """EXHAUSTIVE PROOF: Integrate k(x+1)(x-2) and impose both conditions."""
+    """EXHAUSTIVE PROOF: leading coefficient 2 fixes f' up to nothing, then f(0) fixes C.
+    Also shows that without the leading-coefficient condition the answer is not unique."""
     fp = 6*(x + 1)*(x - 2)
-    f = sympy.integrate(fp, x)
+    f = sympy.integrate(fp, x) + 3
     assert sympy.expand(sympy.diff(f, x)) == sympy.expand(fp)
-    assert sympy.expand(f.subs(x, 0)) == 0
-    f = f + 3
     assert sympy.expand(f) == 2*x**3 - 3*x**2 - 12*x + 3
+    assert sympy.Poly(f, x).LC() == 2
     assert f.subs(x, 0) == 3
-    assert sympy.solve(sympy.Eq(sympy.diff(f, x), 0), x) == [-1, 2]
+    assert sorted(sympy.solve(sympy.Eq(sympy.diff(f, x), 0), x)) == [-1, 2]
+    # the same stationary points and f(0)=3 for any k: the stem needs the LC condition
+    for k in (1, 3, 6):
+        g = sympy.integrate(k*(x + 1)*(x - 2), x) + 3
+        assert sorted(sympy.solve(sympy.Eq(sympy.diff(g, x), 0), x)) == [-1, 2]
+        assert g.subs(x, 0) == 3
+        if k != 6:
+            assert sympy.expand(g) != sympy.expand(f)
     raw = _raw_answer('B9')
     assert '2x^3-3x^2-12x+3' in raw
     return '2x^3-3x^2-12x+3'

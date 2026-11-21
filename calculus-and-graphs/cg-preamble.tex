@@ -230,37 +230,37 @@
   \node[below=2pt, font=\scriptsize, fill=white, inner sep=0.5pt] at (2,0) {$2$};
   \node[above left=1pt, font=\scriptsize, fill=white, inner sep=0.5pt] at (0,1) {$1$};}
 \newcommand{\cgSevenCsixA}{%
-  \begin{tikzpicture}[x=0.75cm, y=1.05cm]
+  \begin{tikzpicture}[x=1cm, y=1cm]
     \clip (-2.4,-1.6) rectangle (2.4,1.9);
-    \cgSevenAxes
     \draw[cgcurve, domain=-2.4:2.4, samples=240]
       plot (\x,{0.25*((\x*\x-1)*(\x*\x-4))});
+    \cgSevenAxes
   \end{tikzpicture}}
 \newcommand{\cgSevenCsixB}{%
-  \begin{tikzpicture}[x=0.75cm, y=1.05cm]
+  \begin{tikzpicture}[x=1cm, y=1cm]
     \clip (-2.4,-1.6) rectangle (2.4,1.9);
-    \cgSevenAxes
     \draw[cgcurve, domain=-2.4:2.4, samples=240]
       plot (\x,{(\x*\x-1)*(\x*\x-1)});
+    \cgSevenAxes
   \end{tikzpicture}}
 \newcommand{\cgSevenCsixC}{%
-  \begin{tikzpicture}[x=0.75cm, y=1.05cm]
+  \begin{tikzpicture}[x=1cm, y=1cm]
     \clip (-2.4,-1.6) rectangle (2.4,1.9);
-    \cgSevenAxes
     \draw[cgcurve, domain=-2.4:2.4, samples=240]
       plot (\x,{((\x*\x-4)*(\x*\x-4))/16});
+    \cgSevenAxes
   \end{tikzpicture}}
 \newcommand{\cgSevenCsixD}{%
-  \begin{tikzpicture}[x=0.75cm, y=1.05cm]
+  \begin{tikzpicture}[x=1cm, y=1cm]
     \clip (-2.4,-1.6) rectangle (2.4,1.9);
-    \cgSevenAxes
     \draw[cgcurve, domain=-2.4:2.4, samples=240]
       plot (\x,{1-(\x*\x*\x*\x)/4});
+    \cgSevenAxes
   \end{tikzpicture}}
 \newcommand{\cgSevenCsixE}{%
-  \begin{tikzpicture}[x=0.75cm, y=1.05cm]
+  \begin{tikzpicture}[x=1cm, y=1cm]
     \clip (-2.4,-1.6) rectangle (2.4,1.9);
-    \cgSevenAxes
     \draw[cgcurve, domain=-2.4:2.4, samples=240]
       plot (\x,{(\x*\x*(\x*\x-2))/2});
+    \cgSevenAxes
   \end{tikzpicture}}

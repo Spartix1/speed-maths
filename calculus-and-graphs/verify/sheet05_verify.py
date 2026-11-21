@@ -378,10 +378,10 @@ def check_C2():
     assert disc == 4*k**2 - 36
     assert sorted(sympy.solve(disc, k)) == [-3, 3]
     _assert_options(r'The curve $y=x^3+kx^2+3x$ has exactly one stationary point.',
-                    {'A': r'$k=\pm 3$', 'B': '$k=3$ only', 'C': '$k=-3$ only',
+                    {'A': '$k=-3$ only', 'B': '$k=3$ only', 'C': r'$k=\pm 3$',
                      'D': '$k=0$', 'E': r'$k=\pm 6$'})
-    assert _mcq_answer('C2') == 'A'
-    return 'A'
+    assert _mcq_answer('C2') == 'C'
+    return 'C'
 
 
 def check_C3():
@@ -517,10 +517,10 @@ def check_D3():
     assert len(roots) == 3
     assert _sign_changes(fp.subs(a, -1), roots) == 3
     _assert_options(r'The curve $y=x^4+ax^2$ has exactly one turning point.',
-                    {'A': '$a>0$', 'B': r'$a\geq 0$', 'C': '$a<0$',
-                     'D': '$a=0$', 'E': 'every real $a$'})
-    assert _mcq_answer('D3') == 'B'
-    return 'B'
+                    {'A': '$a>0$', 'B': 'every real $a$', 'C': '$a<0$',
+                     'D': '$a=0$', 'E': r'$a\geq 0$'})
+    assert _mcq_answer('D3') == 'E'
+    return 'E'
 
 
 def check_D4():

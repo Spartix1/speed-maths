@@ -121,13 +121,13 @@
 \begin{itemize}
 \item[A)] $0$
 \item[B)] $1$
-\item[C)] $2$
-\item[D)] $3$
+\item[C)] $3$
+\item[D)] $2$
 \item[E)] $4$
 \end{itemize}
 
-\ans{C) $2$}
-\method{The equation splits into $x^2-4=5$ and $x^2-4=-5$. The first gives $x^2=9$, so $x=\pm3$. The second gives $x^2=-1$, which has no real solution. Hence there are exactly two distinct real solutions. Decoys: A discarded both branches because the second fails; B kept only the positive root $x=3$; D counted $x^2=-1$ as giving one real root; E made the sign slip $x^2=5-4=1$ on the negative branch and counted $\pm1$ as well.}
+\ans{D) $2$}
+\method{The equation splits into $x^2-4=5$ and $x^2-4=-5$. The first gives $x^2=9$, so $x=\pm3$. The second gives $x^2=-1$, which has no real solution. Hence there are exactly two distinct real solutions. Decoys: A discarded both branches because the second fails; B kept only the positive root $x=3$; C counted $x^2=-1$ as giving one real root; E made the sign slip $x^2=5-4=1$ on the negative branch and counted $\pm1$ as well.}
 \inv{Solve $|x^2-4|=k$ for $k=0$, $k=4$ and $k=5$. How does the count change as the horizontal line crosses the turning values?}
 
 %── B2 ──────────────────────────────────────────────────────────────────────────
@@ -190,12 +190,12 @@ Hence the area is $\displaystyle\int_0^1(x-1)^2\,dx=\left[\frac{(x-1)^3}{3}\righ
 \item[A)] $-1$
 \item[B)] $4$
 \item[C)] $7$
-\item[D)] $1$
-\item[E)] $19$
+\item[D)] $19$
+\item[E)] $1$
 \end{itemize}
 
-\ans{D) $1$}
-\method{The integral is linear, so $\displaystyle\int_0^2(2f-3g)=2\int_0^2f-3\int_0^2g=2\cdot5-3\cdot3=10-9=1$. Decoys: A swapped the coefficients, $3\cdot3-2\cdot5=-1$; B used $2\int g$ instead of $3\int g$, giving $10-6=4$; C subtracted $\int g$ only once, giving $10-3=7$; E added the two contributions, $10+9=19$.}
+\ans{E) $1$}
+\method{The integral is linear, so $\displaystyle\int_0^2(2f-3g)=2\int_0^2f-3\int_0^2g=2\cdot5-3\cdot3=10-9=1$. Decoys: A swapped the coefficients, $3\cdot3-2\cdot5=-1$; B used $2\int g$ instead of $3\int g$, giving $10-6=4$; C subtracted $\int g$ only once, giving $10-3=7$; D added the two contributions, $10+9=19$.}
 \inv{Evaluate $\displaystyle\int_0^2(3f+2g)\,dx$ and $\displaystyle\int_0^2(f-g)\,dx$ from the same data.}
 
 %── B6 ──────────────────────────────────────────────────────────────────────────
@@ -242,14 +242,10 @@ Hence the area is $\displaystyle\int_0^1(x-1)^2\,dx=\left[\frac{(x-1)^3}{3}\righ
 %── B9 ──────────────────────────────────────────────────────────────────────────
 
 \needspace{7\baselineskip}
-\item A cubic $f$ has stationary points at $x=-1$ and $x=2$, and $f(0)=3$. Find $f(x)$.
+\item A cubic $f$ has leading coefficient $2$, stationary points at $x=-1$ and $x=2$, and $f(0)=3$. Find $f(x)$.
 
 \ans{$f(x)=2x^3-3x^2-12x+3$}
-\method{The derivative must be a multiple of $(x+1)(x-2)=x^2-x-2$, so $f'(x)=k(x^2-x-2)$. Integrating,
-\[
-f(x)=k\left(\frac{x^3}{3}-\frac{x^2}{2}-2x\right)+C.
-\]
-The condition $f(0)=3$ gives $C=3$. Choosing $k=6$ clears the fractions and gives $f(x)=2x^3-3x^2-12x+3$. Check: $f'(x)=6x^2-6x-12=6(x+1)(x-2)$, so the stationary points are indeed $x=-1$ and $x=2$.}
+\method{Write $f(x)=2x^3+ax^2+bx+c$, so $f'(x)=6x^2+2ax+b$. The stationary points are the roots of $f'$, so $f'(x)=6(x+1)(x-2)=6x^2-6x-12$. Matching coefficients gives $2a=-6$ and $b=-12$, so $a=-3$; then $f(0)=3$ gives $c=3$. Hence $f(x)=2x^3-3x^2-12x+3$. Check: $f'(x)=6(x+1)(x-2)$, so the stationary points are exactly $x=-1$ and $x=2$.}
 \inv{What changes if $f(0)=0$? Write the resulting cubic and verify its stationary points.}
 
 %── B10 ─────────────────────────────────────────────────────────────────────────
@@ -412,6 +408,7 @@ so $a=0$ or $a=\dfrac32$. The case $a=0$ is genuine: the tangent at the origin i
 \needspace{13cm}
 \item Which panel shows the graph of $y=(x^2-1)^2$?
 \begin{center}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{ccc}
 \cgSevenCsixA & \cgSevenCsixB & \cgSevenCsixC \\[2pt]
 \textbf{A} & \textbf{B} & \textbf{C} \\[10pt]

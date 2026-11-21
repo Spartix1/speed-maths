@@ -184,16 +184,16 @@ def check_B1():
     """EXHAUSTIVE PROOF: Substitute u = x^2 + 1, then rebuild each printed option."""
     val = sympy.integrate(2*x*(x**2 + 1)**3, (x, 0, 1))
     assert val == sympy.Rational(15, 4)
-    assert sympy.integrate(u**3, (u, 0, 1)) == sympy.Rational(1, 4)          # A: old limits
+    assert sympy.integrate(u**3, (u, 0, 1)) == sympy.Rational(1, 4)          # C: old limits
     assert 2*val == sympy.Rational(15, 2)                                    # B: du = x dx
     F = (x**2 + 1)**4/4
     assert F.subs(x, 1) == 4                                                # D: upper limit only
     assert val/2 == sympy.Rational(15, 8)                                    # E: divided by 8
     _assert_options(r'$\displaystyle\int_0^1 2x(x^2+1)^3\,dx$ equals',
-                    {'A': r'$\dfrac14$', 'B': r'$\dfrac{15}{2}$',
-                     'C': r'$\dfrac{15}{4}$', 'D': '$4$', 'E': r'$\dfrac{15}{8}$'})
-    assert _mcq_answer('B1') == 'C'
-    return 'C'
+                    {'A': r'$\dfrac{15}{4}$', 'B': r'$\dfrac{15}{2}$',
+                     'C': r'$\dfrac14$', 'D': '$4$', 'E': r'$\dfrac{15}{8}$'})
+    assert _mcq_answer('B1') == 'A'
+    return 'A'
 
 
 def check_B2():
@@ -331,13 +331,13 @@ def check_C2():
     assert sympy.limit(f, x, 1) == 1
     assert sympy.simplify(f - (2*x - 1)) == 0
     _assert_options(r'The curve $y=\dfrac{2x^2-3x+1}{x-1}$',
-                    {'A': 'has oblique asymptote $y=2x-1$ and a hole at $x=1$',
-                     'B': 'has oblique asymptote $y=2x$ and a hole at $x=1$',
-                     'C': 'has oblique asymptote $y=2x-1$ and a vertical asymptote $x=1$',
-                     'D': 'has oblique asymptote $y=2x+1$ and a hole at $x=1$',
-                     'E': 'has a vertical asymptote $x=1$ only'})
-    assert _mcq_answer('C2') == 'A'
-    return 'A'
+                    {'A': 'coincides with $y=2x-1$ for every real $x$',
+                     'B': 'coincides with $y=2x-1$ except for a hole at $x=1$',
+                     'C': 'coincides with $y=2x-1$ except for a vertical asymptote at $x=1$',
+                     'D': 'coincides with $y=2x+1$ except for a hole at $x=1$',
+                     'E': 'coincides with $y=2x$ except for a hole at $x=1$'})
+    assert _mcq_answer('C2') == 'B'
+    return 'B'
 
 
 def check_C3():

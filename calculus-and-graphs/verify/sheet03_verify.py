@@ -274,17 +274,17 @@ def check_B3():
     assert sympy.simplify(fp + 3/(x - 1)**2) == 0
 
     _assert_options('Differentiate $y=\\dfrac{2x+1}{x-1}$.', {
-        'A': r'$\dfrac{2}{(x-1)^2}$', 'B': r'$\dfrac{3}{(x-1)^2}$',
+        'A': r'$\dfrac{2}{(x-1)^2}$', 'B': r'$-\dfrac{3}{(x-1)^2}$',
         'C': r'$-\dfrac{3}{(x-1)}$', 'D': r'$\dfrac{4x-1}{(x-1)^2}$',
-        'E': r'$-\dfrac{3}{(x-1)^2}$'})
+        'E': r'$\dfrac{3}{(x-1)^2}$'})
     assert sympy.simplify((2*1)/(x - 1)**2 - 2/(x - 1)**2) == 0        # A
-    assert sympy.simplify(-fp - 3/(x - 1)**2) == 0                     # B
+    assert sympy.simplify(-fp - 3/(x - 1)**2) == 0                     # E
     assert sympy.simplify(-3/(x - 1) - (-3/(x - 1))) == 0              # C
     assert sympy.simplify((2*(x - 1) + (2*x + 1))/(x - 1)**2
                           - (4*x - 1)/(x - 1)**2) == 0                 # D
 
-    assert _mcq_answer('B3') == 'E'
-    return 'E'
+    assert _mcq_answer('B3') == 'B'
+    return 'B'
 
 
 def check_B4():
@@ -619,12 +619,12 @@ def check_D1():
     assert (2*x*(x + 1)**3 + x**2*(x + 1)**2).subs(x, 1) == 20    # E
 
     _assert_options('The gradient of $y=x^2(x+1)^3$ at $x=1$ is', {
-        'A': '$16$', 'B': '$12$', 'C': '$24$', 'D': '$28$', 'E': '$20$'})
+        'A': '$16$', 'B': '$12$', 'C': '$24$', 'D': '$20$', 'E': '$28$'})
     assert sympy.factor(fp) == x*(x + 1)**2*(5*x + 2)
     assert set(sympy.solve(fp, x)) == {0, -1, sympy.Rational(-2, 5)}
 
-    assert _mcq_answer('D1') == 'D'
-    return 'D'
+    assert _mcq_answer('D1') == 'E'
+    return 'E'
 
 
 def check_D2():
