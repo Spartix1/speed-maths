@@ -220,31 +220,25 @@ def check_A7():
 
 
 def check_A8():
-    """EXHAUSTIVE PROOF: solve f' = 0, evaluate the turning values with opposite
-    signs, count the real roots independently, and confirm each root lies in
-    the bracketing interval from the sign changes."""
-    f = x**3 - 3*x + 1
-    assert sorted(sympy.solve(sympy.diff(f, x), x)) == [-1, 1]
-    assert f.subs(x, -1) == 3
-    assert f.subs(x, 1) == -1
-    assert f.subs(x, -1)*f.subs(x, 1) < 0
+    """EXHAUSTIVE PROOF: expand the product, differentiate twice, evaluate both
+    derivatives at x = 2, and cross-check the expansion against the original
+    product away from the evaluation point."""
+    f = sympy.expand((x + 1)*(x - 2)*(x + 3))
+    assert f == x**3 + 2*x**2 - 5*x - 6
+    for v in [-1, 0, 1, 3]:
+        assert f.subs(x, v) == (v + 1)*(v - 2)*(v + 3)
 
-    real = sympy.real_roots(f, x)
-    assert len(real) == 3
+    fp = sympy.diff(f, x)
+    fpp = sympy.diff(f, x, 2)
+    assert fp == 3*x**2 + 4*x - 5
+    assert sympy.expand(fpp) == 6*x + 4
+    assert fp.subs(x, 2) == 15
+    assert fpp.subs(x, 2) == 16
 
-    values = {v: f.subs(x, v) for v in [-2, -1, 0, 1, 2]}
-    assert values == {-2: -1, -1: 3, 0: 1, 1: -1, 2: 3}
-
-    brackets = [(-2, -1), (0, 1), (1, 2)]
-    for lo, hi in brackets:
-        assert values[lo]*values[hi] < 0
-
-    roots = sorted(float(root) for root in real)
-    for root, (lo, hi) in zip(roots, brackets):
-        assert lo < root < hi
-
-    assert _raw_answer('A8') == '3'
-    return '3'
+    published = _raw_answer('A8')
+    assert "f'(2)=15" in published
+    assert "f''(2)=16" in published
+    return "f'(2) = 15, f''(2) = 16"
 
 
 def check_A9():
@@ -479,22 +473,27 @@ def check_B8():
 
 
 def check_B9():
-    """EXHAUSTIVE PROOF: the turning values are k+2 and k-2; exactly two
-    distinct real roots forces one of them to vanish."""
-    k = sympy.Symbol('k', real=True)
-    y = x**3 - 3*x + k
-    yp = sympy.diff(y, x)
-    crit = sorted(sympy.solve(yp, x), key=float)
-    assert crit == [-1, 1]
-    assert sympy.diff(y, x, 2).subs(x, -1) < 0
-    assert sympy.diff(y, x, 2).subs(x, 1) > 0
-    assert sympy.solve(y.subs(x, -1), k) == [-2]
-    assert sympy.solve(y.subs(x, 1), k) == [2]
-    # Both cases really do have exactly two distinct roots.
-    for kval in [-2, 2]:
-        f = y.subs(k, kval)
-        assert len(set(sympy.solve(f, x))) == 2
-    return 'k = ±2'
+    """EXHAUSTIVE PROOF: evaluate the point and the gradient at x = 2, build
+    the tangent, and factor f - tangent to show a double contact at 2 and the
+    other meeting at x = -5."""
+    f = x**3 + x**2 - 4*x + 2
+    assert f.subs(x, 2) == 6
+    fp = sympy.diff(f, x)
+    assert fp == 3*x**2 + 2*x - 4
+    assert fp.subs(x, 2) == 12
+
+    tangent = f.subs(x, 2) + fp.subs(x, 2)*(x - 2)
+    assert sympy.expand(tangent) == 12*x - 18
+    assert tangent.subs(x, 2) == f.subs(x, 2)
+    assert sympy.diff(tangent, x) == fp.subs(x, 2)
+
+    diff = sympy.expand(f - tangent)
+    assert sympy.factor(diff) == (x - 2)**2*(x + 5)
+    assert set(sympy.solve(diff, x)) == {-5, 2}
+
+    published = _raw_answer('B9')
+    assert 'y=12x-18' in published
+    return 'y = 12x - 18'
 
 
 def check_B10():
@@ -671,16 +670,21 @@ def check_C8():
 
 # ── Section D ──────────────────────────────────────────────────────────────────
 def check_D1():
-    """EXHAUSTIVE PROOF: confirm the double root at x=2, factor completely, and
-    read off the other intersection."""
-    f = x**3 - 3*x**2 + 4
-    assert f.subs(x, 2) == 0
-    assert sympy.diff(f, x).subs(x, 2) == 0
-    assert sympy.expand((x - 2)**2*(x + 1)) == sympy.expand(f)
-    assert set(sympy.solve(f, x)) == {-1, 2}
-    assert -2 not in sympy.solve(f, x)                              # A
-    assert 0 not in sympy.solve(f, x)                               # C
-    assert sympy.diff(f, x, 2).subs(x, 1) == 0 and sympy.diff(f, x).subs(x, 1) != 0  # D
+    """EXHAUSTIVE PROOF: confirm the double root at x = -1, factor completely,
+    read off the other intersection, and rebuild each wrong option from its
+    named mistake."""
+    f = x**3 - 3*x**2 - 9*x - 5
+    assert f.subs(x, -1) == 0
+    assert sympy.diff(f, x).subs(x, -1) == 0
+    assert sympy.factor(f) == (x - 5)*(x + 1)**2
+    assert sympy.expand((x + 1)**2*(x - 5)) == sympy.expand(f)
+    assert set(sympy.solve(f, x)) == {-1, 5}
+
+    assert f.subs(x, -5) != 0                                      # A: sign slip on x-5
+    assert sympy.diff(f, x).subs(x, 3) == 0 and f.subs(x, 3) != 0  # C: stationary point
+    assert sympy.diff(f, x, 2).subs(x, 1) == 0 and f.subs(x, 1) != 0  # D: inflection
+    assert f.subs(x, -1) == 0                                      # E: repeated touch
+
     assert _mcq_answer('D1') == 'B'
     return 'B'
 
