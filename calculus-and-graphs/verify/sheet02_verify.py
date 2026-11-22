@@ -375,7 +375,9 @@ def check_B4():
     body = match.group(1)
     flat = re.sub(r'\s+', ' ', body)
 
-    assert r'x=0.9cm, y=0.8cm' in flat
+    assert r'x=0.8cm, y=0.8cm' in flat
+    scales = re.search(r'x=([\d.]+)cm, y=([\d.]+)cm', flat)
+    assert scales and scales.group(1) == scales.group(2)      # PLAN §14: equal scaling
     assert r'\foreach \tx in {-2,0,2}' in flat
     assert r'(\tx,-0.10)--(\tx,0.10)' in flat
     for tick in ['at (-2,0)', 'at (0,0)', 'at (2,0)']:

@@ -365,6 +365,11 @@ def check_C4():
     assert sorted(_roots(x**2 + 1)) == []
     preamble = PREAMBLE_PATH.read_text(encoding='utf-8')
     assert r'\newcommand{\cgSixCfour}' in preamble
+    macro = re.search(r'\\newcommand\{\\cgSixCfour\}\{(.*?)\\end\{tikzpicture\}\}',
+                      preamble, re.S)
+    assert macro
+    scales = re.search(r'\[x=([\d.]+)cm, y=([\d.]+)cm\]', macro.group(1))
+    assert scales and scales.group(1) == scales.group(2)      # PLAN §14: equal scaling
     assert 'x=-2' in preamble and 'x=2' in preamble and 'y=1' in preamble
     assert r'\cgSixCfour' in SHEET_PATH.read_text(encoding='utf-8')
     _assert_options(r'The curve shown is',

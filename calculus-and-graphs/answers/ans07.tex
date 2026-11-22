@@ -201,34 +201,38 @@ Hence the area is $\displaystyle\int_0^1(x-1)^2\,dx=\left[\frac{(x-1)^3}{3}\righ
 %── B6 ──────────────────────────────────────────────────────────────────────────
 
 \needspace{14\baselineskip}
-\item The number of turning points of $y=x^4-4x$ is
+\item The gradient of $y=x\sqrt{x^2+3}$ at $x=1$ is
 \begin{itemize}
-\item[A)] $1$
-\item[B)] $0$
+\item[A)] $\dfrac52$
+\item[B)] $\dfrac12$
 \item[C)] $2$
-\item[D)] $3$
-\item[E)] $4$
+\item[D)] $5$
+\item[E)] $\dfrac54$
 \end{itemize}
 
-\ans{A) $1$}
-\method{$y'=4x^3-4=4(x-1)(x^2+x+1)$. The quadratic factor has discriminant $1-4=-3<0$, so the only real stationary point is $x=1$. There $y''=12x^2=12>0$, so it is a minimum and hence a turning point. Decoys: B thought $x^3=1$ has no real root; C assumed every quartic has two turning points; D counted the three cube roots of $1$, including two complex ones; E counted one stationary point per degree.}
-\inv{Find the number of turning points of $y=x^4+4x$. Compare the sign of $y''$ at the stationary point.}
+\ans{A) $\dfrac52$}
+\method{Product rule with the chain rule: $y'=\sqrt{x^2+3}+x\cdot\dfrac{x}{\sqrt{x^2+3}}=\dfrac{(x^2+3)+x^2}{\sqrt{x^2+3}}=\dfrac{2x^2+3}{\sqrt{x^2+3}}$. At $x=1$ this is $\dfrac{5}{2}$. Decoys: B forgot the product rule and kept only the surd's derivative, $x\cdot\dfrac{x}{\sqrt{x^2+3}}=\dfrac12$; C kept only the first term $\sqrt{x^2+3}=2$; D dropped the denominator, $2x^2+3=5$; E divided by $x^2+3$ instead of by its square root, $\dfrac54$.}
+\inv{Find the tangent to $y=x\sqrt{x^2+3}$ at $x=1$ and show that it meets the $y$-axis at $y=-\tfrac12$.}
 
 %── B7 ──────────────────────────────────────────────────────────────────────────
 
 \needspace{14\baselineskip}
-\item The number of distinct real roots of $x^4-5x^2+4=0$ is
+\item $\displaystyle\int_0^1 (2x+1)(x^2+x)^2\,dx$ equals
 \begin{itemize}
-\item[A)] $2$
-\item[B)] $3$
-\item[C)] $4$
-\item[D)] $0$
-\item[E)] $5$
+\item[A)] $\dfrac13$
+\item[B)] $\dfrac73$
+\item[C)] $\dfrac83$
+\item[D)] $\dfrac{16}{3}$
+\item[E)] $8$
 \end{itemize}
 
-\ans{C) $4$}
-\method{Put $u=x^2$. Then $u^2-5u+4=(u-1)(u-4)=0$, so $u=1$ or $u=4$. Each positive value of $u$ gives two real $x$-values: $x=\pm1$ and $x=\pm2$. Hence there are four distinct real roots. Decoys: A kept only the positive square roots; B dropped one negative root; D thought the quartic is always positive; E also counted $x=0$ as a root even though the equation has no $x^3$ or constant term to force one.}
-\inv{Describe the number of real roots of $x^4-5x^2+4=k$ as $k$ varies. Which values of $k$ give a tangency to the axis?}
+\ans{C) $\dfrac83$}
+\method{Put $u=x^2+x$, so $du=(2x+1)\,dx$. Then $u=0$ when $x=0$ and $u=2$ when $x=1$, so
+\[
+\int_0^1 (2x+1)(x^2+x)^2\,dx=\int_0^2 u^2\,du=\left[\frac{u^3}{3}\right]_0^2=\frac83.
+\]
+Decoys: A kept the $x$-limits $0$ and $1$, getting $\frac13$; B dropped the $x^2$ term when expanding, leaving $\int_0^1(2x^5+5x^4+4x^3)\,dx=\frac73$; D doubled after substituting, integrating $2u^2$, getting $\frac{16}{3}$; E integrated $u^2$ as $u^3$ without dividing by $3$, getting $8$.}
+\inv{Repeat the substitution $u=x^2+x$ and explain why the limits change from $0,1$ to $0,2$. What value do you get if you forget to change them?}
 
 %── B8 ──────────────────────────────────────────────────────────────────────────
 
@@ -305,28 +309,28 @@ Splitting at the root is essential: the signed integral over $[0,3]$ is $-3$, no
 %── C3 ──────────────────────────────────────────────────────────────────────────
 
 \needspace{14\baselineskip}
-\item The area of the region enclosed by $y=x^3$ and its tangent at $x=1$ is
+\item The area of the region enclosed by $y=x^3-x^2$ and its tangent at $x=1$ is
 \begin{itemize}
 \item[A)] $0$
-\item[B)] $\dfrac{15}{4}$
-\item[C)] $\dfrac{21}{2}$
-\item[D)] $\dfrac{27}{8}$
-\item[E)] $\dfrac{27}{4}$
+\item[B)] $\dfrac{5}{12}$
+\item[C)] $\dfrac23$
+\item[D)] $\dfrac{11}{12}$
+\item[E)] $\dfrac43$
 \end{itemize}
 
-\ans{E) $\dfrac{27}{4}$}
-\method{At $x=1$ the curve has value $1$ and gradient $3$, so the tangent is $y=3x-2$. The difference is
+\ans{E) $\dfrac43$}
+\method{At $x=1$ the curve has value $0$ and gradient $1$, so the tangent is $y=x-1$. The difference is
 \[
-x^3-(3x-2)=x^3-3x+2=(x-1)^2(x+2),
+x^3-x^2-(x-1)=x^3-x^2-x+1=(x-1)^2(x+1),
 \]
-so the curve meets the tangent at $x=1$ (a double root) and again at $x=-2$. Between these values the curve lies above the tangent, so
+so the curve meets the tangent at $x=1$ (a double root) and again at $x=-1$. Between these values the curve lies above the tangent, so
 \[
-\text{area}=\int_{-2}^{1}(x^3-3x+2)\,dx
-=\left[\frac{x^4}{4}-\frac{3x^2}{2}+2x\right]_{-2}^{1}
-=\frac34-\left(-6\right)=\frac{27}{4}.
+\text{area}=\int_{-1}^{1}(x^3-x^2-x+1)\,dx
+=\left[\frac{x^4}{4}-\frac{x^3}{3}-\frac{x^2}{2}+x\right]_{-1}^{1}
+=\frac{5}{12}-\left(-\frac{11}{12}\right)=\frac43.
 \]
-Decoys: A thought a tangent touches without crossing, so no area is enclosed; B integrated the curve alone, getting $\left|\int_{-2}^{1}x^3\,dx\right|=\frac{15}{4}$; C integrated the tangent alone, getting $\left|\int_{-2}^{1}(3x-2)\,dx\right|=\frac{21}{2}$; D halved the correct area because the contact is a double root.}
-\inv{Find the area between $y=x^3$ and its tangent at $x=-2$. Why does the double root appear at the other intersection?}
+Decoys: A thought a tangent touches without crossing, so no area is enclosed; B integrated from $x=0$ to $x=1$, getting $\frac{5}{12}$; C halved the correct area because the contact is a double root; D used only the value at the lower limit, $\frac{11}{12}$.}
+\inv{Find the total area between $y=x^3-x^2$ and the $x$-axis for $0\leq x\leq2$. The curve touches the axis at $x=0$ but crosses it at $x=1$; why must the area be split at $x=1$?}
 
 %── C4 ──────────────────────────────────────────────────────────────────────────
 

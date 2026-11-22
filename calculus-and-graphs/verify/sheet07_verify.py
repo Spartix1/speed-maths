@@ -280,34 +280,43 @@ def check_B5():
 
 
 def check_B6():
-    """EXHAUSTIVE PROOF: Factor the derivative over the reals and classify the one root."""
-    f = x**4 - 4*x
-    fp = sympy.factor(sympy.diff(f, x))
-    assert sympy.expand(fp) == sympy.expand(4*(x - 1)*(x**2 + x + 1))
-    assert sympy.discriminant(x**2 + x + 1, x) == -3
-    assert sympy.solve(sympy.Eq(fp, 0), x) == [1]
-    assert sympy.diff(f, x, 2).subs(x, 1) == 12
-    assert len(sympy.solve(sympy.Eq(fp, 0), x)) == 1
-    assert len(sympy.roots(x**3 - 1, x)) == 3               # D: three cube roots
-    assert sympy.degree(f, x) == 4                           # E: degree count
-    _assert_options(r'The number of turning points of $y=x^4-4x$ is',
-                    {'A': '$1$', 'B': '$0$', 'C': '$2$', 'D': '$3$', 'E': '$4$'})
+    """EXHAUSTIVE PROOF: product rule plus chain rule at x = 1; rebuild every
+    wrong gradient (no product rule, first term only, dropped denominator,
+    divided by x^2+3)."""
+    f = x*sympy.sqrt(x**2 + 3)
+    fp = sympy.simplify(sympy.diff(f, x))
+    assert sympy.simplify(fp - (2*x**2 + 3)/sympy.sqrt(x**2 + 3)) == 0
+    assert fp.subs(x, 1) == sympy.Rational(5, 2)
+    assert sympy.simplify((x*sympy.diff(sympy.sqrt(x**2 + 3), x)).subs(x, 1)) \
+        == sympy.Rational(1, 2)                                        # B: no product rule
+    assert sympy.sqrt(x**2 + 3).subs(x, 1) == 2                        # C: first term only
+    assert (2*x**2 + 3).subs(x, 1) == 5                                # D: dropped denominator
+    assert ((2*x**2 + 3)/(x**2 + 3)).subs(x, 1) == sympy.Rational(5, 4)  # E: wrong divisor
+    _assert_options(r'The gradient of $y=x\sqrt{x^2+3}$ at $x=1$ is',
+                    {'A': r'$\dfrac52$', 'B': r'$\dfrac12$', 'C': '$2$',
+                     'D': '$5$', 'E': r'$\dfrac54$'})
     assert _mcq_answer('B6') == 'A'
     return 'A'
 
 
 def check_B7():
-    """EXHAUSTIVE PROOF: Substitute u = x^2, solve the quadratic, and count both signs."""
-    roots = _roots(x**4 - 5*x**2 + 4)
-    assert roots == [-2, -1, 1, 2]
-    assert len(roots) == 4
-    assert _roots(x**2 - 1) == [-1, 1]
-    assert _roots(x**2 - 4) == [-2, 2]
-    assert len([s for s in roots if s > 0]) == 2             # A: positive only
-    assert len([s for s in roots if s != -2]) == 3           # B: missed one negative
-    assert len([s for s in roots if s != 0]) == 4            # E: 0 is not a root
-    _assert_options(r'The number of distinct real roots of $x^4-5x^2+4=0$ is',
-                    {'A': '$2$', 'B': '$3$', 'C': '$4$', 'D': '$0$', 'E': '$5$'})
+    """EXHAUSTIVE PROOF: substitute u = x^2+x, change the limits, integrate u^2;
+    rebuild every wrong value (old limits, dropped x^2 term, doubled, no /3)."""
+    f = (2*x + 1)*(x**2 + x)**2
+    assert sympy.expand(f) == 2*x**5 + 5*x**4 + 4*x**3 + x**2
+    u = x**2 + x
+    assert sympy.diff(u, x) == 2*x + 1
+    val = sympy.integrate(f, (x, 0, 1))
+    assert val == sympy.Rational(8, 3)
+    t = sympy.Symbol('t')
+    assert sympy.integrate(t**2, (t, 0, 1)) == sympy.Rational(1, 3)     # A: old limits
+    assert sympy.integrate(sympy.expand(f) - x**2, (x, 0, 1)) \
+        == sympy.Rational(7, 3)                                        # B: dropped x^2 term
+    assert 2*val == sympy.Rational(16, 3)                              # D: doubled
+    assert 3*val == 8                                                  # E: no /3
+    _assert_options(r'$\displaystyle\int_0^1 (2x+1)(x^2+x)^2\,dx$ equals',
+                    {'A': r'$\dfrac13$', 'B': r'$\dfrac73$', 'C': r'$\dfrac83$',
+                     'D': r'$\dfrac{16}{3}$', 'E': '$8$'})
     assert _mcq_answer('B7') == 'C'
     return 'C'
 
@@ -399,22 +408,23 @@ def check_C2():
 
 
 def check_C3():
-    """EXHAUSTIVE PROOF: Factor the difference and integrate across both intersections."""
-    f = x**3
+    """EXHAUSTIVE PROOF: tangent at x = 1 to x^3-x^2, factor the difference and
+    integrate across both intersections; rebuild every wrong area."""
+    f = x**3 - x**2
     tangent = f.subs(x, 1) + sympy.diff(f, x).subs(x, 1)*(x - 1)
-    assert sympy.expand(tangent) == 3*x - 2
+    assert sympy.expand(tangent) == x - 1
     diff = sympy.expand(f - tangent)
-    assert diff == x**3 - 3*x + 2
-    assert sympy.factor(diff) == (x - 1)**2*(x + 2)
-    assert sorted(sympy.solve(diff, x)) == [-2, 1]
-    val = sympy.integrate(diff, (x, -2, 1))
-    assert val == sympy.Rational(27, 4)
-    assert abs(sympy.integrate(x**3, (x, -2, 1))) == sympy.Rational(15, 4)   # B: curve only
-    assert abs(sympy.integrate(3*x - 2, (x, -2, 1))) == sympy.Rational(21, 2)  # C: line only
-    assert val/2 == sympy.Rational(27, 8)                                     # D: halved
-    _assert_options(r'The area of the region enclosed by $y=x^3$ and its tangent at $x=1$ is',
-                    {'A': '$0$', 'B': r'$\dfrac{15}{4}$', 'C': r'$\dfrac{21}{2}$',
-                     'D': r'$\dfrac{27}{8}$', 'E': r'$\dfrac{27}{4}$'})
+    assert diff == x**3 - x**2 - x + 1
+    assert sympy.factor(diff) == (x - 1)**2*(x + 1)
+    assert sorted(sympy.solve(diff, x)) == [-1, 1]
+    val = sympy.integrate(diff, (x, -1, 1))
+    assert val == sympy.Rational(4, 3)
+    assert sympy.integrate(diff, (x, 0, 1)) == sympy.Rational(5, 12)    # B: lower limit 0
+    assert val/2 == sympy.Rational(2, 3)                                # C: halved
+    assert sympy.integrate(diff, (x, -1, 0)) == sympy.Rational(11, 12)  # D: lower-limit value
+    _assert_options(r'The area of the region enclosed by $y=x^3-x^2$ and its tangent at $x=1$ is',
+                    {'A': '$0$', 'B': r'$\dfrac{5}{12}$', 'C': r'$\dfrac23$',
+                     'D': r'$\dfrac{11}{12}$', 'E': r'$\dfrac43$'})
     assert _mcq_answer('C3') == 'E'
     return 'E'
 

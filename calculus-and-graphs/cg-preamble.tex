@@ -153,13 +153,13 @@
   \end{tikzpicture}}
 
 % ── Day 6 C4: y = (x^2 - 1)/(x^2 - 4) for a rule-matching read-off ──────────
-% x in [-5.2,5.4] at 0.62 cm/unit (6.57 cm wide), y in [-3.0,4.2] at 0.68
-% cm/unit (4.9 cm tall). Roots at x = +-1, vertical asymptotes at x = +-2, horizontal asymptote
+% x in [-5.2,5.4] at 0.62 cm/unit (6.57 cm wide), y in [-3.0,4.2] at 0.62
+% cm/unit (4.46 cm tall): equal scaling. Roots at x = +-1, vertical asymptotes at x = +-2, horizontal asymptote
 % y = 1. All four x-values and the height 1 are ticked and labelled; the three
 % asymptotes are dashed. The central branch runs from -infinity at each wall
 % through (0,1/4) and the roots; the outer branches approach y = 1 from above.
 \newcommand{\cgSixCfour}{%
-  \begin{tikzpicture}[x=0.62cm, y=0.68cm]
+  \begin{tikzpicture}[x=0.62cm, y=0.62cm]
     \clip (-5.2,-3.0) rectangle (5.4,4.2);
     \draw[->, line width=0.5pt] (-5.15,0)--(5.35,0);
     \draw[->, line width=0.5pt] (0,-2.95)--(0,4.15);
@@ -188,13 +188,13 @@
 
 % ── Day 2 B4: graph of y = f'(x) for a cubic f ────────────────────────────────
 % Single panel, 4.0 cm tall (y in [-2.5,2.5] at 0.8 cm/unit; x in [-3.1,3.1] at
-% 0.9 cm/unit). The curve is y = 0.22(x^3 - 4x), whose roots are exactly -2, 0, 2
+% 0.8 cm/unit): equal scaling, 4.96 cm wide. The curve is y = 0.22(x^3 - 4x), whose roots are exactly -2, 0, 2
 % and which has turning points at x = +-2/sqrt(3) (about +-1.15). Those turning
 % points are NOT marked, because the question is about the roots of f' (the
 % stationary points of f), not about the extrema of f'. Ticks and labels at
 % x = -2, 0, 2 only.
 \newcommand{\cgDtwoB}{%
-  \begin{tikzpicture}[x=0.9cm, y=0.8cm]
+  \begin{tikzpicture}[x=0.8cm, y=0.8cm]
     \clip (-3.1,-2.5) rectangle (3.1,2.5);
     \draw[->, line width=0.5pt] (-3.0,0)--(3.1,0);
     \draw[->, line width=0.5pt] (0,-2.5)--(0,2.5);
