@@ -63,11 +63,12 @@
 \inv{Solve the same equation with $y(0)=0$ and with $y(1)=5$. How do the two solution curves differ, and why does the initial condition not change the gradient? (Day 5 preview)}
 
 %── A8 ──────────────────────────────────────────────────────────────────────────
-\item Evaluate $\displaystyle\int_0^1 \sqrt{x}\,dx$.
+\needspace{10\baselineskip}
+\item Differentiate $y=\sqrt{x^3-1}$ at $x=2$.
 
-\ans{$\dfrac{2}{3}$}
-\method{Write $\sqrt{x}=x^{1/2}$, so $\displaystyle\int_0^1 x^{1/2}\,dx=\left[\dfrac{2}{3}x^{3/2}\right]_0^1=\dfrac23$.}
-\inv{Evaluate $\displaystyle\int_0^1 x^{3/2}\,dx$ and compare it with $\displaystyle\int_0^1 x^2\,dx$. Which is larger, and is that what you expect from the graphs?}
+\ans{$\dfrac{6}{\sqrt7}$}
+\method{Write $y=(x^3-1)^{1/2}$, so $y'=\dfrac{3x^2}{2\sqrt{x^3-1}}$. At $x=2$, $y'=\dfrac{12}{2\sqrt7}=\dfrac{6}{\sqrt7}$.}
+\inv{Show $y'=\dfrac{3x^2}{2\sqrt{x^3-1}}$ and explain why the domain is $x\geq1$. What happens to the tangent as $x\to1^+$?}
 
 %── A9 ──────────────────────────────────────────────────────────────────────────
 \item Evaluate $\displaystyle\int_{-1}^{1} x^3\,dx$.
@@ -77,11 +78,11 @@
 \inv{Which powers of $x$ give integral $0$ over $[-1,1]$? State a rule and test it on $x^4$ and $x^5$. What does $x^4$ give over that range?}
 
 %── A10 ──────────────────────────────────────────────────────────────────────────
-\item Find the total area between $y=x-1$ and the $x$-axis for $0\leq x\leq 2$.
+\item Find the total area between $y=2x-2$ and the $x$-axis for $0\leq x\leq 3$.
 
-\ans{$1$}
-\method{The line crosses at $x=1$. Below the axis on $[0,1]$ the area is $\tfrac12(1)(1)=\tfrac12$; above on $[1,2]$ it is again $\tfrac12$. Total area $=1$.}
-\inv{Compute $\displaystyle\int_0^2 (x-1)\,dx$ and compare it with the total area. Explain the difference in one sentence, naming which quantity is signed.}
+\ans{$5$}
+\method{The line crosses at $x=1$. Below the axis on $[0,1]$ the triangle has area $\tfrac12(1)(2)=1$; above on $[1,3]$ it has area $\tfrac12(2)(4)=4$. Total area $=5$.}
+\inv{Compute $\displaystyle\int_0^3 (2x-2)\,dx=3$ and compare it with the total area. Which quantity is signed, and why is the difference $2$?}
 
 \end{enumerate}
 
@@ -92,18 +93,18 @@
 
 %── B1 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item $\displaystyle\int_1^3 x^2\,dx$ equals
+\item $\displaystyle\int_1^3 (x^2+2x)\,dx$ equals
 \begin{itemize}
-\item[A)] $26$
-\item[B)] $9$
-\item[C)] $-\dfrac{26}{3}$
-\item[D)] $4$
-\item[E)] $\dfrac{26}{3}$
+\item[A)] $18$
+\item[B)] $12$
+\item[C)] $-\dfrac{50}{3}$
+\item[D)] $\dfrac{26}{3}$
+\item[E)] $\dfrac{50}{3}$
 \end{itemize}
 
-\ans{E) $\dfrac{26}{3}$}
-\method{$\left[\dfrac{x^3}{3}\right]_1^3=\dfrac{27}{3}-\dfrac13=\dfrac{26}{3}$. Decoys: A forgot to divide by $3$, using $x^3$; B evaluated $x^2$ at the upper limit and stopped, $3^2=9$; D squared the width of the interval, $(3-1)^2=4$; C reversed the limits.}
-\inv{Show $\displaystyle\int_1^3 x^2\,dx=\dfrac{26}{3}$ and evaluate $\displaystyle\int_3^1 x^2\,dx$. What does the change of sign mean geometrically?}
+\ans{E) $\dfrac{50}{3}$}
+\method{$\left[\dfrac{x^3}{3}+x^2\right]_1^3=(9+9)-\left(\dfrac13+1\right)=18-\dfrac43=\dfrac{50}{3}$. Decoys: A substituted the upper limit into the antiderivative and stopped, $18$; B evaluated the integrand at the limits, $(9+6)-(1+2)=12$; C reversed the limits; D dropped the $2x$ term, leaving $\dfrac{26}{3}$.}
+\inv{Show $\displaystyle\int_1^3 (x^2+2x)\,dx=\dfrac{50}{3}$ and evaluate the same integral from $3$ to $1$. Which term changes the sign, and why?}
 
 %── B2 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
@@ -213,11 +214,20 @@
 
 %── B10 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item A curve $y=f(x)$ has $f'(x)=6x-6$ and passes through $(2,1)$. Find $f(x)$ and the coordinates of its minimum point.
+\item The table gives values of $p$, $p'$, $q$ and $q'$. For $h(x)=p(q(x))$, find $h'(2)$.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $x=1$ & $x=2$\\ \hline
+$p(x)$ & $4$ & $6$\\
+$p'(x)$ & $-3$ & $2$\\
+$q(x)$ & $5$ & $1$\\
+$q'(x)$ & $3$ & $-4$\\
+\end{tabular}
+\end{center}
 
-\ans{$f(x)=3x^2-6x+1$; minimum at $(1,-2)$}
-\method{Integrate: $f(x)=3x^2-6x+C$. The point $(2,1)$ gives $12-12+C=1$, so $C=1$. Then $f'(x)=0$ at $x=1$, and $f(1)=3-6+1=-2$; since $f''=6>0$ this is a minimum.}
-\inv{Show the minimum value is $-2$ and solve $f(x)=1$. Why does the answer include the given point $(2,1)$?}
+\ans{$12$}
+\method{The chain rule gives $h'(2)=p'(q(2))q'(2)$. From the table $q(2)=1$, $p'(1)=-3$ and $q'(2)=-4$, so $h'(2)=(-3)(-4)=12$.}
+\inv{Explain why the table's $p'(2)=2$ is not used. What would $h'(2)$ be if $q(2)=2$?}
 
 \end{enumerate}
 
@@ -400,15 +410,15 @@
 
 %── D4 ──────────────────────────────────────────────────────────────────────────
 \needspace{14\baselineskip}
-\item A curve $y=f(x)$ satisfies $f'(x)=3x^2-12$ and has a local maximum value of $21$.
+\item A curve $y=f(x)$ satisfies $f'(x)=3x^2-6x-9$ and has a local minimum value of $-20$.
 \begin{enumerate}
 \item[(a)] Find $f(x)$.
 \item[(b)] Evaluate $\displaystyle\int_{-2}^{2} f(x)\,dx$.
 \end{enumerate}
 
-\ans{(a) $f(x)=x^3-12x+5$ \quad (b) $20$}
-\method{(a) Integrate: $f(x)=x^3-12x+C$. The stationary points satisfy $3x^2=12$, so $x=\pm2$, and $f''(-2)<0$ makes $x=-2$ the maximum. Then $f(-2)=16+C=21$, so $C=5$. (b) The terms $x^3$ and $-12x$ are odd, so both integrate to $0$ over $[-2,2]$; only the constant survives, giving $20$.}
-\inv{Explain why $\displaystyle\int_{-2}^{2}(x^3-12x)\,dx=0$ without integrating, and use it to write (b) in one line. What is the minimum value of $f$?}
+\ans{(a) $f(x)=x^3-3x^2-9x+7$ \quad (b) $12$}
+\method{(a) Integrate: $f(x)=x^3-3x^2-9x+C$. Factor $f'=3(x-3)(x+1)$, so the stationary points are $x=-1$ and $x=3$. Since $f''=6x-6$, $f''(3)=12>0$ makes $x=3$ the minimum. Then $f(3)=27-27-27+C=C-27=-20$, so $C=7$. (b) The $x^3$ and $-9x$ terms are odd, so both integrate to $0$ over $[-2,2]$; only $-3x^2$ and $7$ survive: $-3\cdot\frac{16}{3}+7\cdot4=-16+28=12$.}
+\inv{Show the maximum is $12$ at $x=-1$. Explain why the odd terms vanish over $[-2,2]$ and use that to write (b) in one line.}
 
 %── D5 ──────────────────────────────────────────────────────────────────────────
 \needspace{14\baselineskip}
@@ -434,6 +444,7 @@
   \item \textbf{The accumulation function has slope equal to its integrand:} $F(x)=\int_0^x f$ gives $F'=f$, not $F=f$. \seealso{A6, B3, C7}
 \end{enumerate}
 
+\newpage
 \section*{Common Traps --- Worksheet \#4}
 \begin{enumerate}[leftmargin=2em,itemsep=4pt]
   \item \textbf{Calling the integral "the area":} a lobe below the axis contributes negatively to the integral and positively to the area. \seealso{A5, B2, B6, C6}

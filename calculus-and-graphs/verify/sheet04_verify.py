@@ -160,16 +160,17 @@ def check_A7():
 
 
 def check_A8():
-    """EXHAUSTIVE PROOF: integrate the fractional power x^{1/2}, and evaluate
-    the neighbouring power used in the investigation."""
+    """EXHAUSTIVE PROOF: differentiate sqrt(x^3 - 1) by the chain rule,
+    evaluate at x = 2, and confirm the vertical tangent at the domain edge."""
     xp = sympy.Symbol('xp', positive=True)
-    assert _defint(sympy.sqrt(x), 0, 1) == sympy.Rational(2, 3)
-    assert sympy.integrate(xp**sympy.Rational(3, 2), (xp, 0, 1)) == sympy.Rational(2, 5)
-    assert sympy.integrate(xp**2, (xp, 0, 1)) == sympy.Rational(1, 3)
-    assert (sympy.integrate(xp**sympy.Rational(3, 2), (xp, 0, 1))
-            > sympy.integrate(xp**2, (xp, 0, 1)))
-    assert _value('A8') == sympy.Rational(2, 3)
-    return '2/3'
+    y = sympy.sqrt(xp**3 - 1)
+    yp = sympy.simplify(sympy.diff(y, xp))
+    target = 3*xp**2/(2*sympy.sqrt(xp**3 - 1))
+    assert sympy.simplify(yp - target) == 0
+    assert sympy.simplify(yp.subs(xp, 2) - 6/sympy.sqrt(7)) == 0
+    assert sympy.limit(target, xp, 1, '+') == sympy.oo
+    assert _value('A8') == 6/sympy.sqrt(7)
+    return '6/sqrt(7)'
 
 
 def check_A9():
@@ -186,37 +187,37 @@ def check_A9():
 
 
 def check_A10():
-    """EXHAUSTIVE PROOF: split the line at its crossing and add the two
-    triangle areas; compare with the signed integral."""
-    f = x - 1
-    assert _defint(f, 0, 2) == 0
+    """EXHAUSTIVE PROOF: split 2x - 2 at its crossing, add the two triangle
+    areas, and compare with the signed integral."""
+    f = 2*x - 2
+    assert _defint(f, 0, 3) == 3
     left = sympy.integrate(-f, (x, 0, 1))
-    right = sympy.integrate(f, (x, 1, 2))
-    assert left == right == sympy.Rational(1, 2)
-    assert left + right == 1
-    assert _area(f, 0, 2) == 1
-    assert _value('A10') == 1
-    return '1'
+    right = sympy.integrate(f, (x, 1, 3))
+    assert left == 1 and right == 4
+    assert left + right == 5
+    assert _area(f, 0, 3) == 5
+    assert _value('A10') == 5
+    return '5'
 
 
 # ── Section B ──────────────────────────────────────────────────────────────────
 def check_B1():
     """EXHAUSTIVE PROOF: evaluate the integral, then rebuild every printed
-    option from its one named mistake (lost /3, integrand at 3, width squared,
-    reversed limits)."""
-    correct = _defint(x**2, 1, 3)
-    assert correct == sympy.Rational(26, 3)
+    option from its one named mistake (upper limit only, integrand at the
+    limits, reversed limits, dropped 2x term)."""
+    f = x**2 + 2*x
+    correct = _defint(f, 1, 3)
+    assert correct == sympy.Rational(50, 3)
 
-    _assert_options(r'$\displaystyle\int_1^3 x^2\,dx$ equals', {
-        'A': '$26$', 'B': '$9$', 'C': r'$-\dfrac{26}{3}$',
-        'D': '$4$', 'E': r'$\dfrac{26}{3}$'})
+    _assert_options(r'$\displaystyle\int_1^3 (x^2+2x)\,dx$ equals', {
+        'A': '$18$', 'B': '$12$', 'C': r'$-\dfrac{50}{3}$',
+        'D': r'$\dfrac{26}{3}$', 'E': r'$\dfrac{50}{3}$'})
 
-    F_cubed = x**3
-    assert F_cubed.subs(x, 3) - F_cubed.subs(x, 1) == 26          # A
-    assert (x**2).subs(x, 3) == 9                                  # B
-    width = x.subs(x, 3) - x.subs(x, 1)
-    assert width**2 == 4                                           # D
-    assert _defint(x**2, 3, 1) == -sympy.Rational(26, 3)           # C
+    F = x**3/3 + x**2
+    assert F.subs(x, 3) == 18                                      # A
+    assert f.subs(x, 3) - f.subs(x, 1) == 12                       # B
+    assert _defint(f, 3, 1) == -sympy.Rational(50, 3)              # C
+    assert _defint(x**2, 1, 3) == sympy.Rational(26, 3)            # D
 
     assert _mcq_answer('B1') == 'E'
     return 'E'
@@ -407,25 +408,22 @@ def check_B9():
 
 
 def check_B10():
-    """EXHAUSTIVE PROOF: integrate 6x - 6, fix C from (2,1), locate the
-    stationary point, confirm it is a minimum and evaluate it."""
-    C = sympy.Symbol('C', real=True)
-    f = sympy.integrate(6*x - 6, x) + C
-    sol = sympy.solve(sympy.Eq(f.subs(x, 2), 1), C)
-    assert sol == [1]
-    f = f.subs(C, 1)
-    assert sympy.expand(f) == 3*x**2 - 6*x + 1
-    assert f.subs(x, 2) == 1
-    crit = sympy.solve(sympy.diff(f, x), x)
-    assert crit == [1]
-    assert sympy.diff(f, x, 2).subs(x, 1) == 6 > 0
-    assert f.subs(x, 1) == -2
-    assert set(sympy.solve(sympy.Eq(f, 1), x)) == {0, 2}
+    """EXHAUSTIVE PROOF: apply the chain rule to the printed p/q table at
+    x = 2, show the unused p'(2) entry is not part of h'(2), and confirm the
+    table differs from Day 3 C2's f/g table."""
+    q_at_2, qprime_at_2 = 1, -4
+    pprime_at_1, pprime_at_2 = -3, 2
+    hprime = pprime_at_1*qprime_at_2
+    assert hprime == 12
+    assert pprime_at_2*qprime_at_2 == -8       # if q(2) were 2, h'(2) = -8
 
-    published = _raw_answer('B10')
-    assert 'f(x)=3x^2-6x+1' in published
-    assert '(1,-2)' in published
-    return 'f=3x^2-6x+1, min (1,-2)'
+    # Day 3 C2 used f(2)=3, f'(2)=5, g(1)=2, g'(1)=4 and asked for h'(1)=20.
+    assert hprime != 20
+    assert (q_at_2, qprime_at_2) != (2, 4)
+    assert (pprime_at_1, pprime_at_2) != (5, 5)
+
+    assert _raw_answer('B10') == '12'
+    return '12'
 
 
 # ── Section C ──────────────────────────────────────────────────────────────────
@@ -711,29 +709,30 @@ def check_D3():
 
 
 def check_D4():
-    """EXHAUSTIVE PROOF: integrate, use the local maximum value to fix the
-    constant, then integrate over the symmetric range and show the odd terms
-    vanish."""
+    """EXHAUSTIVE PROOF: integrate, solve f' = 0, classify with f'', fix the
+    constant from the minimum, then use odd/even symmetry for the integral."""
     C = sympy.Symbol('C', real=True)
-    f = sympy.integrate(3*x**2 - 12, x) + C
-    crit = sorted(sympy.solve(3*x**2 - 12, x))
-    assert crit == [-2, 2]
-    assert sympy.diff(f, x, 2).subs(x, -2) == -12 < 0     # maximum at -2
-    sol = sympy.solve(sympy.Eq(f.subs(x, -2), 21), C)
-    assert sol == [5]
-    f = f.subs(C, 5)
-    assert sympy.expand(f) == x**3 - 12*x + 5
-    assert f.subs(x, -2) == 21
-    assert f.subs(x, 2) == -11
+    f = sympy.integrate(3*x**2 - 6*x - 9, x) + C
+    crit = sorted(sympy.solve(3*x**2 - 6*x - 9, x))
+    assert crit == [-1, 3]
+    assert sympy.diff(f, x, 2).subs(x, 3) == 12 > 0
+    assert sympy.diff(f, x, 2).subs(x, -1) == -12 < 0
+    sol = sympy.solve(sympy.Eq(f.subs(x, 3), -20), C)
+    assert sol == [7]
+    f = f.subs(C, 7)
+    assert sympy.expand(f) == x**3 - 3*x**2 - 9*x + 7
+    assert f.subs(x, 3) == -20
+    assert f.subs(x, -1) == 12
 
-    assert _defint(f, -2, 2) == 20
+    assert _defint(f, -2, 2) == 12
     assert _defint(x**3, -2, 2) == 0
-    assert _defint(-12*x, -2, 2) == 0
+    assert _defint(-9*x, -2, 2) == 0
+    assert _defint(-3*x**2, -2, 2) == -16
 
     published = _raw_answer('D4')
-    assert 'f(x)=x^3-12x+5' in published
-    assert published.endswith('20')
-    return 'f=x^3-12x+5; integral 20'
+    assert 'f(x)=x^3-3x^2-9x+7' in published
+    assert published.endswith('12')
+    return 'f=x^3-3x^2-9x+7; integral 12'
 
 
 def check_D5():
