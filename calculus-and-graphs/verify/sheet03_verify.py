@@ -177,22 +177,20 @@ def check_A7():
 
 
 def check_A8():
-    """EXHAUSTIVE PROOF: expand the product, differentiate, and verify the
-    general three-factor identity and its value at a root."""
-    f = sympy.expand((x + 1)*(x - 2)*(x + 3))
-    assert f == x**3 + 2*x**2 - 5*x - 6
+    """EXHAUSTIVE PROOF: build a function with f'(1)=0 and f''(1)=4, show the
+    stationary point is a strict local minimum, and confirm the classification."""
+    f = 2*(x - 1)**2 + 3
     fp = sympy.diff(f, x)
-    assert fp == 3*x**2 + 4*x - 5
+    fpp = sympy.diff(f, x, 2)
+    assert fp.subs(x, 1) == 0
+    assert fpp.subs(x, 1) == 4
+    assert fpp.subs(x, 1) > 0
+    # f(x) - f(1) = 2(x-1)^2 > 0 for every x != 1.
+    assert sympy.expand(f - f.subs(x, 1) - 2*(x - 1)**2) == 0
+    assert sympy.solve(sympy.Eq(f, f.subs(x, 1)), x) == [1]
 
-    a, b, c = sympy.symbols('a b c', real=True)
-    g = (x - a)*(x - b)*(x - c)
-    gp = sympy.expand(sympy.diff(g, x))
-    rhs = sympy.expand((x - b)*(x - c) + (x - a)*(x - c) + (x - a)*(x - b))
-    assert sympy.simplify(gp - rhs) == 0
-    assert sympy.simplify(gp.subs(x, a) - (a - b)*(a - c)) == 0
-
-    assert _raw_answer('A8') == '3x^2+4x-5'
-    return '3x^2+4x-5'
+    assert _raw_answer('A8') == 'local minimum'
+    return 'local minimum'
 
 
 def check_A9():
@@ -387,18 +385,43 @@ def check_B8():
 
 
 def check_B9():
-    """EXHAUSTIVE PROOF: quotient rule, then verify the split x + 1 + 2/(x+1)
-    and its derivative."""
-    f = (x**2 + 2*x + 3)/(x + 1)
-    fp = sympy.simplify(sympy.diff(f, x))
-    assert sympy.simplify(fp - (x**2 + 2*x - 1)/(x + 1)**2) == 0
+    """EXHAUSTIVE PROOF: parse the B9 figure, verify equal scaling and the
+    ticks, then re-derive the tangent through P(2,1) and Q(1,-1) and the
+    published equation."""
+    preamble = Path(__file__).resolve().parent.parent / 'cg-preamble.tex'
+    tex = preamble.read_text()
+    match = re.search(r'\\newcommand\{\\cgThreeBnine\}\{(.*?)\\end\{tikzpicture\}\}', tex, re.S)
+    assert match, 'cgThreeBnine: macro not found'
+    body = match.group(1)
+    flat = re.sub(r'\s+', ' ', body)
 
-    split = x + 1 + 2/(x + 1)
-    assert sympy.simplify(f - split) == 0
-    assert sympy.simplify(sympy.diff(split, x) - fp) == 0
+    assert r'x=0.8cm, y=0.8cm' in flat
+    scales = re.search(r'x=([\d.]+)cm, y=([\d.]+)cm', flat)
+    assert scales and scales.group(1) == scales.group(2)      # PLAN §14: equal scaling
+    assert r'\foreach \tx in {1,2}' in flat
+    assert r'\foreach \ty in {-1,1}' in flat
+    for tick in ['at (1,0)', 'at (2,0)', 'at (0,-1)', 'at (0,1)']:
+        assert tick in flat
+    assert '$P(2,1)$' in flat and '$Q(1,-1)$' in flat
+    assert r'\x*\x*\x - 3*\x*\x + 2*\x + 1' in flat
+    assert r'2*\x - 3' in flat
 
-    assert _raw_answer('B9') == r'\dfrac{x^2+2x-1}{(x+1)^2}'
-    return '(x^2+2x-1)/(x+1)^2'
+    f = x**3 - 3*x**2 + 2*x + 1
+    fp = sympy.diff(f, x)
+    assert f.subs(x, 2) == 1
+    assert fp.subs(x, 2) == 2
+    assert (1 - (-1))/(2 - 1) == 2
+
+    tangent = f.subs(x, 2) + fp.subs(x, 2)*(x - 2)
+    assert sympy.expand(tangent) == 2*x - 3
+    assert tangent.subs(x, 1) == -1
+    for xv in [0.4, 3.0]:
+        assert -2.3 <= 2*xv - 3 <= 3.3
+
+    published = _raw_answer('B9')
+    assert 'y=2x-3' in published
+    assert "f'(2)=2" in published
+    return 'gradient 2; y = 2x - 3'
 
 
 def check_B10():
@@ -460,7 +483,7 @@ def check_C2():
     assert fp2 == 5                                      # D: f'(2) alone
     assert gp1 == 4                                      # E: g'(1) alone
 
-    _assert_options('The table gives $f(2)=3$', {
+    _assert_options('The table gives values of', {
         'A': '$8$', 'B': '$15$', 'C': '$20$', 'D': '$5$', 'E': '$4$'})
 
     c = sympy.Symbol('c', real=True)
@@ -564,20 +587,25 @@ def check_C6():
 
 
 def check_C7():
-    """EXHAUSTIVE PROOF: evaluate the derivative at x = 3; rebuild each wrong
-    option (dropped 2, inner derivative in the numerator, x+2 numerator,
-    numerator only)."""
+    """EXHAUSTIVE PROOF: quotient-plus-chain derivative, evaluate at x = 3,
+    and rebuild each wrong option from its named mistake."""
     xp = sympy.Symbol('xp', positive=True)
-    fp = (3*xp + 2)/(2*sympy.sqrt(xp + 1))
-    assert fp.subs(xp, 3) == sympy.Rational(11, 4)
-    assert sympy.Rational(11, 2) == sympy.Rational(11, 2)        # A
-    assert sympy.Rational(6, 4) == sympy.Rational(3, 2)          # C: 2x numerator
-    assert sympy.Rational(5, 4) == sympy.Rational(5, 4)          # D: x+2 numerator
-    assert (3*x + 2).subs(x, 3) == 11                            # E
+    f = xp/sympy.sqrt(xp + 1)
+    fp = sympy.simplify(sympy.diff(f, xp))
+    target = (xp + 2)/(2*(xp + 1)**sympy.Rational(3, 2))
+    assert sympy.simplify(fp - target) == 0
+    assert fp.subs(xp, 3) == sympy.Rational(5, 16)
 
-    _assert_options('The gradient of $y=x\\sqrt{x+1}$ at $x=3$ is', {
-        'A': r'$\dfrac{11}{2}$', 'B': r'$\dfrac{11}{4}$',
-        'C': r'$\dfrac{3}{2}$', 'D': r'$\dfrac{5}{4}$', 'E': '$11$'})
+    at3 = lambda expr: sympy.simplify(expr.subs(xp, 3))
+    assert at3((xp + 2)/(xp + 1)**sympy.Rational(3, 2)) == sympy.Rational(5, 8)   # A
+    assert at3((xp + 1)/(2*(xp + 1)**sympy.Rational(3, 2))) == sympy.Rational(1, 4)  # C
+    assert at3((xp + 2)/(2*sympy.sqrt(xp + 1))) == sympy.Rational(5, 4)          # D
+    assert at3(xp/(2*(xp + 1)**sympy.Rational(3, 2))) == sympy.Rational(3, 16)   # E
+
+    _assert_options('The gradient of $y=\\dfrac{x}{\\sqrt{x+1}}$ at $x=3$ is', {
+        'A': r'$\dfrac{5}{8}$', 'B': r'$\dfrac{5}{16}$',
+        'C': r'$\dfrac{1}{4}$', 'D': r'$\dfrac{5}{4}$',
+        'E': r'$\dfrac{3}{16}$'})
 
     assert _mcq_answer('C7') == 'B'
     return 'B'
@@ -654,19 +682,26 @@ def check_D2():
 
 
 def check_D3():
-    """EXHAUSTIVE PROOF: value and gradient at x = 0 give y = x; rebuild each
-    wrong line from its named mistake."""
-    fp = (3*x + 2)/(2*sympy.sqrt(x + 1))
-    assert fp.subs(x, 0) == 1
-    assert (x*sympy.sqrt(x + 1)).subs(x, 0) == 0
-    assert sympy.Rational(2, 2) == 1                              # A: dropped 2
-    assert sympy.Rational(2, 4) == sympy.Rational(1, 2)           # C: halved twice
-    assert (x*sympy.sqrt(x + 1)).subs(x, 0) == 0                  # E: zero value
-    assert (2*x + 1).subs(x, 0) == 1                              # D: wrong intercept
+    """EXHAUSTIVE PROOF: solve f' = 5 for x^2(x-1), factor the quadratic, and
+    rebuild each wrong option from its named mistake."""
+    f = x**2*(x - 1)
+    fp = sympy.expand(sympy.diff(f, x))
+    assert fp == 3*x**2 - 2*x
+    roots = sympy.solve(sympy.Eq(fp, 5), x)
+    assert set(roots) == {sympy.Rational(-1), sympy.Rational(5, 3)}
+    assert sympy.factor(3*x**2 - 2*x - 5) == (3*x - 5)*(x + 1)
 
-    _assert_options('The tangent to $y=x\\sqrt{x+1}$ at $x=0$ is', {
-        'A': '$y=2x$', 'B': '$y=x$', 'C': r'$y=\dfrac{x}{2}$',
-        'D': '$y=2x+1$', 'E': '$y=0$'})
+    # A solves 3x^2 + 2x - 5 = 0 (sign slip); C/D keep one root; E is symmetric.
+    assert set(sympy.solve(3*x**2 + 2*x - 5, x)) == {1, sympy.Rational(-5, 3)}
+    assert sympy.Rational(5, 3) in roots and sympy.Rational(-1) in roots
+    assert sympy.Rational(-5, 3) not in roots
+
+    _assert_options('The tangent to $y=x^2(x-1)$ is parallel to $y=5x$ at', {
+        'A': r'$x=1$ or $x=-\dfrac{5}{3}$',
+        'B': r'$x=-1$ or $x=\dfrac{5}{3}$',
+        'C': r'$x=\dfrac{5}{3}$ only',
+        'D': r'$x=-1$ only',
+        'E': r'$x=\pm\dfrac{5}{3}$'})
 
     assert _mcq_answer('D3') == 'B'
     return 'B'

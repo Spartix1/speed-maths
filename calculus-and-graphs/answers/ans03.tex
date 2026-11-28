@@ -6,7 +6,7 @@
 \begin{document}
 
 \SpeedTitleBlock{Daily Calculus \& Graphs Drill \#3 --- Worked Solutions \& Investigations}{Henry Koduthore}
-\noindent\textit{New toolkit today: Product Rule $\cdot$ Chain Rule $\cdot$ Quotient Rule $\cdot$ Modulus Kinks. Product, chain and quotient are beyond TMUA depth; so are the $e^{kx}$/$\ln x$ cameos and kink gradients, which are marked (beyond TMUA) where they appear.}
+\noindent\textit{New toolkit today: Product Rule $\cdot$ Chain Rule $\cdot$ Quotient Rule $\cdot$ Modulus Kinks. Product, chain and quotient are beyond TMUA depth, as are the $e^{kx}$/$\ln x$ cameos and kink gradients.}
 
 %═══════════════════════════════════════════════════════════════════════════════
 \section*{Section A \quad Rapid Recognition}
@@ -28,7 +28,7 @@
 \inv{For $y=(ax+b)^5$, show the tangent at $x=0$ has gradient $5ab^4$. Find integers $a,b$ with $b\neq0$ for which that gradient is $80$.}
 
 %── A3 ──────────────────────────────────────────────────────────────────────────
-\item Differentiate $y=e^{4x}$. (beyond TMUA)
+\item Differentiate $y=e^{4x}$.
 
 \ans{$4e^{4x}$}
 \method{$\dfrac{d}{dx}e^{kx}=ke^{kx}$, so $y'=4e^{4x}$.}
@@ -56,18 +56,18 @@
 \inv{For $y=\sqrt{ax+b}$, show $y'=\dfrac{a}{2\sqrt{ax+b}}$. For which $a,b$ is the tangent at $x=0$ the line $y=x+1$? ($a=2$, $b=1$.)}
 
 %── A7 ──────────────────────────────────────────────────────────────────────────
-\item Differentiate $y=x^3\ln x$, $x>0$. (beyond TMUA)
+\item Differentiate $y=x^3\ln x$, $x>0$.
 
 \ans{$x^2(1+3\ln x)$}
 \method{Product rule: $3x^2\ln x+x^3\cdot\dfrac1x=x^2(3\ln x+1)$.}
 \inv{Show that $x^3\ln x$ has a stationary point at $x=e^{-1/3}$, and explain why the domain $x>0$ is part of the question.}
 
 %── A8 ──────────────────────────────────────────────────────────────────────────
-\item Differentiate $y=(x+1)(x-2)(x+3)$.
+\item A function $f$ has a stationary point at $x=1$ with $f''(1)=4$. State the nature of the stationary point.
 
-\ans{$3x^2+4x-5$}
-\method{Expand: $(x+1)(x-2)(x+3)=x^3+2x^2-5x-6$, so $y'=3x^2+4x-5$.}
-\inv{For $y=(x-a)(x-b)(x-c)$, show $y'$ is the sum of the three products of two factors. What is $y'$ at $x=a$?}
+\ans{local minimum}
+\method{$f'(1)=0$ and $f''(1)=4>0$, so the curve is concave up at the stationary point; it is a local minimum.}
+\inv{Sketch examples with $f'(1)=0$ and $f''(1)=4$. What happens when $f''(1)=0$? Classify $x^4$, $-x^4$ and $x^3$ at $0$.}
 
 %── A9 ──────────────────────────────────────────────────────────────────────────
 \item Differentiate $y=\dfrac{x^2+1}{x-1}$.
@@ -77,7 +77,7 @@
 \inv{Show $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$, and differentiate both forms. Why do the answers agree?}
 
 %── A10 ─────────────────────────────────────────────────────────────────────────
-\item The function $f(x)=|x-3|$ is not differentiable at $x=3$. State its gradient just to the left and just to the right of $3$. (beyond TMUA)
+\item The function $f(x)=|x-3|$ is not differentiable at $x=3$. State its gradient just to the left and just to the right of $3$.
 
 \ans{left $-1$; right $+1$}
 \method{For $x<3$, $f(x)=3-x$, so the gradient is $-1$; for $x>3$, $f(x)=x-3$, so the gradient is $+1$. The one-sided gradients disagree at $x=3$, so no tangent exists there.}
@@ -152,7 +152,7 @@
 
 %── B5 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item Differentiate $y=x^2e^{3x}$. (beyond TMUA)
+\item Differentiate $y=x^2e^{3x}$.
 \begin{itemize}
 \item[A)] $6xe^{3x}$
 \item[B)] $3x^2e^{3x}$
@@ -167,7 +167,7 @@
 
 %── B6 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item Differentiate $y=\ln(5x)$, $x>0$. (beyond TMUA)
+\item Differentiate $y=\ln(5x)$, $x>0$.
 \begin{itemize}
 \item[A)] $\dfrac{1}{5x}$
 \item[B)] $\dfrac{1}{x}$
@@ -204,12 +204,23 @@
 \inv{Show $x\sqrt{x+1}=(x+1)^{3/2}-(x+1)^{1/2}$, differentiate that form, and check it agrees with the product-rule answer.}
 
 %── B9 ──────────────────────────────────────────────────────────────────────────
-\needspace{9\baselineskip}
-\item Differentiate $y=\dfrac{x^2+2x+3}{x+1}$.
+\needspace{26\baselineskip}
+\item The diagram shows the curve $y=x^3-3x^2+2x+1$ and its tangent at $P(2,1)$. The tangent also passes through $Q(1,-1)$.
 
-\ans{$\dfrac{x^2+2x-1}{(x+1)^2}$}
-\method{$\dfrac{(2x+2)(x+1)-(x^2+2x+3)}{(x+1)^2}=\dfrac{2x^2+4x+2-x^2-2x-3}{(x+1)^2}=\dfrac{x^2+2x-1}{(x+1)^2}$.}
-\inv{Show $\dfrac{x^2+2x+3}{x+1}=x+1+\dfrac{2}{x+1}$ and differentiate this form. Which route is faster, and why?}
+\vspace{2pt}
+\begin{center}
+\cgThreeBnine
+\end{center}
+
+\begin{enumerate}
+\item[(a)] Read the gradient of the tangent from the graph.
+\item[(b)] Hence find the equation of the tangent.
+\item[(c)] Verify your gradient by differentiating.
+\end{enumerate}
+
+\ans{(a) $2$; (b) $y=2x-3$; (c) $f'(2)=2$}
+\method{(a) From $P(2,1)$ to $Q(1,-1)$ the rise is $-2$ and the run is $-1$, so the gradient is $2$. (b) $y-1=2(x-2)$, i.e.\ $y=2x-3$. (c) $f'(x)=3x^2-6x+2$, so $f'(2)=12-12+2=2$.}
+\inv{Show that the tangent at $P$ meets the curve again at $x=-1$, and explain why $(x-2)^2$ is a factor of $f(x)-(2x-3)$.}
 
 %── B10 ─────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
@@ -243,7 +254,16 @@
 
 %── C2 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item The table gives $f(2)=3$, $f'(2)=5$, $g(1)=2$ and $g'(1)=4$. For $h(x)=f(g(x))$, find $h'(1)$.
+\item The table gives values of $f$, $f'$, $g$ and $g'$. For $h(x)=f(g(x))$, find $h'(1)$.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $x=1$ & $x=2$\\ \hline
+$f(x)$ & & $3$\\
+$f'(x)$ & & $5$\\
+$g(x)$ & $2$ & \\
+$g'(x)$ & $4$ & \\
+\end{tabular}
+\end{center}
 \begin{itemize}
 \item[A)] $8$
 \item[B)] $15$
@@ -318,18 +338,18 @@
 
 %── C7 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item The gradient of $y=x\sqrt{x+1}$ at $x=3$ is
+\item The gradient of $y=\dfrac{x}{\sqrt{x+1}}$ at $x=3$ is
 \begin{itemize}
-\item[A)] $\dfrac{11}{2}$
-\item[B)] $\dfrac{11}{4}$
-\item[C)] $\dfrac{3}{2}$
+\item[A)] $\dfrac{5}{8}$
+\item[B)] $\dfrac{5}{16}$
+\item[C)] $\dfrac{1}{4}$
 \item[D)] $\dfrac{5}{4}$
-\item[E)] $11$
+\item[E)] $\dfrac{3}{16}$
 \end{itemize}
 
-\ans{B) $\dfrac{11}{4}$}
-\method{$y'=\dfrac{3x+2}{2\sqrt{x+1}}$; at $x=3$, $\dfrac{11}{4}$. Decoys: A forgets the $2$ in the denominator; C uses the inner derivative $2x=6$ in place of $3x+2$; D uses $x+2$ in the numerator; E keeps the numerator only.}
-\inv{For $y=x\sqrt{x+1}$, show that $x=0$ is the only point where the gradient is $1$ (beware the extraneous root from squaring).}
+\ans{B) $\dfrac{5}{16}$}
+\method{$y'=\dfrac{x+2}{2(x+1)^{3/2}}$; at $x=3$, $\dfrac{5}{2\cdot8}=\dfrac{5}{16}$. Decoys: A drops the $2$ in the denominator; C uses $x+1$ in the numerator; D uses $(x+1)^{1/2}$ in the denominator; E keeps $x$ in the numerator.}
+\inv{Show $\dfrac{x}{\sqrt{x+1}}=\sqrt{x+1}-\dfrac{1}{\sqrt{x+1}}$, and differentiate both forms. Check they agree.}
 
 %── C8 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
@@ -370,7 +390,7 @@
 
 %── D2 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item At which values of $x$ is $y=|x^2-4|$ not differentiable? (beyond TMUA)
+\item At which values of $x$ is $y=|x^2-4|$ not differentiable?
 \begin{itemize}
 \item[A)] $x=\pm2$
 \item[B)] $x=0$
@@ -385,18 +405,18 @@
 
 %── D3 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
-\item The tangent to $y=x\sqrt{x+1}$ at $x=0$ is
+\item The tangent to $y=x^2(x-1)$ is parallel to $y=5x$ at
 \begin{itemize}
-\item[A)] $y=2x$
-\item[B)] $y=x$
-\item[C)] $y=\dfrac{x}{2}$
-\item[D)] $y=2x+1$
-\item[E)] $y=0$
+\item[A)] $x=1$ or $x=-\dfrac{5}{3}$
+\item[B)] $x=-1$ or $x=\dfrac{5}{3}$
+\item[C)] $x=\dfrac{5}{3}$ only
+\item[D)] $x=-1$ only
+\item[E)] $x=\pm\dfrac{5}{3}$
 \end{itemize}
 
-\ans{B) $y=x$}
-\method{At $x=0$, $y=0$ and $y'=\dfrac{3x+2}{2\sqrt{x+1}}=1$, so the tangent is $y=x$. Decoys: A forgets the $2$ in the denominator; C halves twice; D forgets that the point is $(0,0)$; E assumes a zero value means a horizontal tangent.}
-\inv{Find the tangent to $y=x\sqrt{x+1}$ at $x=0$ and show it passes through the origin. Is there another point on the curve with gradient $1$? Justify your answer.}
+\ans{B) $x=-1$ or $x=\dfrac{5}{3}$}
+\method{$y'=3x^2-2x$. Parallel to $y=5x$ means $3x^2-2x=5$, so $3x^2-2x-5=(3x-5)(x+1)=0$, giving $x=\dfrac{5}{3}$ or $x=-1$. Decoys: A solves $3x^2+2x-5=0$ (roots $1$ and $-\dfrac{5}{3}$); C keeps only the positive root; D keeps only the negative root; E assumes symmetric roots $\pm\dfrac{5}{3}$.}
+\inv{Find the two points of contact and the two tangent lines; show they are distinct but parallel. Why does a cubic have at most two tangents of a given gradient?}
 
 %── D4 ──────────────────────────────────────────────────────────────────────────
 \needspace{9\baselineskip}
