@@ -129,12 +129,16 @@ def check_A5():
 
 
 def check_A6():
-    """EXHAUSTIVE PROOF: Substitute u = x^2 + 1, convert the limits, and integrate."""
-    val = sympy.integrate(x*(x**2 + 1)**2, (x, 0, 1))
-    assert val == sympy.Rational(7, 6)
-    assert sympy.Rational(1, 2)*sympy.integrate(u**2, (u, 1, 2)) == sympy.Rational(7, 6)
-    assert _value('A6') == sympy.Rational(7, 6)
-    return '7/6'
+    """EXHAUSTIVE PROOF: Count intersections of x^3 - 3x with y = k at k = 4 and k = 0."""
+    f = x**3 - 3*x
+    assert len(_roots(f - 4)) == 1
+    roots0 = _roots(f)
+    assert roots0 == [0, -sympy.sqrt(3), sympy.sqrt(3)]
+    assert len(roots0) == 3
+    raw = _raw_answer('A6')
+    assert 'one root' in raw and 'k=4' in raw
+    assert 'three roots' in raw and 'k=0' in raw
+    return '1 root at k=4; 3 roots at k=0'
 
 
 def check_A7():
@@ -181,17 +185,18 @@ def check_A10():
 
 # ── Section B ──────────────────────────────────────────────────────────────────
 def check_B1():
-    """EXHAUSTIVE PROOF: Substitute u = x^2 + 1, then rebuild each printed option."""
-    val = sympy.integrate(2*x*(x**2 + 1)**3, (x, 0, 1))
-    assert val == sympy.Rational(15, 4)
-    assert sympy.integrate(u**3, (u, 0, 1)) == sympy.Rational(1, 4)          # C: old limits
-    assert 2*val == sympy.Rational(15, 2)                                    # B: du = x dx
-    F = (x**2 + 1)**4/4
-    assert F.subs(x, 1) == 4                                                # D: upper limit only
-    assert val/2 == sympy.Rational(15, 8)                                    # E: divided by 8
-    _assert_options(r'$\displaystyle\int_0^1 2x(x^2+1)^3\,dx$ equals',
-                    {'A': r'$\dfrac{15}{4}$', 'B': r'$\dfrac{15}{2}$',
-                     'C': r'$\dfrac14$', 'D': '$4$', 'E': r'$\dfrac{15}{8}$'})
+    """EXHAUSTIVE PROOF: Substitute u = x^3 + 2, then rebuild each printed option."""
+    f = 3*x**2*(x**3 + 2)**2
+    val = sympy.integrate(f, (x, 0, 1))
+    assert val == sympy.Rational(19, 3)
+    assert sympy.integrate(u**2, (u, 2, 3)) == sympy.Rational(19, 3)
+    assert (u**3).subs(u, 3) - (u**3).subs(u, 2) == 19                   # B: forgot /3
+    assert val/2 == sympy.Rational(19, 6)                                # C: du = 6x dx
+    assert sympy.integrate(u**2, (u, 0, 1)) == sympy.Rational(1, 3)      # D: old limits
+    assert (u**3/3).subs(u, 3) == 9                                      # E: upper limit only
+    _assert_options(r'$\displaystyle\int_0^1 3x^2(x^3+2)^2\,dx$ equals',
+                    {'A': r'$\dfrac{19}{3}$', 'B': '$19$',
+                     'C': r'$\dfrac{19}{6}$', 'D': r'$\dfrac13$', 'E': '$9$'})
     assert _mcq_answer('B1') == 'A'
     return 'A'
 
@@ -236,16 +241,16 @@ def check_B4():
 
 
 def check_B5():
-    """EXHAUSTIVE PROOF: Substitute u = 2x + 1, convert the limits, and rebuild options."""
-    val = sympy.integrate((2*x + 1)**3, (x, 0, 2))
-    assert val == 78
-    assert sympy.Rational(1, 2)*sympy.integrate(u**3, (u, 1, 5)) == 78
-    assert val/2 == 39                                                       # A
-    assert 2*val == 156                                                      # C
-    assert (u**4).subs(u, 5) - (u**4).subs(u, 1) == 624                      # D: forgot /4
-    assert (u**4).subs(u, 5) == 625                                          # E: upper limit only
-    _assert_options(r'$\displaystyle\int_0^2 (2x+1)^3\,dx$ equals',
-                    {'A': '$39$', 'B': '$78$', 'C': '$156$', 'D': '$624$', 'E': '$625$'})
+    """EXHAUSTIVE PROOF: y' = 3(x^2 - k); count real stationary points for k < 0, k = 0, k > 0."""
+    for kval, count in [(-1, 0), (0, 1), (1, 2)]:
+        assert len(_roots(3*x**2 - 3*kval)) == count
+    assert _roots(3*x**2) == [0]
+    assert _roots(3*x**2 - 3) == [-1, 1]
+    assert _sign_changes(3*x**2, [0]) == 0          # x = 0 is stationary but not a turn
+    assert _sign_changes(3*x**2 - 3, [-1, 1]) == 2
+    _assert_options(r'The number of stationary points of $y=x^3-3kx$ is, respectively, for $k<0$, $k=0$ and $k>0$:',
+                    {'A': '$2,1,0$', 'B': '$0,1,2$', 'C': '$0,0,2$',
+                     'D': '$1,1,2$', 'E': '$0,2,2$'})
     assert _mcq_answer('B5') == 'B'
     return 'B'
 
@@ -265,16 +270,15 @@ def check_B6():
 
 
 def check_B7():
-    """EXHAUSTIVE PROOF: Substitute u = 2x - 3 and use the evenness of u^4."""
-    val = sympy.integrate((2*x - 3)**4, (x, 1, 2))
-    assert val == sympy.Rational(1, 5)
-    assert sympy.Rational(1, 2)*sympy.integrate(u**4, (u, -1, 1)) == sympy.Rational(1, 5)
-    assert sympy.simplify((-u)**4 - u**4) == 0
-    assert sympy.Rational(1, 10) == sympy.Rational(1, 5)/2                    # A
-    assert sympy.Rational(2, 5) == 2*sympy.Rational(1, 5)                    # B
-    _assert_options(r'$\displaystyle\int_1^2 (2x-3)^4\,dx$ equals',
-                    {'A': r'$\dfrac{1}{10}$', 'B': r'$\dfrac25$',
-                     'C': r'$\dfrac15$', 'D': '$0$', 'E': '$1$'})
+    """EXHAUSTIVE PROOF: |x^2 - 9| has corners where x^2 - 9 changes sign and 2x != 0."""
+    assert sympy.diff(-(x**2 - 9), x).subs(x, 3) == -6
+    assert sympy.diff(x**2 - 9, x).subs(x, 3) == 6
+    assert sympy.diff(x**2 - 9, x).subs(x, -3) == -6
+    assert sympy.diff(-(x**2 - 9), x).subs(x, -3) == 6
+    assert sympy.diff(9 - x**2, x).subs(x, 0) == 0
+    _assert_options(r'The function $f(x)=|x^2-9|$ is not differentiable at',
+                    {'A': '$x=0$ only', 'B': '$x=3$ only', 'C': r'$x=\pm3$',
+                     'D': r'$x=\pm3$ and $x=0$', 'E': 'every real $x$'})
     assert _mcq_answer('B7') == 'C'
     return 'C'
 
