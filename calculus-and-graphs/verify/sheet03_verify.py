@@ -410,7 +410,9 @@ def check_B9():
     fp = sympy.diff(f, x)
     assert f.subs(x, 2) == 1
     assert fp.subs(x, 2) == 2
-    assert (1 - (-1))/(2 - 1) == 2
+    p = sympy.Point(2, 1)
+    q = sympy.Point(1, -1)
+    assert sympy.simplify((p.y - q.y)/(p.x - q.x) - fp.subs(x, 2)) == 0
 
     tangent = f.subs(x, 2) + fp.subs(x, 2)*(x - 2)
     assert sympy.expand(tangent) == 2*x - 3
